@@ -1,0 +1,431 @@
+\chapter{Diseño e implementación}
+\label{cap:diseno}
+
+% Esqueleto. Cada sección lleva en comentario qué debe contener y de dónde sale el material.
+% Fuente principal del código: recursos/alineacion_libro_vs_codigo.md §3 y §7 (fechado 2026-09-06,
+% anterior a Vosk; verificar contra el código actual antes de redactar).
+% Preferencia del autor: en la prosa, pocas remisiones a capítulos anteriores ("como se vio en el
+% Capítulo 2"). El capítulo debe leerse por sí solo. Las menciones al Cap. 2 en estos comentarios
+% son guía de redacción, no texto para el libro.
+% Hilo del capítulo: las Observaciones finales del Cap. 2 prometen que aquí se definen los
+% requerimientos, se fija el umbral, se diseña el protocolo de registro y se construye la lógica
+% de llegada y salida. Cada una de esas promesas tiene su sección abajo.
+
+\section{Introducción}
+\label{sec:cap3-intro}
+
+En este capítulo se presentan el diseño y la implementación de la aplicación móvil DimeQuién.
+
+Primero se describe el proceso de desarrollo, organizado con una adaptación de Scrum. Luego se
+definen los requerimientos funcionales y no funcionales del aplicativo, que corresponden al primer
+objetivo específico. A partir de ellos se eligen y se configuran, con una evaluación experimental,
+los componentes del pipeline de reconocimiento facial. Luego se presenta el diseño del aplicativo,
+que cubre la arquitectura general, el pipeline de reconocimiento, la estructura de datos y la
+navegación. La selección y el diseño responden al segundo objetivo específico. Después se describe la implementación de cada módulo, que corresponde al
+tercer objetivo específico. El capítulo cierra con unas observaciones sobre lo construido.
+
+\section{Proceso de desarrollo}
+\label{sec:proceso}
+
+% Cómo se aplicó la adaptación de Scrum descrita en el Cap. 2. Roles reales (autor, directores),
+% duración de los ciclos y los hitos del desarrollo agrupados, no sprint por sprint.
+% Material: tabla de hitos de alineacion_libro_vs_codigo.md §4-bis (commits de jun. a sep. 2026).
+% Decir con honestidad que el proceso fue más informal que un Scrum canónico.
+
+\section{Requerimientos}
+\label{sec:requerimientos}
+
+Los requerimientos de DimeQuién se derivan de la revisión de antecedentes y del marco teórico. Cada
+uno indica su origen, para que se pueda rastrear de qué hallazgo proviene.
+
+% Cada requerimiento debe decir de dónde sale (un antecedente, una sección del marco o una
+% implicación de las Observaciones finales del Cap. 2).
+
+\subsection{Requerimientos funcionales}
+\label{sec:req-funcionales}
+
+% Tabla RF-01, RF-02... con columnas Código, Requerimiento y Origen. Candidatos.
+% Identificar personas registradas y avisar por voz. Anunciar a las no registradas como desconocidas.
+% Anunciar llegada y salida (presencia sostenida). Registrar personas con un protocolo guiado por
+% audio y consentimiento verbal. Dictar el nombre por voz con respaldo escrito. Consultar, renombrar
+% y eliminar personas. Ajustar la configuración.
+
+\subsection{Requerimientos no funcionales}
+\label{sec:req-no-funcionales}
+
+% Tabla RNF-01... Candidatos. Funcionar sin INTERNET (sin permiso en el manifiesto final).
+% Guardar solo embeddings en el teléfono. Convivir con TalkBack. Tiempo de respuesta. Ejecutar en
+% teléfonos de gama media. Idioma español.
+
+\section{Selección y configuración del pipeline}
+\label{sec:seleccion}
+
+% Fuente de todas las cifras, tablas y figuras de esta sección: Laboratorio reconocimiento
+% facial/final (resultados/decisiones.md). Las tablas (tablas/lab-*.tex) y figuras
+% (figuras/lab-*.pdf) las generan experimentos/tablas_libro.py y experimentos/figuras_libro.py.
+% No editarlas a mano.
+% Criterio: la sección es agnóstica del aplicativo. Explora y elige la mejor configuración de un
+% pipeline de reconocimiento facial para teléfono. Los errores de implementación del aplicativo
+% (orden de colores, alineación con RANSAC, fidelidad del modelo) van en Pruebas de integración del
+% Cap. 4.
+% Estructura de cada subsección: qué se decide y por qué importa, cómo se comparó, resultado y un
+% párrafo final "Decisión".
+
+Antes de implementar el aplicativo se eligió y se configuró cada etapa del pipeline de
+reconocimiento facial con una evaluación experimental en un computador. En cada etapa se compararon
+alternativas con bases públicas y con protocolos y métricas de uso común en la literatura, y se
+eligió la mejor según un criterio fijado antes de ver los resultados. Esta selección hace parte del
+diseño del aplicativo, y su resultado es la configuración que se implementa en DimeQuién.
+
+\subsection{Criterios de selección}
+\label{sec:criterios-seleccion}
+
+Los criterios salen de la forma en que se usa DimeQuién. La persona con discapacidad visual apunta
+la cámara del teléfono hacia las personas de su entorno inmediato, así que los rostros que importan
+están cerca de la cámara. El aplicativo funciona sin INTERNET, así que cada modelo debe ejecutarse
+en el teléfono. El error más grave es anunciar un nombre equivocado, porque la persona no puede
+comprobarlo con la vista, y por eso el umbral se elige limitando ese error. Por último, el
+aplicativo se usará en Colombia, así que se revisó que los modelos funcionen con personas de
+distintos orígenes, en especial con el grupo latino o hispano.
+
+La Tabla~\ref{tab:lab-procedimiento} resume, para cada etapa, qué se comparó, con qué bases y
+métricas, y con qué criterio se eligió. La Tabla~\ref{tab:lab-modelos} presenta los modelos
+comparados.
+
+\input{tablas/lab-procedimiento}
+
+\input{tablas/lab-modelos}
+
+Los pesos de MobileFaceNet se publican para investigación no comercial \cite{insightfacemodelzoo},
+una condición que se debe revisar antes de cualquier uso comercial de DimeQuién.
+
+\subsection{Detector facial}
+\label{sec:sel-detector}
+
+El detector encuentra el rostro en cada cuadro de la cámara. La pregunta era si, con las personas
+cerca de la cámara, un detector ligero para teléfono encuentra tantos rostros como uno más grande.
+
+Los detectores se compararon en WIDER FACE, una base de detección con escenas reales y rostros de
+muchos tamaños \cite{yang2016widerface}. Se contaron solo los rostros que ocupan al menos el
+20\,\% del ancho de la fotografía, que corresponde a una persona cerca de la cámara. La
+Tabla~\ref{tab:lab-detectores} resume los resultados, la Figura~\ref{fig:lab-pr} muestra la curva
+de precisión y recall, y la Figura~\ref{fig:lab-deteccion} compara una escena lejana con un rostro
+cercano.
+
+\input{tablas/lab-detectores}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\linewidth]{lab-pr-detectores.pdf}
+\caption[Curva de precisión y recall de los detectores]{Curva de precisión y recall de los detectores
+en WIDER FACE, con los rostros que ocupan al menos el 20\,\% del ancho de la fotografía.}
+\label{fig:lab-pr}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\linewidth]{lab-deteccion-casos.pdf}
+\caption[Detección en una escena lejana y en un rostro cercano]{Detección con SCRFD, a la
+izquierda, y con BlazeFace de corto alcance, a la derecha, en una escena de WIDER FACE con personas
+lejos de la cámara y en un rostro cercano de LFW.}
+\label{fig:lab-deteccion}
+\end{figure}
+
+SCRFD obtiene los mejores resultados, aunque se entrenó con la parte de entrenamiento de la misma
+base. BlazeFace de corto alcance, un detector ligero hecho para la cámara del teléfono, encuentra
+casi la misma proporción de rostros cercanos, 91 frente a 94 de cada 100, con la sexta parte de los
+parámetros, pero con más detecciones falsas. En la escena lejana solo SCRFD encuentra los rostros,
+un caso que queda fuera del uso de DimeQuién.
+
+\paragraph{Decisión.} Para personas cercanas basta un detector ligero, con un tamaño mínimo del
+rostro del 20\,\% del ancho de la imagen. Además de la caja del rostro, las etapas siguientes
+necesitan los cinco puntos de referencia para alinear, los ángulos de la cabeza y la apertura de
+los ojos para descartar capturas de mala calidad, y un identificador que siga al mismo rostro entre
+cuadros. Ninguno de los detectores medidos entrega todo eso, así que el aplicativo usa ML Kit
+\cite{mlkitface}, un detector ligero de Google que sí lo entrega. Su desempeño se mide en el
+teléfono, en el capítulo de pruebas.
+
+\subsection{Extractor de embeddings}
+\label{sec:sel-extractor}
+
+El extractor convierte el rostro alineado en un embedding, un vector que se compara con los de las
+personas registradas. De esta etapa depende sobre todo que el sistema distinga a una persona de
+otra. La pregunta era cuál de tres extractores hechos para teléfono distingue mejor a las personas,
+también cuando el rostro se ve de perfil.
+
+Los tres extractores se evaluaron sobre los mismos rostros, detectados con SCRFD y alineados con la
+transformación de similitud por mínimos cuadrados sobre los cinco puntos, como lo hacen sus autores.
+Se usaron los protocolos oficiales de LFW y de CFP-FP, una base que compara rostros de frente con
+rostros de perfil. La exactitud es la proporción de pares de fotografías que el sistema clasifica
+bien como de la misma persona o de personas distintas, con el umbral elegido en las otras
+particiones del protocolo. La Tabla~\ref{tab:lab-extractores} resume los resultados y la
+Figura~\ref{fig:lab-roc} muestra la TAR frente al FAR en CFP-FP.
+
+\input{tablas/lab-extractores}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\linewidth]{lab-roc-extractores.pdf}
+\caption[TAR frente a FAR de los extractores en CFP-FP]{TAR frente a FAR de los extractores en
+CFP-FP, con rostros de frente comparados contra rostros de perfil. No se muestra LFW porque los tres
+extractores superan el 99\,\% y sus curvas se confunden.}
+\label{fig:lab-roc}
+\end{figure}
+
+Los tres extractores tienen un desempeño equivalente. Sus cifras en LFW coinciden con las que
+publican sus autores, y en CFP-FP sus intervalos de confianza se solapan.
+
+\paragraph{Decisión.} Como la exactitud no separa a los extractores, decidió el primer criterio,
+poder ejecutarse en el teléfono. EdgeFace-XS es el más liviano, con la mitad de los parámetros, pero
+no se pudo convertir al formato de TensorFlow Lite. Entre los que sí se pueden convertir,
+MobileFaceNet tiene la mayor exactitud con cambios de pose y menos parámetros que GhostFaceNet V1,
+y por eso se eligió. Se convirtió a TensorFlow Lite (LiteRT) \cite{litert2024} con números de punto
+flotante de 16 bits, lo que reduce su tamaño de 13,0 a 6,5\,MB.
+
+\subsection{Umbral de decisión}
+\label{sec:config-decision}
+
+La decisión usa un clasificador de mínima distancia al centroide con umbral de rechazo. Cada persona
+registrada se representa con el promedio de los embeddings de varias capturas. Un rostro nuevo se
+asigna al centroide más cercano si su distancia coseno no supera un umbral y si se separa lo
+suficiente del segundo candidato, una condición llamada margen. Si no, se anuncia como
+desconocido.
+
+La Figura~\ref{fig:lab-pares} muestra por qué el umbral obliga a elegir entre dos errores. La misma
+persona en condiciones difíciles y dos personas distintas que se parecen quedan a distancias
+cercanas, 0,69 y 0,78. Un umbral que acepte el primer par queda cerca de aceptar también el
+segundo. La pregunta era qué umbral, qué margen y cuántas fotografías de registro reconocen a más
+personas registradas sin anunciar nombres equivocados.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\linewidth]{lab-distancias-pares.pdf}
+\caption[Pares de fotografías y su distancia]{Cuatro pares de fotografías de LFW con la distancia
+coseno entre sus embeddings. Los dos primeros son de la misma persona y los dos últimos de
+personas distintas.}
+\label{fig:lab-pares}
+\end{figure}
+
+Para responderla se simuló el uso del pipeline completo. Como ML Kit funciona solo en Android, la
+detección se hizo con MediaPipe Face Landmarker \cite{mediapipefacelandmarker}, un modelo de Google
+que entrega los mismos puntos de referencia, los ángulos de la cabeza y la apertura de los ojos. En
+cada una de doscientas repeticiones se registraron diez personas de LFW con tres fotografías. Luego
+se presentaron otras fotografías suyas y de cincuenta personas no registradas. Las fotografías que
+no pasan el filtro de pose y apertura de ojos no se usaron como consulta, como ocurre en el
+aplicativo.
+
+Para cubrir personas de distintos orígenes se usó también FairFace, una base con siete grupos,
+entre ellos el latino o hispano \cite{karkkainen2021fairface}. Como FairFace no tiene varias
+fotografías de una misma persona, se usó para contar los desconocidos que reciben un nombre. En cada
+una de doscientas repeticiones se registraron diez personas de un grupo con una sola fotografía y
+se presentaron doscientos desconocidos del mismo grupo. Es el caso exigente, porque los desconocidos
+se parecen en grupo a las personas registradas.
+
+Se eligió la combinación que reconoce a más personas registradas sin que más de 1 de cada 100
+desconocidos reciba un nombre, ni en LFW ni en ningún grupo de FairFace. Se probaron umbrales de
+0,40 a 1,00 en pasos de 0,01 y márgenes de 0, 5, 10 y 15\,\%. La elección se hizo con la mitad de
+las personas y se comprobó con la otra mitad.
+
+La Figura~\ref{fig:lab-distancias} muestra las distancias de los pares de LFW con el umbral
+elegido, y la Figura~\ref{fig:lab-umbral} muestra cómo cambian los dos errores con el umbral. La
+Tabla~\ref{tab:lab-margenes} muestra el mejor umbral para cada margen. Las combinaciones son casi
+iguales, así que en esta simulación el margen aporta poco. Registrar a cada persona con tres
+fotografías en lugar de una sube las personas reconocidas de 97 a 99 de cada 100.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\linewidth]{lab-distancias.pdf}
+\caption[Distancias entre pares y umbral elegido]{Distancia coseno entre pares de fotografías de LFW
+de la misma persona y de personas distintas, con el umbral elegido.}
+\label{fig:lab-distancias}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\linewidth]{lab-curva-umbral.pdf}
+\caption[Errores según el umbral]{Errores de la búsqueda según el umbral, con el margen elegido, en
+personas que no se usaron para elegirlo. Los registrados anunciados como desconocidos se miden con
+LFW y los desconocidos que reciben un nombre, con el grupo de FairFace con más errores. Detección con
+MediaPipe Face Landmarker y extracción con MobileFaceNet.}
+\label{fig:lab-umbral}
+\end{figure}
+
+\input{tablas/lab-margenes}
+
+\paragraph{Decisión.} Se eligió un umbral de 0,66 con un margen de 15\,\% y un registro de tres
+fotografías por persona. Con esa combinación se reconoce a 99 de cada 100 personas registradas, y
+menos de 1 de cada 100 desconocidos recibe un nombre.
+
+\subsection{Desempeño por grupos de personas}
+\label{sec:sel-grupos}
+
+Los errores de los sistemas de reconocimiento facial cambian según el grupo de personas, sobre todo
+las falsas aceptaciones \cite{grother2019frvtdemographic}. La pregunta era si los modelos elegidos
+funcionan para personas de distintos orígenes, en especial para el grupo latino o hispano, el más
+cercano a los usuarios de DimeQuién.
+
+Se revisaron dos cosas con FairFace. La primera es el extractor. Como la base no tiene varias
+fotografías de una misma persona, solo permite medir qué tan seguido cada extractor acepta como
+iguales a dos personas distintas del mismo grupo. Para comparar los tres extractores con el mismo
+nivel de error, el umbral de cada uno se fijó para aceptar por error una de cada mil de esas
+comparaciones en el total de los grupos. La segunda es el pipeline completo con la configuración
+elegida, con la misma simulación del umbral.
+
+La Figura~\ref{fig:lab-grupos-extractores} muestra el resultado de los extractores. Los tres siguen
+el mismo patrón, con menos errores en el grupo blanco y más en el del sudeste asiático, así que la
+diferencia proviene de estos modelos en general y no de uno en particular. MobileFaceNet es el más
+parejo de los tres, con 5,1 veces más errores en el grupo más afectado que en el menos afectado,
+frente a 6,1 de EdgeFace-XS y 8,7 de GhostFaceNet V1.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\linewidth]{lab-grupos-extractores.pdf}
+\caption[Falsas aceptaciones por grupo de cada extractor]{Falsas aceptaciones entre dos personas
+distintas del mismo grupo de FairFace, para cada extractor. El umbral de cada extractor acepta por
+error una de cada mil de esas comparaciones en el total de los grupos.}
+\label{fig:lab-grupos-extractores}
+\end{figure}
+
+La Figura~\ref{fig:lab-grupos} muestra el pipeline completo. La detección no deja a ningún grupo
+rezagado, con rostro encontrado en 88 a 93 de cada 100 fotografías, y en todos los grupos menos de
+1 de cada 100 desconocidos recibe un nombre.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{lab-grupos.pdf}
+\caption[Resultados por grupo de FairFace]{Resultados por grupo de FairFace con la configuración
+elegida. A la izquierda, las fotografías con un rostro detectado por MediaPipe Face Landmarker. A la
+derecha, los desconocidos que reciben un nombre, con el límite de 1\,\% en línea punteada. Los grupos
+son las categorías que define la base.}
+\label{fig:lab-grupos}
+\end{figure}
+
+\paragraph{Decisión.} La configuración elegida cumple el límite en los siete grupos, y en el grupo
+latino o hispano 52 de cada 10\,000 desconocidos reciben un nombre. La diferencia entre grupos se
+mantiene, aunque dentro del límite fijado. Que MobileFaceNet sea el extractor más parejo respalda
+su elección.
+
+\subsection{Configuración resultante}
+\label{sec:sel-configuracion}
+
+La Tabla~\ref{tab:lab-configuracion} reúne la configuración del pipeline que resulta de esta
+evaluación y que se implementa en DimeQuién. Las cifras se obtuvieron con fotografías y con un
+detector que sustituye a ML Kit en el computador, así que el desempeño del aplicativo con esta
+configuración se mide de nuevo en el teléfono, en el capítulo de pruebas.
+
+\input{tablas/lab-configuracion}
+
+\section{Diseño del aplicativo}
+\label{sec:diseno}
+
+% Cumple el objetivo específico 2.
+
+\subsection{Arquitectura general}
+\label{sec:arquitectura}
+
+% Diagrama conceptual de los bloques (cámara, pipeline, presencia, voz, base de datos) y capas del
+% código (dominio, infraestructura, interfaz).
+% Material: docs/diagramas/pipeline_reconocimiento.drawio (revisar que incluya la fusión en
+% reconocimiento y el margen entre candidatos).
+
+\subsection{Pipeline de reconocimiento}
+\label{sec:pipeline-diseno}
+
+% Diagrama de las etapas, de la detección a la decisión de presencia, con la clase que implementa
+% cada una. Material: tabla de 11 etapas de alineacion_libro_vs_codigo.md §3.2.
+
+\subsection{Estructura de datos y persistencia}
+\label{sec:datos}
+
+% Diagrama relacional de las cuatro tablas de Room (personas, log, log_rechazos, configuraciones)
+% con la decisión de diseño de cada una (borrado lógico, historial que sobrevive al borrado,
+% rechazos separados de errores del modelo). Solo se guardan embeddings, conectar con la tabla de
+% datos biométricos del Cap. 2.
+
+\subsection{Navegación e interacción}
+\label{sec:navegacion}
+
+% Diagrama de navegación de las cuatro pantallas (Reconocimiento, Registro, Gestión, Configuración)
+% y sus pantallas de detalle. Gestos de deslizamiento con uno y dos dedos y cómo cambian cuando
+% TalkBack está activo.
+
+\section{Implementación del aplicativo}
+\label{sec:implementacion}
+
+DimeQuién se implementó en Kotlin para Android. Se apoya en CameraX para la cámara, ML Kit para la
+detección facial, OpenCV para la alineación, TensorFlow Lite (LiteRT) para el extractor y Room
+para la base de datos local.
+
+% Falta agregar Vosk (reconocimiento de voz sin conexión) cuando se cite en el Cap. 2.
+% Patrón por módulo, qué hace, cómo lo hace y qué se sacrificó.
+
+\subsection{Captura y detección}
+\label{sec:impl-deteccion}
+
+% CameraX entrega los cuadros, ML Kit detecta y entrega puntos, ángulos, ojos abiertos e
+% identificador de seguimiento. Descarte de detecciones sin los cinco puntos. Tamaño mínimo del
+% rostro 20 % del ancho (setMinFaceSize), el mismo criterio con que se midieron los detectores en
+% sec:seleccion. La elección de ML Kit ya se justifica allí, aquí solo se describe el uso.
+
+\subsection{Control de calidad y alineación}
+\label{sec:impl-calidad}
+
+% Filtro de pose (giro < 30°, inclinación < 20°, rotación < 25°, ojos abiertos >= 0,4),
+% estabilidad entre cuadros (solo registro), brillo, contraste y nitidez (varianza del laplaciano).
+% Alineación con OpenCV a 112 por 112 con la similitud por mínimos cuadrados sobre los cinco puntos,
+% como exige tab:lab-integracion. OJO, al 2026-10-27 FaceAligner.kt todavía usa
+% estimateAffinePartial2D con RANSAC; describir la versión corregida cuando se cambie en la app.
+% Aplica lo del Cap. 2 sobre calidad de la captura.
+
+\subsection{Extracción y decisión de identidad}
+\label{sec:impl-decision}
+
+% MobileFaceNet en TensorFlow Lite (LiteRT) float16, canales en orden R, G, B y normalización
+% (x - 127,5) / 128, embedding de 512 dimensiones. OJO, al 2026-10-27 TensorPreprocessing.kt entrega
+% B, G, R; describir la versión corregida.
+% Vecino más cercano con umbral de distancia coseno y margen mínimo frente al segundo candidato.
+% Valores de sec:config-decision, umbral 0,66 y margen 15 % (ParametrosCalibracion.kt hoy tiene
+% 0,84 y 10 %). Aquí solo se describe cómo se implementa la regla, no se vuelve a justificar.
+% Fusión de las últimas lecturas del mismo rostro.
+
+\subsection{Presencia sostenida}
+\label{sec:impl-presencia}
+
+% Confirmación por varias lecturas, identidad que se mantiene por identificador de seguimiento,
+% ventana antes de declarar la salida. Cómo se anuncian llegada y salida con varias personas.
+
+\subsection{Registro guiado por audio}
+\label{sec:impl-registro}
+
+% Protocolo de registro paso a paso. Consentimiento verbal (no se guarda), un solo rostro en
+% pantalla, capturas requeridas (sec:config-decision muestra que varias capturas reconocen mejor
+% que una), fusión de embeddings con descarte de capturas atípicas, dictado
+% del nombre con Vosk y confirmación repitiéndolo, respaldo escrito. Papel del acompañante.
+
+\subsection{Retroalimentación auditiva}
+\label{sec:impl-audio}
+
+% Qué se anuncia y cuándo. Síntesis de voz con TextToSpeech, deduplicación de anuncios, espera
+% antes de anunciar un cambio de estado y regla de convivencia con TalkBack. Contar la
+% simplificación del sistema de voz como decisión con su costo (commits 626cf8c y 33f0824).
+
+\subsection{Gestión de personas}
+\label{sec:impl-gestion}
+
+% Listar, ver, renombrar y eliminar personas. Reutiliza el mismo flujo de nombre por voz del
+% registro. Eliminar cumple la revocación de la Ley 1581 (Cap. 2).
+
+\subsection{Configuración}
+\label{sec:impl-configuracion}
+
+% Dos ejes independientes, rendimiento (Ahorro, Equilibrado, Alto) y adaptación al entorno (Leve,
+% Moderada, Estricta), y por qué no se mezclan. Tabla de parámetros con valor y justificación
+% (alineacion_libro_vs_codigo.md §7). Los perfiles de sensibilidad (hoy Equilibrada 0,84 y
+% Estricta 0,70) deben quedar alineados con sec:config-decision, donde ninguno de los dos cumple la
+% regla y el valor elegido es 0,66 con margen de 15 %.
+
+\section{Observaciones finales}
+\label{sec:cap3-observaciones}
+
+% Qué quedó construido frente a los requerimientos, qué limitaciones se conocen y qué se mide en
+% el Cap. 4.

@@ -1,0 +1,19 @@
+% Evolución de los métodos de reconocimiento facial (Adjabi et al. 2020, Handbook cap. 1).
+\begin{tikzpicture}[
+    font=\small,
+    hito/.style={circle, fill=black, inner sep=1.8pt},
+    epoca/.style={font=\small\bfseries, align=center},
+    familia/.style={draw, rounded corners=2pt, fill=gray!8, text width=3.1cm, align=center,
+                    inner sep=4pt, minimum height=1.9cm}
+  ]
+  \draw[-{Stealth[length=3mm]}, thick] (0,0) -- (15,0);
+  \foreach \x/\anio/\nombre/\desc in {
+      1.8/Años 60 a 80/Geométrico/{Distancias y ángulos entre ojos, nariz y boca},
+      5.6/Años 90/Holístico/{Eigenfaces. El rostro completo en pocas dimensiones},
+      9.4/Años 2000/Textura local/{LBP. Descriptores de pequeñas regiones del rostro},
+      13.2/Desde 2014/Aprendizaje profundo/{Redes convolucionales profundas}} {
+    \node[hito] at (\x,0) {};
+    \node[epoca, above] at (\x,0.15) {\anio};
+    \node[familia, below] at (\x,-0.3) {\textbf{\nombre}\\[2pt]\footnotesize \desc};
+  }
+\end{tikzpicture}

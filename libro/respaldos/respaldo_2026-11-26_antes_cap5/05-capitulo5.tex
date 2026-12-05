@@ -1,0 +1,80 @@
+\chapter{Conclusiones y trabajos futuros}
+\label{cap:conclusiones}
+% Título y secciones 5.1 y 5.2 fijados por el revisor (autor, 2026-11-23). No cambiarlos.
+% Escrito el 2026-11-23. 5.1 responde cada objetivo específico del Cap. 1. Los objetivos 1 a 3 ya se
+% pueden concluir con las cifras del Cap. 3. El objetivo 4 y el objetivo general esperan los
+% resultados del Cap. 4. 5.2 recoge los límites declarados en los Caps. 3 y 4.
+
+\section{Conclusiones}
+\label{sec:conclusiones-finales}
+
+Los requerimientos del aplicativo se definieron a partir de la revisión de los trabajos que usan
+reconocimiento facial para asistir a personas con discapacidad visual. Esa revisión mostró que
+ninguno resuelve a la vez el aviso de personas desconocidas, el registro de personas nuevas en el
+propio teléfono, el seguimiento de la presencia y el funcionamiento sin conexión. De ahí salieron 14
+requerimientos funcionales, agrupados en reconocimiento, registro, gestión de personas,
+configuración e interacción, y los requerimientos no funcionales de conectividad, privacidad,
+accesibilidad, plataforma, almacenamiento, memoria y versiones. Con ellos se cumplió el primer
+objetivo específico.
+
+El segundo objetivo se cumplió con el diseño de DimeQuién. El diagrama conceptual ubica todo el
+proceso dentro del teléfono, sin conexión a INTERNET. La base de datos guarda de cada persona
+registrada su nombre, su embedding y la fecha de su autorización, sin ninguna imagen. Las historias
+de usuario, con sus criterios de aceptación, y el diagrama de navegación organizan siete pantallas
+que se pueden recorrer tocando, por voz, con gestos o con TalkBack.
+
+El tercer objetivo se cumplió con la implementación del aplicativo en Android, con sus módulos de
+configuración, documentación, reconocimiento facial y registro y gestión de personas. El detector, el
+extractor y los valores de decisión se eligieron con pruebas sobre datasets públicos. ML Kit fue el
+único detector de los cuatro comparados que entrega todas las salidas que usa el algoritmo, con un F1
+del 94,6\,\% en rostros cercanos. MobileFaceNet alcanzó una exactitud del 99,5\,\% en LFW y del
+97,7\,\% con cambios de pose, y fue el único de los tres extractores que se llevó al teléfono, donde
+ocupa 6,5\,MB. Con un umbral de 0,67 y un margen de 20\,\%, la simulación reconoció al 99,7\,\% de
+los registrados y dio un nombre al 0,62\,\% de los desconocidos en el grupo demográfico con más
+errores, y al 0,49\,\% en el grupo latino o hispano. El registro pide la autorización de la persona
+antes de encender la cámara, y eliminar a una persona borra todos sus datos, como exige la Ley 1581
+de 2012.
+
+% Por escribir con los resultados del Cap. 4: el cuarto objetivo (pruebas de integración,
+% cuantitativas y con usuarios, con sus cifras frente a los antecedentes) y el cumplimiento del objetivo
+% general, que es identificar a las personas del entorno diferenciando registradas y no registradas.
+
+\section{Trabajos futuros}
+\label{sec:trabajos-futuros}
+
+El reconocimiento se calibró con fotografías y se probó en interiores con buena luz, con rostros a
+una distancia corta y casi de frente. Un trabajo futuro es probarlo con personas reales en las
+condiciones que no se cubrieron, como distancias mayores, poca luz, contraluz, exteriores con sol
+directo, gafas oscuras y tapabocas, y ajustar los filtros y los valores de decisión si hace falta.
+
+La calibración registró diez personas en cada repetición. Con más personas registradas es más
+probable que un desconocido se parezca a alguna, así que conviene estudiar cómo cambia la tasa de
+desconocidos con nombre al crecer la galería, y si el umbral debe ajustarse según el número de
+personas registradas.
+
+El rostro de una persona cambia con el tiempo, con una barba nueva, otro peinado o el paso de los
+años. Hoy la única forma de actualizarlo es eliminar a la persona y registrarla de nuevo. El
+aplicativo podría actualizar el prototipo con las capturas en que reconoce a la persona con mucha
+certeza, o avisar cuando conviene volver a registrarla.
+
+Durante el registro, el aplicativo dice qué corregir cuando hay más de una persona, poca luz, una
+pose inadecuada o movimiento, pero no indica hacia dónde mover el teléfono para encuadrar el rostro.
+Agregar indicaciones de dirección facilitaría el registro sin ayuda.
+
+La prueba con usuarios se hizo con participantes que no usan TalkBack. Falta evaluar el aplicativo
+con usuarios habituales del lector de pantalla y durante un uso prolongado en su vida diaria. Ese uso
+plantea preguntas que una sesión controlada no responde. Anunciar en voz alta que alguien es
+desconocido, delante de esa persona, puede incomodar a ambos, y apuntar la cámara hacia otros puede
+preocupar a quien la usa \cite{akter2020uncomfortable}. Como la deficiencia visual es más frecuente
+con la edad \cite{oms2020informe}, también conviene probar el aplicativo con personas mayores y
+revisar con ellas el volumen, la velocidad y la redacción de los avisos.
+
+Las pruebas se hicieron en un solo teléfono. Queda medir los tiempos, la batería y la memoria en
+teléfonos de gama baja, con Android 8.1 a 10 y poca memoria, que son los que muchos usuarios tienen.
+En esa línea, EdgeFace-XS es más liviano y más rápido que MobileFaceNet con una exactitud
+equivalente, y valdría la pena resolver su conversión a TensorFlow Lite.
+
+Por último, los pesos de MobileFaceNet que usa el aplicativo se publican para investigación no
+comercial \cite{insightfacemodelzoo}. Para distribuir DimeQuién de forma abierta, por ejemplo en una
+tienda de aplicaciones, habría que reemplazarlo por un extractor con una licencia que lo permita o
+entrenar uno propio.

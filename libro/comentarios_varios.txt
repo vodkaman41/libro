@@ -1,0 +1,984 @@
+Aquí tienes el conjunto de observaciones redactado como notas de revisión de un
+director de tesis / evaluador, listo para entregárselo a quien redacta el libro,
+sin imponerle una redacción nueva:
+
+Comentarios generales de evaluación
+
+  - Valoración global: La introducción tiene buena economía del lenguaje, un
+    tono sobrio y una progresión temática clara en sus grandes bloques
+    (contexto, necesidad, requisitos técnicos, marco legal y vacío existente).
+    Sin embargo, requiere ajustes de cohesión entre oraciones, mayor precisión
+    conceptual en algunos puntos y un cierre acorde con un libro de trabajo de
+    grado.
+  - Vacío estructural al cierre: La introducción construye la problemática y
+    señala qué les falta a las herramientas existentes, pero concluye únicamente
+    con la afiliación institucional de los grupos de investigación sin presentar
+    qué propone o desarrolla este trabajo de grado. Es indispensable incluir un
+    cierre que explicite el propósito y alcance de la solución abordada en el
+    libro (y, si la estructura del documento no contempla una sección posterior
+    específica para ello, anticipar brevemente la organización de los
+    capítulos).
+
+Comentarios puntuales por párrafo
+
+Párrafo 1 («En Colombia, más de 1,9 millones...»)
+
+1.  Respaldo de fuentes: La cita [1] aparece al final de la segunda oración. Si
+    la cifra de «más de 1,9 millones» proviene del mismo informe, debe indicarse
+    desde la primera oración para que el dato inicial no quede aparentemente sin
+    soporte bibliográfico.
+2.  Repetición léxica: La expresión «con discapacidad visual» se repite en
+    oraciones contiguas (y cuatro veces a lo largo de la página). Conviene
+    variar la referencia en la tercera oración para aligerar la lectura.
+
+Párrafo 2 («El reconocimiento facial identifica a una persona...»)
+
+3.  Ruptura del hilo conductor con el párrafo 1: El primer párrafo cierra
+    introduciendo el «teléfono inteligente» como herramienta de autonomía, pero
+    este segundo párrafo arranca en frío con una definición general de
+    reconocimiento facial y solo retoma el «dispositivo móvil» en la segunda
+    oración. Debe revisarse la transición entre párrafos y entre ambas frases
+    para que el argumento fluya sin saltos.
+4.  Imprecisión conceptual y referencial: En la primera oración («...a partir de
+    su rostro, una de las señales sociales que se pierden con la discapacidad
+    visual [3]»), el rostro en sí no es una «señal social», sino el medio visual
+    a través del cual se perciben dichas señales o se identifica al
+    interlocutor. Además, en la oración siguiente se retoma esto como «esa
+    información», generando una ligera disonancia entre señal social e
+    información. Revisar ambos referentes y confirmar exactamente qué
+    afirmación respalda la cita [3].
+5.  Desconexión entre contexto y efecto: En la segunda oración se encadenan el
+    dispositivo móvil, una lista amplia de entornos («el hogar, el trabajo o los
+    espacios públicos») y un remate demasiado genérico («influye en la
+    comunicación»). Conviene precisar por qué no reconocer al interlocutor
+    afecta la interacción social y articular esa idea de forma más orgánica con
+    la primera frase.
+
+Párrafo 3 («Para que esa información sirva en una conversación...»)
+
+6.  Unidad temática del párrafo: La primera oración establece dos condiciones
+    para que el sistema sirva en una conversación: inmediatez y no depender de
+    internet. Sin embargo, la segunda oración introduce un tercer elemento que
+    no responde a esa premisa («y los rostros no salen del dispositivo»), el
+    cual pertenece al tema de la privacidad y no al de la fluidez
+    conversacional. Evaluar trasladar ese aspecto de privacidad al inicio del
+    párrafo 4, donde se aborda el manejo de datos biométricos.
+7.  Asimetría, repetición y términos sin contexto:
+      - Se invierte el orden entre los requisitos planteados en la primera
+        oración (inmediatez / internet) y las respuestas de la segunda (sin
+        señal / esperar a la red).
+      - Se repite «esa información» del párrafo anterior.
+      - Aparece el término «el aviso» sin haber indicado previamente que la
+        aplicación notifica al usuario mediante alertas o audio.
+8.  Ortotipografía: Corregir «INTERNET» en mayúsculas sostenidas; en español no
+    es una sigla y debe escribirse en minúscula (o con mayúscula inicial, si se
+    adopta ese criterio de forma consistente).
+
+Párrafo 4 («Reconocer a otras personas exige además...»)
+
+9.  Transición desde el párrafo anterior: El arranque resulta algo abrupto. Si
+    se traslada aquí la idea de que los rostros no salen del dispositivo (del
+    párrafo 3), se logrará un puente natural hacia el problema del
+    almacenamiento y la normativa de datos.
+10. Consistencia terminológica: Aquí se emplea «aplicativo», mientras que en el
+    párrafo 5 se usa «aplicaciones». Debe unificarse el término en todo el
+    capítulo.
+11. Precisión pronominal y puntuación:
+      - Revisar la redacción de «cuando lo pida» al cierre del párrafo, pues el
+        sujeto gramatical de las acciones previas es «un aplicativo» y puede
+        generar ambigüedad sobre quién solicita la eliminación de los datos.
+      - Añadir coma después del conector «Por eso» y revisar la puntuación
+        alrededor de «además».
+
+Párrafo 5 («Ya existen aplicaciones de asistencia...»)
+
+12. Criterio sin justificación previa: Al final se critica que ninguna solución
+    ofrece «un registro guiado por audio», pero en ningún párrafo anterior se
+    explicó por qué es necesario guiar el registro por voz ni qué barrera
+    enfrentan las personas con discapacidad visual al registrar un rostro. Este
+    punto debe fundamentarse antes de usarlo como criterio de diferenciación
+    frente al estado del arte.
+13. Ambigüedad temporal sobre Seeing AI: La frase «anuncia el nombre de una
+    persona registrada cuando aparece frente a la cámara, después de que el
+    usuario le toma tres fotografías [6]» puede interpretarse erróneamente como
+    si las tres fotografías se tomaran durante el encuentro y no en una etapa
+    previa de registro. Aclarar la secuencia temporal.
+14. Alcance de la afirmación comparativa: Afirmar de manera absoluta que
+    «Ninguna está dedicada a reconocer personas sin conexión...» es vulnerable
+    frente a un evaluador si se consideran dispositivos de hardware dedicados
+    disponibles en el mercado (p. ej., lectores portátiles comerciales). Debe
+    acotarse explícitamente a aplicaciones móviles (o al alcance específico que
+    corresponda).
+15. Referencia a la Figura 1.1 y ortotipografía: Confirmar que la Figura 1.1
+    ilustra con claridad las aplicaciones mencionadas y valorar si requiere una
+    referencia más descriptiva en el texto. Corregir nuevamente «INTERNET».
+
+Párrafo 6 («Este trabajo se enmarca en la línea...»)
+
+16. Integración con el cierre de la introducción: Tal como está, este párrafo
+    queda desconectado del argumento central porque falta el puente que presenta
+    qué se realizó en este trabajo de grado. Debe antecederse o integrarse con
+    la declaración explícita del objeto de estudio y el aporte del libro (y
+    revisar si corresponde cerrar con la descripción breve de la estructura del
+    documento).
+
+
+Aquí tienes la revisión completa del Capítulo 3 en formato de comentarios de
+director de tesis / editor / evaluador, sin reescribirle el texto al autor,
+organizada por nivel de prioridad y referenciada por página, sección, figura,
+tabla y algoritmo.
+
+Valoración general del capítulo
+
+Es un capítulo técnicamente muy sólido, claro en su prosa y con un rigor
+experimental destacable (división de datos en calibración/prueba, intervalos de
+confianza, análisis demográfico y transparencia sobre los límites de las pruebas
+con fotografías estáticas). No obstante, un jurado o editor riguroso señalará
+inconsistencias internas entre texto, diagramas y tablas, algunos vacíos
+metodológicos en el reporte de experimentos, y detalles de trazabilidad,
+maquetación y estilo.
+
+1. Observaciones mayores (metodología, coherencia y trazabilidad)
+
+1.  «Versiones» como requerimiento no funcional previo al diseño (p. 29,
+    Tabla 3.1):
+      - Incluir el listado exacto de bibliotecas y modelos elegidos (Kotlin, ML
+        Kit, MobileFaceNet, Vosk, etc.) bajo la categoría de requerimientos no
+        funcionales en 3.2.1 genera una contradicción cronológica y
+        metodológica: en la Tabla 3.2 (épica Investigación y arquitectura,
+        p. 31) y en 3.3.5.2 (p. 47) se explica que dichos modelos fueron
+        seleccionados mediante comparación experimental antes de implementar. Lo
+        que resulta de una selección técnica es una decisión de
+        diseño/arquitectura, no un requerimiento previo. Debe separarse lo que
+        es restricción inicial de lo que es elección tecnológica.
+2.  Contradicción sobre OpenCV en la Figura 3.1 (p. 30):
+      - El rótulo de «Rostro detectado» en la Figura 3.1 indica ML Kit, OpenCV y
+        MobileFaceNet, pero en la Tabla 3.1 (p. 29) no figura OpenCV, y tanto en
+        3.2.2 (p. 29) como en 3.3.5.1 (p. 46) se afirma que la alineación usa
+        funciones gráficas de Android (y OpenCV solo se menciona en relación con
+        Haar Cascade o el orden de canales al leer imágenes). Aclarar o corregir
+        la figura para eliminar la discrepancia.
+3.  Inconsistencias en la evaluación de ML Kit (pp. 44, 48 y 50):
+      - En 3.3.5.1 (p. 44) se reportan cifras concretas de precisión y recall
+        para el modo rápido de ML Kit (90,3 % y 93,1 %), pero en 3.3.5.3 (p. 48)
+        se indica explícitamente que solo se evaluó el modo preciso y la
+        Tabla 3.8 (p. 50) no incluye al modo rápido. Debe documentarse esa
+        medición en 3.3.5.3 o aclarar de dónde provienen esas cifras.
+      - En la Tabla 3.8 (p. 50), la celda de tiempo de ML Kit dice «No aplica,
+        se ejecuta en el teléfono». Aunque no sea comparable directamente con el
+        tiempo en computador de los otros tres detectores, un evaluador esperará
+        conocer cuánto tarda ML Kit por cuadro en el teléfono objetivo para
+        sustentar que cumple con la fluidez en tiempo real.
+      - En 3.3.5.3 (pp. 48–49) falta precisar cómo se filtraron las detecciones
+        falsas en WIDER FACE: si se descartaron únicamente las detecciones que
+        coincidían con rostros anotados menores al 20 % del ancho, o si se
+        descartó toda caja predicha cuyo ancho fuera inferior al 20 %.
+4.  Criterio de edad y tamaño de muestra en calibración y FairFace (pp. 55
+    y 57):
+      - Tanto en la Tabla 3.11 (p. 55) como en 3.3.5.6 (p. 57) se indica que de
+        FairFace se usaron únicamente fotografías de adultos «de 20 años en
+        adelante», pero en ningún lugar se justifica por qué se excluyó a los
+        menores de 20 años. Un jurado preguntará por la razón técnica o ética de
+        ese filtro.
+      - Respecto al pasaje resaltado en la p. 55: si el filtro de pose descarta
+        el 13,7 % de las fotografías de LFW antes de la simulación, debe
+        aclararse qué porcentaje de FairFace también queda descartado por el
+        filtro de pose (en 3.3.5.6 solo se reporta detección de ML Kit) y
+        especificar cuántas personas elegibles de LFW quedaron en cada mitad
+        (calibración y prueba) tras aplicar ese filtro.
+      - También en la p. 54 se afirma de forma amplia que «en las pruebas
+        ninguno recibió el nombre de otro», mientras que en la p. 55 esa
+        afirmación se refiere a la combinación elegida (0,67 y 20 %). Conviene
+        precisar si eso ocurrió en las 366 combinaciones o solo en la elegida.
+5.  Posibles inconsistencias en los pseudocódigos (pp. 39–44):
+      - Algoritmo 3.1 (línea 6) vs. Algoritmo 3.2 (línea 7): En el
+        Algoritmo 3.2, tras 350 ms sin verse, el rostro pasa a ausencia
+        temporal, y si reaparece antes de 650 ms, vuelve a presente «sin
+        anunciarlo». Sin embargo, el Algoritmo 3.1 anuncia cada vez que el texto
+        del recuadro cambia. Debe aclararse qué muestra el recuadro durante la
+        ausencia temporal o cómo se suprime el nuevo anuncio para que ambos
+        algoritmos no se contradigan.
+      - Algoritmo 3.3 (p. 42): El ciclo repetir ... hasta que haya prototipo no
+        contempla ninguna condición de salida si el usuario cancela o abandona
+        el proceso, quedando formalmente como un bucle infinito en caso de fallo
+        reiterado.
+      - Algoritmo 3.4 (p. 44): Se afirma en 3.3.5 (p. 42) que este proceso lo
+        comparten Visión y Agregar persona, pero la línea 9 ejecuta decidir su
+        nombre con el Algoritmo 3.5 (paso exclusivo de Visión) y la línea 3
+        exige tres cuadros seguidos. Conviene indicar explícitamente en qué
+        punto divergen ambas pantallas.
+6.  Trazabilidad entre requerimientos, diseño, implementación y conclusiones
+    (pp. 27–28, 38, 59–60):
+      - En 3.3.3 (p. 38) se introducen las acciones Repetir y Pausar anuncios
+        (en cumplimiento de WCAG), pero estas funciones no aparecen en los
+        requerimientos funcionales (3.2.1), ni en las historias de usuario
+        (Tabla 3.2), ni en la Tabla 3.13 (p. 59).
+      - La Tabla 3.13 (p. 59) se titula «Requerimientos funcionales y sección
+        donde se implementan», pero sus filas 9, 10 y 11 remiten a la sección
+        3.2.4 (Diagrama de navegación, dentro de Diseño) y no a subsecciones de
+        3.3 (Implementación). Revisar si la implementación de comandos de voz y
+        gestos debe documentarse en 3.3 o si debe ajustarse el título/alcance de
+        la tabla.
+      - En las Conclusiones (3.4) se verifica el cumplimiento de casi todos los
+        requerimientos no funcionales, pero no se menciona si se comprobó el
+        límite mínimo de Memoria (4 GB de RAM) ni se incluye un breve cierre que
+        conecte con el siguiente capítulo (dado que el párrafo final de la p. 60
+        abre precisamente las limitaciones de evaluar solo con fotografías
+        estáticas).
+
+2. Observaciones por sección (contenido, claridad y figuras)
+
+  - Encabezado del capítulo (p. 27): El título «Diseño e Implementación de
+    DimeQuién» se corta ligeramente en el margen derecho. Ajustar tamaño o salto
+    de línea.
+  - 3.2.1 — Accesibilidad y TalkBack (pp. 27–28, 34):
+      - En la p. 27 se indica que los requerimientos piden «ajustar la velocidad
+        de la voz y no depender de un botón en pantalla», y en la p. 28 se exige
+        «no depender de la pantalla, con TalkBack activo o sin él». Sin embargo,
+        en la p. 34 se explica que con TalkBack activo los gestos propios se
+        desactivan y se reemplazan por la barra inferior (en pantalla) y
+        comandos de voz (que requieren activar el micrófono mediante botón o
+        tecla de volumen). Conviene matizar estas afirmaciones para evitar que
+        parezcan contradictorias y aclarar si el ajuste de velocidad de voz
+        aplica solo cuando TalkBack está desactivado.
+      - En la p. 28 se listan «la sensibilidad, la exigencia y el rendimiento»
+        sin haberlos definido aún; indicar brevemente qué significan o remitir a
+        la sección 3.3.1.
+      - El texto introductorio de 3.2.1 (p. 27) señala que los tres primeros
+        requerimientos no funcionales aplican de forma transversal; aclarar por
+        qué los demás no se consideran transversales o distinguir entre
+        atributos de calidad y restricciones técnicas.
+  - 3.2.1 — Almacenamiento (p. 29, texto resaltado): Se indica que el paquete
+    ocupa 99,8 MB y que al abrirse por primera vez guarda 58 MB (casi todo el
+    modelo de voz), cuando en la p. 30 se afirma que todos los modelos vienen
+    dentro del aplicativo. Para evitar confusión en un lector no familiarizado
+    con Android/Vosk, explicar brevemente que esos 58 MB corresponden al
+    desempaquetado/descompresión en almacenamiento interno del modelo ya
+    incluido en el paquete.
+  - 3.2.2 — Diagrama conceptual y base de datos (pp. 29–31):
+      - En la p. 29 se explica que el parecido se decide «según un límite
+        llamado umbral», omitiendo el segundo criterio (el margen), que luego es
+        central en 3.3.5.1 y 3.3.5.5.
+      - En la p. 30 se menciona el permiso de INTERNET en el manifiesto («no
+        incluye el de INTERNET, incluso si alguna biblioteca lo agrega»).
+        Conviene precisar técnicamente cómo se impide que una dependencia
+        externa lo inyecte durante la compilación en Android.
+      - Figura 3.1 (p. 30): (a) La silueta del dispositivo en la fotografía
+        corresponde a un iPhone, aunque el rótulo inferior dice «Teléfono
+        Android»; (b) la flecha superior izquierda entre el teléfono y la
+        persona apunta hacia la persona aunque la acción es capturar su rostro;
+        (c) revisar la conveniencia académica y de derechos de imagen de
+        utilizar fotografías de una celebridad/película (Leonardo DiCaprio, cuyo
+        nombre varía entre «Leonardo» en Fig. 3.1/3.6 y «Dicaprio» en Fig. 3.7)
+        en las capturas de interfaz del producto final.
+      - En el texto sobre la base de datos (p. 30), se introduce el término
+        «prototipo» antes de definir cómo se construye (fusión de capturas) y la
+        Figura 3.2 (p. 31) no representa la restricción de unicidad del campo
+        nombre mencionada en el texto ni los tipos de datos esperados en un
+        diagrama relacional.
+  - 3.2.3 — Historias de usuario (pp. 31–32):
+      - Los nombres de las épicas en la Tabla 3.2 no coinciden exactamente con
+        las categorías de 3.2.1 (Gestión de personas vs. Gestión de identidades;
+        Interacción vs. Interfaz gráfica), y la primera épica (Investigación y
+        arquitectura) no corresponde a «una parte del aplicativo» como afirma el
+        texto introductorio.
+      - Algunas historias de usuario en la Tabla 3.2 contienen referencias
+        exactas a valores calibrados posteriormente (0,67, 0,60, Tabla 3.5).
+        Aclarar en el texto cómo se integraron esos criterios dentro del flujo
+        ágil.
+  - 3.2.4 — Diagrama de navegación (pp. 33–35):
+      - La Figura 3.3 muestra flechas unidireccionales desde Menú de inicio
+        hacia Configuración, Guía y Visión, y el texto indica que «La Guía
+        termina en Visión». Esto entra en aparente tensión con las Tablas 3.3
+        y 3.4, donde se señala que por voz o gestos se puede ir a Menú de
+        inicio, Configuración, Guía o Visión desde cualquier pantalla. Aclarar
+        que el diagrama representa el flujo principal y no todas las
+        transiciones globales.
+      - El texto dentro de las miniaturas de pantallas de la Figura 3.3 resulta
+        demasiado pequeño para leerse en versión impresa.
+      - En la p. 34, aclarar cómo maneja el teclado para dictado/escritura de
+        nombres un usuario con discapacidad visual que use el aplicativo sin
+        TalkBack en versiones de Android anteriores a la 13.
+  - 3.3 — Implementación general y módulos (pp. 35–43):
+      - En la p. 35 se indica que los elementos señalados en las figuras usan
+        «círculos negros», pero solo la Figura 3.6 usa círculos negros
+        rellenos; las Figuras 3.4, 3.5, 3.7 y 3.8 usan círculos blancos con
+        borde oscuro. Unificar la convención visual o ajustar la descripción.
+      - En 3.3.1 (p. 36), las cifras de eficacia de las sensibilidades Normal y
+        Estricta (99,7 %, 0,62 %, 99,2 %, 0,37 %) aparecen sin remitir a la
+        sección 3.3.5.5, donde se demuestra de dónde salen. Lo mismo ocurre en
+        la Tabla 3.5 (p. 37) con los valores numéricos de brillo, variación de
+        intensidad y nitidez, cuyas fórmulas/escalas apenas se explican en la
+        p. 46.
+      - En 3.3.2 (p. 37), la Lección 2 de la Guía pide agregar a «alguien que
+        esté con él», lo cual contrasta con la historia de usuario de la
+        Tabla 3.2 (p. 31: «para aprender a usar el aplicativo por mi cuenta»).
+        Indicar si el usuario puede omitir esa práctica con Siguiente o cómo
+        resuelve esa lección si está solo.
+      - En 3.3.3 (p. 38), mostrar en una sola cadena de ejemplo cómo se combinan
+        los nombres registrados y las personas desconocidas (y cómo se anuncia
+        la coma o conjunción).
+      - En 3.3.4 (p. 41), aclarar si el umbral de quietud (12 píxeles durante 5
+        cuadros) es fijo en el código o configurable, ya que en 3.3.1 se
+        enfatiza que los parámetros no están fijos en el código.
+      - En la Figura 3.8 (p. 43): (a) en la pantalla de lista aparece el nombre
+        de prueba «Ferrusha» y «Juan Juan», que conviene revisar para una
+        presentación formal; (b) en la pantalla de detalle se anuncia por voz la
+        opción «salir», pero no hay un botón equivalente en pantalla pese a que
+        en la p. 34 se afirma que cada opción que se dice coincide con su botón.
+  - 3.3.5 — Proceso de reconocimiento facial y pruebas (pp. 43–58):
+      - En 3.3.5.1 (p. 43) se habla de «cinco pasos» agrupando pares, cuando el
+        desarrollo inmediato tiene siete apartados en negrita (Detección, Filtro
+        de pose, Alineación, Filtro de calidad, Extracción, Fusión, Decisión).
+        Conviene alinear el conteo con los subtítulos reales.
+      - En Extracción (p. 46) y en 3.3.5.4 (p. 53), precisar que la conversión
+        de MobileFaceNet «con números de 16 bits» corresponde a coma flotante
+        de 16 bits (float16), para evitar confundirlo con cuantización entera
+        (int16).
+      - En 3.3.5.2 (p. 47), la descripción «CFP-FP (Celebrities in
+        Frontal-Profile, en su protocolo frente y perfil)» resulta redundante.
+      - En 3.3.5.4 (p. 52), se afirma que en LFW los tres extractores «superan
+        el 99,5 % de exactitud», cuando en la Tabla 3.10 MobileFaceNet marca
+        exactamente 99,5 % (lo iguala, no lo supera). Asimismo, aclarar en el
+        texto de la p. 53 en qué conjunto de datos se verificó que el modelo
+        convertido a TFLite mantiene exactamente la misma exactitud que el
+        original.
+      - En 3.3.5.6 (p. 57), tener en cuenta que al calcular el umbral común para
+        FAR = 0,1 % «con todos los pares juntos», los grupos con mayor cantidad
+        de imágenes (p. ej., blanco) pesan más en el cálculo global que los
+        grupos más pequeños (p. ej., Medio Oriente).
+
+3. Observaciones editoriales, tipográficas y de maquetación
+
+1.  Uso de INTERNET en mayúsculas sostenidas: Aparece en pp. 28, 29, 30, 43 y 48
+    (y en la Figura 3.1). Según la ortografía del español, debe escribirse en
+    minúscula (internet) o, si se trata como nombre propio, con mayúscula
+    inicial (Internet), nunca todo en mayúsculas.
+2.  Puntuación con comillas (normativa RAE): En múltiples diálogos citados se
+    deja el punto final dentro de las comillas antes de una coma, una conjunción
+    o un punto exterior (p. ej., celular.", en p. 35; configuración." y y
+    siguiente.". en p. 37; adelante.", en p. 38; sí." (1). y sí.", en p. 41;
+    fotos." y en p. 42). En español, los signos de puntuación de cierre del
+    enunciado deben ir fuera de las comillas y evitar la duplicación de punto.
+3.  Desbordamiento en la Tabla 3.10 (p. 52): La palabra «Parámetros» en el
+    encabezado de la segunda columna invade/toca la línea divisoria vertical de
+    la columna siguiente. Ajustar el ancho de columna o el ajuste de línea.
+4.  Línea huérfana entre figuras (p. 58): Las palabras latino o hispano. quedan
+    aisladas entre las Figuras 3.14 y 3.15, rompiendo la continuidad de lectura
+    del último párrafo de la p. 57. Reubicar los flotantes en LaTeX para evitar
+    ese corte.
+5.  Puntuación y estilo puntual:
+      - En la p. 30 («De las personas no registradas... no se guarda ningún
+        dato, su rostro se procesa...») hay dos oraciones independientes
+        separadas solo por coma; reemplazar por punto y seguido o punto y coma.
+      - En las Tablas 3.2 y 3.3, unificar el uso de comillas o cursivas cuando
+        se citan literalmente palabras clave o mensajes de voz (p. ej., «Ya
+        tengo las fotos» y «eliminar» aparecen a veces sin marcas en las tablas
+        y entre comillas en el texto).
+
+
+
+En términos estrictamente de redacción y estilo, el capítulo parte de una virtud
+importante: la prosa es directa, económica y libre de relleno retórico. Se lee
+rápido y no abruma con tecnicismos innecesarios.
+
+Sin embargo, esa misma economía expresiva provoca varios hábitos de escritura
+recurrentes que le restan pulcritud académica al texto. Estos son los
+comentarios editoriales enfocados únicamente en redacción:
+
+1. Sintaxis y puntuación (el problema más recurrente)
+
+  - Abuso de la yuxtaposición con coma («comas empalmadas»): Con mucha
+    frecuencia se unen dos oraciones independientes (con verbos y sujetos
+    distintos) usando apenas una coma, en lugar de punto y seguido, punto y coma
+    o un conector lógico. Esto vuelve la lectura telegráfica. Ejemplos para
+    revisar:
+      - p. 30: «...no se guarda ningún dato, su rostro se procesa en el momento
+        y se descarta.»
+      - p. 37: «Estas dos no son simulaciones, se hacen en las pantallas
+        reales...»
+      - p. 40: «Un desconocido no pasa por esos estados, se anuncia en cuanto
+        aparece...»
+      - p. 47: «Ningún modelo se reentrenó, todos se usaron como los publican
+        sus autores.»
+      - p. 52: «...la exactitud se mide en la parte restante, esto se repite
+        diez veces...»
+      - p. 54: «No es un experimento, cada par ilustra un caso.»
+      - p. 59: «...funcionan dentro del teléfono, la base de datos guarda
+        embeddings y no imágenes, cada pantalla se puede usar...»
+  - Comas en lugar de dos puntos antes de enumeraciones: Al presentar listas o
+    desgloses dentro del párrafo se usa coma donde corresponde dos puntos (:),
+    lo que dificulta distinguir dónde termina la idea general y dónde empieza la
+    enumeración. Revisar, entre otros, p. 36 («cuatro ajustes, Sensibilidad...»,
+    «dos valores, Normal...», «tres valores, Lenta...») y p. 43 («cinco pasos,
+    la detección...», «cinco puntos de referencia, el centro...», «tres ángulos
+    de la cabeza, el giro...»).
+  - Comas faltantes o innecesarias:
+      - Faltan comas tras conectores o complementos introductorios en varios
+        puntos (p. ej., «Además debe reconocer...» en p. 48, «En la simulación
+        cada fotografía...» en p. 55, «Por defecto el aplicativo...» en p. 47).
+      - En p. 27 («...las historias de usuario, organizadas con Scrum, y el
+        diagrama de navegación»), la aposición entre comas dentro de una
+        enumeración también separada por comas entorpece la lectura; conviene
+        usar paréntesis o reordenar.
+      - En p. 52 («Los rostros se detectaron con SCRFD y no con ML Kit, por dos
+        razones.»), la coma antes del complemento causal rompe la fluidez de la
+        oración.
+
+2. Registro académico y precisión léxica
+
+  - Giros conversacionales o coloquiales: El capítulo alterna un tono técnico
+    serio con expresiones propias del habla cotidiana que desentonan en un libro
+    de trabajo de grado. Revisar pasajes como:
+      - «no le deja abrir conexiones» (p. 30),
+      - «Si la práctica no sale» (p. 37),
+      - «cuando cada paso sale bien a la primera» y «también cuando algo falla»
+        (p. 41),
+      - «el extractor se equivoca más» (pp. 45, 57),
+      - «puede salir borroso» (p. 46),
+      - «para que la elección no se acomodara a ellos» (p. 54),
+      - «las cifras que se informan salen de la otra mitad» (p. 55),
+      - «sin pasar el límite» (p. 56).
+  - Personificaciones impropias de pruebas u objetos: En algunos tramos se
+    atribuyen acciones humanas a entidades abstractas, restando rigor. El caso
+    más claro está en p. 46 («Las pruebas de calibración y por grupo demográfico
+    detectaron con ML Kit»), donde la prueba pasa a ser el sujeto que ejecuta la
+    detección. Algo similar ocurre en p. 27 («Los requerimientos... Piden
+    convivir...») o p. 47 («el extractor, que espera la plantilla»).
+  - Imprecisión terminológica puntual:
+      - En p. 60 se habla de «dos límites» para referirse a las limitaciones
+        metodológicas del estudio. En un capítulo lleno de límites numéricos y
+        umbrales, usar límites en lugar de limitaciones genera confusión
+        innecesaria.
+      - En p. 56, la frase «que el aplicativo diga menos nombres a desconocidos»
+        sugiere sintácticamente que la aplicación le habla a desconocidos, en
+        lugar de indicar que asigna menos nombres erróneos a personas no
+        registradas.
+
+3. Repeticiones, cacofonías y ambigüedades
+
+  - Saturación de «el aplicativo» como sujeto: Gran parte de las oraciones de
+    las secciones 3.2 y 3.3 arrancan con «El aplicativo...», volviendo monótono
+    el ritmo narrativo y ocultando en ocasiones si quien actúa es un módulo
+    concreto, el algoritmo o el sistema completo.
+  - Repeticiones cercanas en una misma oración o párrafo:
+      - p. 29: «...de la persona registrada más parecida si el parecido es
+        suficiente...»
+      - p. 39: «...combina lo que ve en la comprobación actual con lo que
+        vio...»
+      - p. 57: «En su grupo con más errores acepta por error 5,1 veces más pares
+        que en su grupo con menos errores...»
+      - p. 59: «Las pruebas del proceso de reconocimiento facial sustentan los
+        modelos y los valores del reconocimiento facial» (y en el párrafo previo
+        se repite «la base de datos» en dos cláusulas seguidas).
+  - Ambigüedades referenciales y elipsis forzadas:
+      - p. 30: «...lo que el usuario eligió para él»; el pronombre él queda
+        demasiado lejos de su antecedente (cada ajuste), con un sustantivo
+        femenino (la velocidad de la voz) en medio que distrae la concordancia.
+      - p. 35: Encadenamiento de relativos («...los elementos que explica el
+        texto, que los cita entre paréntesis»).
+      - p. 41: En «La Figura 3.7 muestra sus pantallas..., y el Algoritmo 3.3 lo
+        que hace el aplicativo...», la elipsis del verbo obliga a releer la
+        frase.
+      - p. 48 y 55: Se dejan verbos transitivos sin objeto explícito («con qué
+        criterio se eligió» en p. 48; «no se usó para elegir» en p. 55).
+      - p. 54: «...así que su fracción es 100 % menos la TPIR»; el posesivo su
+        no deja claro de inmediato a qué subconjunto exacto se refiere.
+  - Concordancia gramatical:
+      - p. 49: «...el F1 resume las dos en un solo valor». Dado que
+        inmediatamente antes se escribió el recall (masculino) y la precisión
+        (femenino), la concordancia debe hacerse en masculino (los dos) o
+        explicitar el sustantivo femenino (las dos métricas).
+      - p. 28: En «Permitir consultar las personas registradas», falta la
+        preposición a de complemento directo de persona (que sí se usa dos
+        líneas abajo en «eliminar a una persona»).
+
+4. Cohesión verbal y convenciones de estilo
+
+  - Cambios abruptos de tiempo verbal: En la descripción de métodos y
+    experimentos predominan los verbos en pasado, pero en pasajes como p. 52
+    («...se midió con validación cruzada... El umbral se elige... la exactitud
+    se mide... esto se repite...») se salta sin transición del pretérito al
+    presente dentro del mismo bloque metodológico. Conviene mantener un criterio
+    temporal uniforme para el relato de pruebas ya ejecutadas frente a la
+    descripción del funcionamiento del sistema.
+  - Falta de jerarquía tipográfica para etiquetas de interfaz, estados y
+    comandos: A lo largo del capítulo se mezclan sin marca visual (cursivas o
+    comillas) nombres propios de pantallas (Visión, Personas), niveles (Normal,
+    Estricta, Equilibrado), estados (sin confirmar, presente, ausencia
+    temporal), parámetros y palabras clave de voz (salir, repetir, empezar).
+    Esto produce frases visualmente ambiguas como «En Personas, abre el detalle
+    de esa persona» (p. 34), «un rostro pasa de sin confirmar a presente»
+    (p. 40) o «con las opciones editar, salir y eliminar» (p. 42). Definir y
+    aplicar una convención tipográfica consistente facilitará mucho la lectura.
+  - Transiciones entre párrafos: En varios apartados (especialmente en 3.3.1,
+    3.3.4 y 3.3.5.1), los párrafos se suceden como fichas técnicas
+    independientes sin conectores de transición que guíen al lector sobre por
+    qué se pasa de un aspecto a otro.
+  - Ortotipografía repetida (ya señalada, pero clave en redacción): Unificar la
+    escritura de internet (no en mayúsculas sostenidas) y corregir la colocación
+    de puntos y comas fuera de las comillas en todas las citas de mensajes de
+    voz (pp. 35, 37, 38, 41, 42).
+Esa preocupación tiene mucho sentido, porque al revisar el Capítulo 3 con lupa
+se nota que los mismos patrones de desconexión que sentiste en la Introducción
+sí reaparecen aquí, sobre todo en las secciones descriptivas (3.2 y
+3.3.1–3.3.4).
+
+La buena noticia es que en la parte experimental (3.3.5.2 a 3.3.5.6) el flujo
+mejora muchísimo: allí la narrativa sigue un orden natural (qué se buscaba
+\rightarrow cómo se probó \rightarrow qué resultó \rightarrow qué se eligió) y
+casi no comete esos saltos.
+
+Para que sepas exactamente qué vigilar (y qué pedirle corregir a quien redacta),
+aquí está el mapa de los 4 vicios exactos de la Introducción repetidos en el
+Capítulo 3:
+
+1. El vicio del «párrafo 2 de la Introducción»: arrancar en frío y saltar de tema entre párrafos
+
+En la Introducción sentiste que las frases no se daban la mano entre un párrafo
+y otro. En el Capítulo 3 eso ocurre cada vez que el texto funciona como fichas
+sueltas en lugar de un relato continuo:
+
+  - Sección 3.2.1 (p. 27, primer párrafo): En un mismo bloque se comprimen tres
+    ideas distintas sin transición real: la diferenciación frente a otras apps,
+    la Ley 1581 de 2012 y la accesibilidad con TalkBack.
+  - Sección 3.2.2 (pp. 29–30): Es el ejemplo más parecido al de la Introducción.
+    Cuatro párrafos seguidos arrancan «en frío», cambiando de sujeto sin puente:
+    primero el flujo de reconocimiento, luego el usuario/acompañante, luego el
+    manifiesto de Android y luego las tablas de la base de datos.
+  - Sección 3.2.4 (pp. 33–35): El tema de TalkBack / Sin TalkBack queda partido
+    en dos lugares: se menciona al final de la p. 33, se interrumpe en la p. 34
+    para explicar los nombres con Vosk y Android 12/13, y vuelve a retomarse más
+    abajo en esa misma p. 34.
+  - Sección 3.3.1 (pp. 35–36): El párrafo 1 empieza describiendo las partes de
+    la pantalla (Figura 3.4), pero el párrafo 2 interrumpe ese recorrido para
+    hablar de que los parámetros no están fijos en el código, y luego el
+    párrafo 3 vuelve a describir los ajustes uno por uno.
+  - Sección 3.3.4 (p. 41, párrafo 1): Empieza comparando qué muestra la
+    Figura 3.7 frente al Algoritmo 3.3 y, sin conector, salta a explicar quién
+    escucha las instrucciones (si el usuario o el acompañante).
+
+2. El vicio del «párrafo 3 y 5 de la Introducción»: el «invitado sorpresa»
+
+En la Introducción, el párrafo sobre velocidad/internet metía la privacidad al
+final sin avisar, y el párrafo 5 criticaba la falta de «registro guiado por
+audio» sin haberlo justificado antes. En el Capítulo 3 este vicio aparece como
+información adelantada o colada al final de un párrafo:
+
+  - En 3.3.1 (p. 36, párrafo superior): En medio de la explicación de la
+    pantalla de Configuración se sueltan cifras de calibración y de sesgo
+    demográfico («99,7 %», «en el grupo de personas con más errores, recibe un
+    nombre el 0,62 %») cuando el lector todavía no sabe qué datasets se usaron
+    ni que existió una prueba por grupos demográficos (eso aparece 20 páginas
+    después).
+  - En 3.3.3 (p. 38, segundo párrafo): El párrafo trata sobre la regla de no
+    repetir anuncios cuando las personas no cambian, pero al final mete de golpe
+    las acciones Repetir y Pausar anuncios y las pautas WCAG, elementos que ni
+    siquiera figuraban en los requerimientos ni en la sección previa de
+    TalkBack.
+  - En 3.3.5.1 (pp. 44–46): Al explicar el algoritmo cuadro a cuadro, se
+    incrustan resultados de experimentos futuros (modo rápido de ML Kit en
+    p. 44, caída del 99,5 % al 97,7 % en p. 45, prueba RGB vs. BGR en LFW y
+    mención a OpenCV en p. 46) antes de haber presentado los datasets o las
+    pruebas.
+
+3. El vicio del «referente cambiante o sin presentar»
+
+En la Introducción pasaba con señal social \rightarrow esa información, o el
+aviso sin haberlo definido. En el Capítulo 3 vuelve a pasar con términos
+técnicos y nombres propios del sistema:
+
+  - embedding vs. prototipo (pp. 28–46): Primero se habla solo de embedding,
+    luego en la p. 30 se igualan como si fueran lo mismo («su embedding, que es
+    el prototipo»), en la Tabla 3.2 (p. 32) se usa prototipo, y apenas en la
+    p. 42/46 el lector entiende la diferencia real (un embedding es de un
+    cuadro; el prototipo es la fusión de varios).
+  - Nombres de módulos que cambian: Gestión de personas (3.2.1), Gestión de
+    identidades (Tabla 3.2) y Personas (3.3.4).
+  - Conceptos usados en listas y tablas antes de definirse: sensibilidad /
+    exigencia / rendimiento (p. 28, explicados en p. 36); valores de brillo /
+    variación / nitidez (Tabla 3.5, p. 37, explicados en p. 46); métricas TAR /
+    FAR / TPIR / FPIR (Tabla 3.7, p. 48, definidas en pp. 52–54).
+
+4. El vicio del «cierre abrupto sin remate»
+
+Así como la Introducción cerraba con el párrafo suelto de los grupos PSI y GUIA
+sin decir qué hizo la tesis, aquí ocurre algo similar en dos cierres:
+
+  - Final de 3.2.4 (p. 35): La sección de Diseño termina de golpe hablando de
+    los diálogos de permisos de cámara y micrófono, sin una frase de síntesis
+    antes de pasar a Implementación.
+  - Final de 3.4 Conclusiones (p. 60): El capítulo cierra literalmente sobre las
+    dos limitaciones de las pruebas con fotografías estáticas, dejando al lector
+    en suspenso sin una frase final que conecte con el siguiente capítulo.
+
+Cómo detectarlos tú mismo en el resto del libro (regla rápida para revisar otros capítulos)
+
+Cuando leas cualquier página de los capítulos que faltan (como el marco teórico
+o la evaluación con usuarios), hazle estas cuatro preguntas rápidas a cada
+párrafo para cazar estos vicios al vuelo:
+
+1.  ¿La primera frase de este párrafo recoge algún hilo de la última frase del
+    párrafo anterior? Si la respuesta es no y sientes que cambiaste de ficha
+    técnica, hay un arranque en frío.
+2.  ¿La última frase del párrafo metió un concepto que no estaba anunciado en la
+    primera frase? Si sí, probablemente hay un invitado sorpresa que pertenece a
+    otro párrafo.
+3.  ¿Aparece algún nombre técnico, sigla o cifra que solo se explica páginas más
+    adelante sin haber puesto siquiera «(véase la Sección X)»? Si sí, el lector
+    va a sentir que algo «salió de la nada».
+4.  ¿El párrafo o sección termina con un dato suelto (como permisos o una
+    limitación) sin redondear la idea? Si sí, falta la frase de cierre o de
+    transición.
+Aquí tienes una revisión meticulosa, sección por sección, de todo el Capítulo 3
+(pp. 27–60), manteniendo el formato de hoja de evaluación de director de tesis /
+editor, integrando tanto el fondo técnico-metodológico como la redacción, la
+coherencia visual y los detalles formales (sin proponer reescrituras).
+
+Título y 3.1. Introducción (p. 27)
+
+  - [Maquetación] El título del capítulo («Diseño e Implementación de
+    DimeQuién») se corta ligeramente en el margen derecho; ajustar tamaño
+    tipográfico o salto de línea.
+  - [Redacción / Precisión] En la tercera oración («...describe los módulos de
+    configuración, de documentación, de reconocimiento facial y de registro y
+    gestión de personas, y el proceso de reconocimiento facial que comparten»),
+    la cláusula «que comparten» queda sintácticamente ligada a los cuatro
+    módulos, cuando el proceso de reconocimiento facial no es compartido por
+    Configuración. Acotar qué módulos lo comparten.
+  - [Coherencia estructural] Se anuncia el diseño (que incluye historias de
+    usuario con Scrum) y luego la implementación, incluyendo la selección de
+    modelos por comparación en datasets. Conviene explicar brevemente por qué la
+    selección de modelos aparece al final de la implementación (3.3.5.2) si
+    cronológicamente se realizó antes de implementar.
+  - [Redacción] En la segunda oración hay acumulación de comas («...las
+    historias de usuario, organizadas con Scrum, y el diagrama de navegación»);
+    usar paréntesis o reordenar. El cierre («sobre lo construido») resulta algo
+    informal.
+
+3.2.1. Requerimientos funcionales y no funcionales (pp. 27–29)
+
+  - [Coherencia / Hilo] El primer párrafo comprime sin transiciones tres
+    orígenes distintos de requerimientos: diferenciación frente a apps previas
+    (VisioFace, Be My Eyes), Ley 1581 de 2012 y accesibilidad con TalkBack.
+    Separar o articular mejor esas tres motivaciones.
+  - [Fondo / Precisión] Verificar que la afirmación sobre VisioFace [19] y Be My
+    Eyes [7] sea exacta frente a lo expuesto en el Capítulo 2 (que no parezca
+    que Be My Eyes resuelve alguna de las tres funciones de reconocimiento
+    automático local).
+  - [Redacción / Fondo] «Piden convivir con ese lector, ajustar la velocidad de
+    la voz y no depender de un botón en pantalla»: personifica a los
+    requerimientos («Piden»), entra en tensión con el hecho de que con TalkBack
+    sí se depende de botones en pantalla (barra inferior / Hablar, p. 34) y
+    mezcla el ajuste de velocidad propio de la app (que solo opera sin TalkBack)
+    con los requerimientos de TalkBack.
+  - [Trazabilidad en funcionales]
+      - Falta explicitar el requerimiento funcional de retroalimentación por voz
+        para corregir encuadre, luz o pose durante el registro (clave en 3.3.4 y
+        Tabla 3.2) y las funciones de Repetir y Pausar anuncios exigidas por
+        WCAG (p. 38).
+      - El último ítem de Interacción («gestos táctiles propios del aplicativo»)
+        describe una solución de diseño específica más que un requerimiento
+        funcional, y entra en conflicto con su desactivación bajo TalkBack.
+      - En Configuración se nombran «sensibilidad, exigencia y rendimiento»
+        antes de que el lector sepa qué significan en este sistema.
+  - [Redacción en funcionales] Inconsistencia de paralelismo en las viñetas:
+    Reconocimiento, Registro e Interacción inician con infinitivo directo
+    (Detectar, Solicitar, Recibir), mientras Gestión de personas y Configuración
+    anteponen «Permitir...». Además, en «Permitir consultar las personas
+    registradas» falta la preposición a antes de las personas.
+  - [Fondo en no funcionales]
+      - Aclarar por qué solo «los tres primeros» se consideran transversales,
+        cuando Plataforma, Almacenamiento y Memoria también aplican a todo el
+        sistema.
+      - En Privacidad, se dice guardar «únicamente los embeddings..., sin
+        almacenar imágenes», pero el sistema también almacena nombre y fecha de
+        registro; precisar la redacción.
+      - En Plataforma, se fija Android 8.1 como mínimo, pero en la p. 34 se
+        indica que el dictado de nombres requiere Android 13; dejar prevista
+        aquí esa degradación controlada.
+      - En Almacenamiento (resaltado en rosa, p. 29): explicar por qué un APK de
+        99,8 MB guarda 58 MB adicionales al abrirse por primera vez
+        (descompresión/desempaquetado local del modelo de voz incluido), y
+        corregir la coma empalmada (99,8 MB, al abrirse...).
+      - En Memoria: justificar de dónde surge el mínimo de 4 GB de RAM (y
+        verificar su cumplimiento en 3.4).
+      - En Versiones (Tabla 3.1): metodológicamente, fijar aquí los modelos
+        elegidos en 3.3.5.2 (ML Kit, MobileFaceNet, Vosk) es contradictorio con
+        presentar su elección como resultado de una comparación experimental
+        posterior.
+  - [Forma / Tabla 3.1] Corregir INTERNET en mayúsculas. En Tabla 3.1,
+    TensorFlow Lite repite 2.16.1 en la misma celda, y 16 bits en MobileFaceNet
+    debe especificarse como coma flotante de 16 bits (float16).
+
+3.2.2. Diagrama conceptual (pp. 29–31)
+
+  - [Hilo / Cohesión] Los cuatro párrafos de esta sección arrancan «en frío» con
+    cambios bruscos de sujeto (Todo ocurre... \rightarrow El usuario...
+    \rightarrow El manifiesto... \rightarrow La base de datos...).
+  - [Redacción / Precisión]
+      - En p. 29: cacofonía en «más parecida si el parecido es suficiente»;
+        además se menciona solo el umbral omitiendo el margen.
+      - En p. 29–30: se afirma que Vosk y el dictado funcionan «los dos sin
+        conexión», pero inmediatamente después (p. 30) se menciona la descarga
+        del modelo de idioma; matizar que opera sin conexión una vez instalado
+        dicho paquete.
+      - En p. 30: giro coloquial («no le deja abrir conexiones»), INTERNET en
+        mayúsculas, y explicación imprecisa sobre el manifiesto (indicar cómo se
+        bloquea técnicamente que las dependencias agreguen ese permiso al
+        compilar).
+      - En p. 30 (base de datos): coma empalmada («...ningún dato, su rostro se
+        procesa...»), pronombre ambiguo («para él» lejos de cada ajuste), y uso
+        de «prototipo» como sinónimo de «embedding» antes de explicar la fusión
+        de capturas.
+  - [Figura 3.1 y Figura 3.2]
+      - Figura 3.1 (p. 30): (1) El texto bajo Rostro detectado cita OpenCV, lo
+        cual contradice la Tabla 3.1 y el texto de 3.2.2/3.3.5.1 (que usan
+        funciones gráficas de Android); (2) la ilustración del teléfono
+        corresponde a un iPhone, pese al rótulo «Teléfono Android»; (3) la
+        flecha superior izquierda apunta del teléfono hacia la persona aunque la
+        acción es capturar; (4) evaluar la pertinencia académica y de derechos
+        de imagen de usar fotografías de una película/celebridad (Leonardo
+        DiCaprio) en las figuras del sistema; (5) el rótulo Audífonos omite el
+        parlante mencionado en el texto.
+      - Figura 3.2 (p. 31): Aunque se titula Diagrama relacional, no incluye
+        tipos de datos ni la restricción de unicidad (UNIQUE) sobre nombre, y
+        muestra el campo idPersona sin que el texto explique cómo se genera o
+        usa.
+
+3.2.3. Historias de usuario (pp. 31–32)
+
+  - [Coherencia] El texto afirma que hay una épica «por cada parte del
+    aplicativo», pero la primera (Investigación y arquitectura) corresponde a
+    una fase previa. Además, los nombres de las épicas difieren de los de 3.2.1
+    (Gestión de identidades vs. Gestión de personas; Interfaz gráfica vs.
+    Interacción) y no hay historia alguna sobre calibración o evaluación
+    demográfica.
+  - [Anacronismo / Referencias en Tabla 3.2] Varias historias incorporan en sus
+    criterios de aceptación valores empíricos obtenidos después (0,67, 0,60) y
+    referencias adelantadas a la Tabla 3.5 (p. 37). Aclarar en el texto cómo se
+    actualizaron o integraron esos criterios dentro del marco Scrum/Taiga.
+  - [Forma / Redacción en Tabla 3.2] Unificar el uso de comillas para mensajes
+    de voz y comandos (Ya tengo las fotos, Sí, acepta, eliminar) y evitar giros
+    coloquiales como «si quedó mal». Verificar si Registro de personas cubre
+    también ojos cerrados/bajo contraste como se describe en 3.3.4/3.3.5.1.
+
+3.2.4. Diagrama de navegación (pp. 33–35)
+
+  - [Contradicción visual vs. tablas] La Figura 3.3 dibuja flechas
+    unidireccionales desde Menú de inicio hacia Configuración, Guía y Visión, y
+    el texto indica que «La Guía termina en Visión»; sin embargo, las Tablas 3.3
+    y 3.4 indican que por voz o gestos se puede saltar a Visión, Guía, Menú o
+    Configuración «desde cualquier pantalla». Aclarar que el diagrama ilustra el
+    flujo principal y precisar si hay pantallas o diálogos donde esos comandos
+    globales no aplican (p. ej., durante la captura o confirmaciones).
+  - [Legibilidad] Las miniaturas de pantalla en la Figura 3.3 tienen texto
+    ilegible a escala de impresión.
+  - [Cohesión y accesibilidad]
+      - El comportamiento Con TalkBack / Sin TalkBack queda fragmentado entre la
+        p. 33 y la p. 34 con la explicación de Vosk/Android 12–13 intercalada.
+      - Aclarar cómo ingresa un nombre por teclado un usuario ciego que use la
+        app sin TalkBack en Android 8.1–12, y cómo navega hacia Menú o
+        Configuración un usuario con TalkBack si decide no usar comandos de voz
+        (dado que la barra inferior solo contiene tres pantallas).
+      - En la Tabla 3.3, verificar si el comando repetir también reinicia la
+        captura en Agregar persona (como sugiere el botón homónimo en p. 42).
+  - [Cierre y forma] La sección termina abruptamente en la p. 35 con los
+    permisos de Android sin frase de transición hacia 3.3. Corregir puntuación
+    fuera de comillas en «celular.",».
+
+3.3. Implementación (intro, p. 35) y 3.3.1. Módulo de configuración (pp. 35–37)
+
+  - [Contradicción visual en 3.3] El texto introductorio (p. 35) indica que los
+    elementos se señalan con «círculos negros», pero las Figuras 3.4, 3.5, 3.7
+    y 3.8 emplean círculos blancos con borde oscuro (solo la 3.6 usa círculos
+    negros). También dice que todas las figuras de pantallas llevan el texto
+    hablado debajo entre comillas, pero la Figura 3.4 no los incluye. Además,
+    hay un doble que («que explica el texto, que los cita...»).
+  - [Cohesión en 3.3.1] El segundo párrafo (p. 35) interrumpe el recorrido
+    visual de la Figura 3.4 y luego el tercero salta a cifras experimentales
+    (99,7 %, 0,62 %, «grupo de personas con más errores») que aún no han sido
+    explicadas ni tienen referencia cruzada a 3.3.5.5–3.3.5.6.
+  - [Claridad técnica] Al decir «no puede subir el umbral por encima de 0,67» y
+    comparar 0,67 vs 0,60, recordar brevemente que el umbral es una distancia
+    máxima (menor valor = mayor exigencia), para evitar que un lector asuma lo
+    contrario. Justificar brevemente el rango de velocidad de voz (0,75, 1,
+    1,25) frente a las velocidades habituales en lectores de pantalla.
+  - [Redacción y Tabla 3.5] Reemplazar comas por dos puntos en las enumeraciones
+    de p. 36 (cuatro ajustes, ..., dos valores, ..., tres valores, ...) y evitar
+    la elipsis «El de Exigencia». En la Tabla 3.5 (p. 37), el nivel Ahorro de
+    batería indica comprobar rostro nuevo «Cada 100 ms durante 150 ms» (lo cual
+    equivale solo a dos comprobaciones: 0 y 100 ms; confirmar que sea
+    intencional) y los valores de brillo, variación de intensidad y nitidez
+    carecen de unidades o remisión a 3.3.5.1.
+
+3.3.2. Módulo de documentación (pp. 37–38)
+
+  - [Contradicción visual crítica en Figura 3.5c] En la p. 37 se afirma que «la
+    barra inferior (7) marca en qué pantalla está (Figura 3.5c)»; sin embargo,
+    la Figura 3.5c corresponde a Guía, lección 4, y la barra inferior tiene
+    resaltado el botón Personas, no una pantalla de Guía (que además no está en
+    la barra inferior). Aclarar o corregir la captura.
+  - [Coherencia con Tabla 3.2] La Lección 2 exige agregar a «alguien que esté
+    con él», en contraste con la historia de usuario que pide aprender «por mi
+    cuenta»; explicar cómo procede el usuario si realiza la guía solo. Asimismo,
+    el texto cita encabezados con punto medio ("Guía · Lección 2 de 4"),
+    mientras la Figura 3.5b muestra Guía y Lección 1 de 4 en dos líneas sin
+    punto medio.
+  - [Redacción y ortotipografía] Corregir coma empalmada (Estas dos no son
+    simulaciones, se hacen...), giro coloquial («Si la práctica no sale»), frase
+    pesada («que el usuario da con el botón Hablar») y signos dentro de comillas
+    (configuración." y, siguiente.".).
+
+3.3.3. Módulo de reconocimiento facial (pp. 38–40)
+
+  - [Claridad] Precisar la cadena exacta que se anuncia cuando concurren
+    personas registradas y desconocidas (p. ej., conector entre "Ana y Luis" y
+    "2 personas que no conozco").
+  - [Invitado sorpresa / Trazabilidad] Al final del segundo párrafo (p. 38) se
+    agregan Repetir y Pausar anuncios (WCAG) sin conexión previa con
+    requerimientos ni con el apartado de TalkBack.
+  - [Contradicción entre Algoritmos 3.1 y 3.2] En el Algoritmo 3.2 (línea 7,
+    p. 40), un rostro en ausencia temporal que reaparece antes de 650 ms vuelve
+    a presente «sin anunciarlo»; pero en el Algoritmo 3.1 (línea 6, p. 39) se
+    anuncia siempre que cambie el texto del recuadro. Explicar cómo se evita
+    anunciar la salida y reentrada durante esos 650 ms (y aclarar en el pie del
+    Algoritmo 3.2 que 350 ms y 650 ms corresponden al nivel Normal).
+  - [Redacción y tipografía] Corregir coma empalmada («Un desconocido no pasa
+    por esos estados, se anuncia...»), coloquialismo («lo que ve ... con lo que
+    vio»), puntuación (adelante.",), doble y al final de la p. 40, y marcar
+    tipográficamente los nombres de los estados (Sin confirmar, Presente,
+    Ausencia temporal).
+
+3.3.4. Módulo de registro y gestión de personas (pp. 40–43)
+
+  - [Hilo y redacción] En la p. 41 (primer párrafo) hay salto temático hacia
+    quién escucha las instrucciones, elipsis verbal («y el Algoritmo 3.3 lo que
+    hace...») y coloquialismos («sale bien a la primera», «cuando algo falla»).
+  - [Coherencia técnica y visual]
+      - Aclarar si el criterio de quietud (12 píxeles durante 5 cuadros, p. 41)
+        es fijo en código o parametrizable desde Configuración.
+      - En el Algoritmo 3.3 (p. 42), el bucle repetir ... hasta que haya
+        prototipo no incluye condición de salida por cancelación del usuario.
+      - Inconsistencia de nombres de ejemplo: "Leonardo" (Figs. 3.1, 3.6),
+        "Dicaprio" (Fig. 3.7) y "Ana" (texto p. 42).
+      - En Figura 3.8 (p. 43): revisar los nombres de muestra (Ferrusha, Juan
+        Juan) y aclarar por qué el audio en 3.8b ofrece decir "salir" sin botón
+        homónimo en pantalla (pese a la regla de la p. 34).
+  - [Ortotipografía] Corregir puntuación fuera de comillas (di sí." (1)., sí.",,
+    fotos." y, nombre." y) y distinguir tipográficamente Personas al inicio de
+    párrafo (p. 42).
+
+3.3.5. Proceso de reconocimiento facial y 3.3.5.1. Algoritmo (pp. 42–47)
+
+  - [Contradicción numérica y de alcance] En 3.3.5.1 (p. 43) se enumeran «cinco
+    pasos» (usando coma en vez de dos puntos) cuando los subtítulos en negrita
+    son siete (Detección, Filtro de pose, Alineación, Filtro de calidad,
+    Extracción, Fusión, Decisión). En el Algoritmo 3.4 (p. 44), aunque se dice
+    compartido con Agregar persona, la línea 9 invoca el Algoritmo 3.5
+    (exclusivo de Visión) y la línea 3 exige 3 cuadros seguidos; precisar dónde
+    se bifurcan.
+  - [Información adelantada] En Detección (p. 44) se reportan métricas del modo
+    rápido (90,3 %, 93,1 %) sin prueba documentada en 3.3.5.3; en Filtro de pose
+    (p. 45) y Extracción (p. 46) se adelantan resultados de extractores y de LFW
+    (y se menciona OpenCV) antes de presentar los experimentos y datasets
+    en 3.3.5.2–3.3.5.4.
+  - [Redacción y precisión]
+      - En p. 43: INTERNET en mayúsculas y comas en lugar de dos puntos antes de
+        enumerar los cinco datos de ML Kit.
+      - En p. 46: personificación impropia («Las pruebas... detectaron con ML
+        Kit»), coloquialismo («puede salir borroso») y ambigüedad de 16 bits
+        (precisar float16).
+      - En p. 47: personificación leve («espera la plantilla») y verificar en
+        Algoritmo 3.5 que d_2 nunca pueda anularse en la división. (Nota: las
+        ecuaciones 3.1–3.5 están matemáticamente bien formuladas).
+
+3.3.5.2. Selección de los modelos (pp. 47–48)
+
+  - [Redacción] Corregir coma empalmada (Ningún modelo se reentrenó, todos se
+    usaron...), redundancia en la sigla CFP-FP («Frontal-Profile, en su
+    protocolo frente y perfil»), coma faltante tras Por defecto y Además, verbo
+    sin objeto («con qué criterio se eligió») e INTERNET en mayúsculas.
+  - [Claridad en Tabla 3.7] Las métricas TAR, FAR, TPIR y FPIR aparecen sin
+    definición previa ni referencia a las subsecciones siguientes (3.3.5.4
+    y 3.3.5.5).
+
+3.3.5.3. Prueba de detectores (pp. 48–51)
+
+  - [Vacío metodológico] Explicar exactamente cómo se descartaron las
+    detecciones falsas en WIDER FACE para rostros < 20\,\% del ancho (si por
+    tamaño de la caja predicha o por solapamiento con rostros anotados
+    ignorados). Documentar además la evaluación del modo rápido de ML Kit si se
+    mantiene en p. 44.
+  - [Vacío en Tabla 3.8 y Tabla 3.9] En la Tabla 3.8 (p. 50) falta reportar el
+    tiempo de inferencia de ML Kit en el teléfono para sustentar su viabilidad
+    en tiempo real. En la Tabla 3.9 (p. 51), indicar que la ejecutabilidad de
+    SCRFD en Android (Si se convierte a TensorFlow Lite) es hipotética y no
+    verificada (a diferencia de EdgeFace-XS).
+  - [Redacción] Discordancia de género en p. 49 («el F1 resume las dos» cuando
+    recall es masculino).
+
+3.3.5.4. Prueba de extractores (pp. 51–53)
+
+  - [Precisión metodológica] En p. 53, aclarar sobre qué dataset se comprobó que
+    MobileFaceNet convertido a TFLite (float16) conserva exactamente la misma
+    exactitud que el modelo original.
+  - [Redacción y forma]
+      - En p. 51: expresión informal («es de los usados»).
+      - En p. 52: coma innecesaria («...no con ML Kit, por dos razones»), coma
+        empalmada unida a un salto brusco de tiempo verbal («se midió ... El
+        umbral se elige ... esto se repite»), e imprecisión en «superan el 99,5
+        %» cuando MobileFaceNet marca 99,5 %.
+      - En Tabla 3.10 (p. 52): la palabra Parámetros en el encabezado
+        toca/desborda el borde derecho de su celda.
+      - En p. 53: frase elíptica («decidió la posibilidad de ejecutarse...»).
+
+3.3.5.5. Prueba de calibración del umbral y el margen (pp. 53–57)
+
+  - [Vacíos metodológicos (incluye pasajes resaltados en p. 55)]
+      - Justificar por qué en FairFace se filtraron únicamente adultos «de 20
+        años en adelante» (Tabla 3.11).
+      - Tras descartar el 13,7 % de fotografías de LFW por el filtro de pose
+        (p. 55), informar cuántas personas elegibles quedaron en cada mitad
+        (calibración y prueba), y qué porcentaje de FairFace también fue
+        descartado por el filtro de pose.
+      - Precisar en p. 54 si ningún registrado recibió el nombre de otro en
+        todas las 366 combinaciones o solo en la combinación elegida (0,67 y 20
+        %).
+  - [Redacción]
+      - En p. 54: encadenamiento pesado («porque ... así que su fracción»),
+        coloquialismo («se acomodara») y coma empalmada («No es un experimento,
+        cada par ilustra un caso»).
+      - En p. 55: falta coma tras En la simulación, giro informal («salen de la
+        otra mitad») y verbo sin objeto («no se usó para elegir»).
+      - En p. 56: frase confusa («diga menos nombres a desconocidos») y
+        expresión informal («sin pasar el límite»).
+
+3.3.5.6. Prueba por grupo demográfico (pp. 57–58)
+
+  - [Metodología y coherencia visual]
+      - Reiterar aquí la justificación del filtro de edad (\ge 20 años) en
+        FairFace y notar que, al calcular la FAR = 0,1 % «con todos los pares
+        juntos», los grupos más numerosos tienen mayor peso en el umbral común.
+      - Señalar en el texto que el orden de los grupos en el eje vertical cambia
+        entre la Figura 3.14 y la Figura 3.15 (ambas ordenadas por su respectiva
+        métrica), para facilitar la lectura comparada.
+  - [Redacción y maquetación] Triple repetición en p. 57 («con más errores
+    acepta por error ... con menos errores»). En p. 58, las palabras latino o
+    hispano. quedan como línea huérfana atrapada entre las Figuras 3.14 y 3.15;
+    ajustar la ubicación de flotantes.
+
+3.4. Conclusiones (pp. 59–60)
+
+  - [Trazabilidad en Tabla 3.13] El título promete indicar «donde se
+    implementan» los requerimientos funcionales, pero las filas 9, 10 y 11
+    remiten a 3.2.4 (sección de Diseño, no de Implementación). Además, siguen
+    ausentes las funciones de WCAG (Repetir / Pausar anuncios).
+  - [Verificación pendiente] Al repasar los requerimientos no funcionales
+    (p. 59), se omiten Almacenamiento y Memoria (4 GB de RAM); verificar
+    explícitamente si fueron comprobados.
+  - [Redacción y cierre] En p. 59: coma empalmada con repetición de «la base de
+    datos» y doble repetición de «reconocimiento facial» en la primera oración
+    del tercer párrafo. En p. 60: reemplazar «dos límites» por «dos
+    limitaciones» y añadir una frase de cierre que conecte estas limitaciones
+    (evaluación solo con fotos y con diez personas) con el capítulo siguiente.

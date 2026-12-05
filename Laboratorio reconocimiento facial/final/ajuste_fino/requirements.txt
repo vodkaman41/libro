@@ -1,0 +1,7 @@
+# PyTorch se instala aparte, según la GPU del equipo (ver README, paso de instalación).
+onnx==1.16.2
+onnxruntime==1.19.2
+onnx2torch==1.5.15
+numpy==1.26.4
+opencv-python-headless==4.10.0.84
+tqdm==4.66.5

@@ -1,0 +1,40 @@
+% Alineación con cinco puntos a la plantilla canónica de 112 x 112 píxeles.
+% Las coordenadas de la plantilla son las de InsightFace (ojos, punta de la nariz, comisuras),
+% en píxeles con el origen arriba a la izquierda, convertidas a centímetros (3 cm = 112 px).
+\begin{tikzpicture}[
+    font=\small,
+    punto/.style={circle, fill=red!75!black, inner sep=1.5pt},
+    plantilla/.style={draw=blue!70!black, thick, cross out, inner sep=2.2pt},
+    rostro/.style={draw, thick, fill=orange!12}
+  ]
+  % ---- Izquierda: rostro girado y más pequeño, como sale del detector ----
+  \begin{scope}[shift={(0,0)}]
+    \draw[gray, dashed] (-0.3,-0.3) rectangle (3.6,3.6);
+    \node[font=\footnotesize, gray, anchor=south west] at (-0.3,3.6) {Caja del detector};
+    \begin{scope}[shift={(1.65,1.65)}, rotate=18, scale=0.8, shift={(-1.5,-1.5)}]
+      \draw[rostro] (1.5,1.5) ellipse (1.05 and 1.35);
+      \foreach \px/\py in {38.29/51.70, 73.53/51.50, 56.03/71.74, 41.55/92.37, 70.73/92.20}
+        \node[punto] at ({\px*3/112},{3-\py*3/112}) {};
+    \end{scope}
+  \end{scope}
+
+  % ---- Flecha con la transformación ----
+  \draw[-{Stealth[length=3mm]}, very thick] (4.1,1.65) -- (6.9,1.65)
+    node[midway, above, align=center, font=\footnotesize] {Transformación\\de similitud}
+    node[midway, below, align=center, font=\footnotesize] {rotación, escala\\y traslación};
+
+  % ---- Derecha: rostro alineado sobre la plantilla ----
+  \begin{scope}[shift={(7.4,0)}]
+    \draw[thick] (0,0) rectangle (3,3);
+    \node[font=\footnotesize, anchor=south] at (1.5,3) {112 $\times$ 112 píxeles};
+    \draw[rostro] (1.5,1.5) ellipse (1.05 and 1.35);
+    \foreach \px/\py in {38.29/51.70, 73.53/51.50, 56.03/71.74, 41.55/92.37, 70.73/92.20} {
+      \node[plantilla] at ({\px*3/112},{3-\py*3/112}) {};
+      \node[punto] at ({\px*3/112},{3-\py*3/112}) {};
+    }
+  \end{scope}
+
+  % ---- Leyenda ----
+  \node[punto, label={[font=\footnotesize]right:Puntos detectados}] at (0.2,-0.9) {};
+  \node[plantilla, label={[font=\footnotesize]right:Posiciones de la plantilla}] at (4.3,-0.9) {};
+\end{tikzpicture}

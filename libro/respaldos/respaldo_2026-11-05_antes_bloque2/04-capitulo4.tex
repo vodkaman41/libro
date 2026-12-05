@@ -1,0 +1,34 @@
+\chapter{Pruebas}
+
+\section{Introducción}
+
+\section{Pruebas de integración}
+\label{sec:pruebas-integracion}
+
+% Material del laboratorio (Laboratorio reconocimiento facial/final, experimento 3): verificación del
+% modelo convertido y de cómo el aplicativo le entrega la imagen. Tabla generada por
+% experimentos/tablas_libro.py (no editar a mano).
+% Los dos errores se corrigieron en la app (verificado el 2026-11-04 en TensorPreprocessing.kt y
+% FaceAligner.kt).
+
+El primer paso fue comprobar que el extractor convertido para el teléfono se comporta como el
+original. Para las mismas imágenes, los embeddings del modelo en TensorFlow Lite y los del modelo
+original tuvieron una similitud coseno mínima de 0,9999. La exactitud en LFW y en CFP-FP fue la
+misma, y la TAR en CFP-FP pasó de 92,3 a 92,4\,\%, dentro de su intervalo de confianza, así que la
+conversión a números de 16 bits no cambió los resultados.
+
+Luego se comparó la forma en que el aplicativo prepara el rostro con la configuración elegida en
+el diseño. Aparecieron dos diferencias. El aplicativo entregaba los canales de color en orden azul,
+verde y rojo, mientras el modelo los espera en orden rojo, verde y azul. Además, alineaba el rostro
+con RANSAC y no con mínimos cuadrados. RANSAC descarta los puntos que considera atípicos antes de
+estimar la transformación, y con solo cinco puntos dejaba por fuera puntos válidos del rostro. La Tabla~\ref{tab:lab-integracion} muestra el efecto de cada
+una. Con rostros de frente casi no se notan, pero con rostros de perfil la exactitud baja de 97,7 a
+87,7\,\% cuando se suman las dos. Los dos errores se corrigieron en el aplicativo.
+
+\input{tablas/lab-integracion}
+
+\section{Pruebas cuantitativas}
+
+\section{Pruebas con usuarios}
+
+\section{Conclusiones}

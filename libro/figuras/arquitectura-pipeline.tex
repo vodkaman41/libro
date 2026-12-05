@@ -1,0 +1,28 @@
+% Pipeline completo del aplicativo, para sec:arquitectura (todavía no se incluye en el libro).
+% Uso: \begin{figure}[htbp]\centering\input{figuras/arquitectura-pipeline}\caption{...}\end{figure}
+% Dos filas que se leen de izquierda a derecha. Los nombres de las cajas son los de los módulos de
+% sec:implementacion.
+\begin{tikzpicture}[
+  etapa/.style={draw, rectangle, align=center, minimum width=2.45cm, minimum height=1.3cm,
+                font=\small, inner sep=2pt},
+  flecha/.style={-{Stealth[length=2mm]}},
+  node distance=0.32cm]
+\node[etapa] (cam) {Cámara};
+\node[etapa, right=of cam] (det) {Captura y\\detección};
+\node[etapa, right=of det] (cal) {Control de\\calidad y\\alineación};
+\node[etapa, right=of cal] (ext) {Extracción};
+\node[etapa, below=0.9cm of cam] (fus) {Fusión};
+\node[etapa, right=of fus] (dec) {Decisión de\\identidad};
+\node[etapa, right=of dec] (pre) {Presencia};
+\node[etapa, right=of pre] (voz) {Voz};
+\node[etapa, below=0.55cm of dec, minimum height=0.9cm] (bd) {Personas\\registradas};
+\draw[flecha] (cam) -- (det);
+\draw[flecha] (det) -- (cal);
+\draw[flecha] (cal) -- (ext);
+% De la última caja de arriba a la primera de abajo, por el espacio entre filas.
+\draw[flecha] (ext.south) -- ++(0,-0.45) -| (fus.north);
+\draw[flecha] (fus) -- (dec);
+\draw[flecha] (dec) -- (pre);
+\draw[flecha] (pre) -- (voz);
+\draw[flecha] (bd) -- (dec);
+\end{tikzpicture}

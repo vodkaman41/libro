@@ -1,0 +1,39 @@
+% Vecino más cercano con umbral en conjunto abierto. Basada en el esquema de la Fig. 11.1a del
+% Handbook of Face Recognition (panel gris redondeado, puntos por identidad, círculos punteados y
+% rostros externos que apuntan a su punto). Versión simplificada con dos identidades.
+% Nota: la variable de color se llama \col porque \color es un comando de LaTeX.
+\begin{tikzpicture}[
+    font=\small,
+    punto/.style={circle, fill=#1, inner sep=0pt, minimum size=3.6mm},
+    rostro/.style={draw=gray!60, rounded corners=3pt, fill=orange!15, minimum size=1.35cm,
+                   font=\Huge, text=black!70},
+    etiqueta/.style={font=\footnotesize, align=center},
+    flecha/.style={-{Stealth[length=2.5mm]}, thick, black!80}
+  ]
+  % ---- Espacio de embeddings ----
+  \draw[rounded corners=14pt, fill=gray!7, draw=gray!55] (0,0) rectangle (7.2,4.6);
+  \node[font=\normalsize] at (6.2,0.45) {$\mathbf{z} = f(\mathbf{x})$};
+
+  % Identidades registradas: embeddings del registro y su región de radio tau
+  \foreach \cx/\cy/\col/\nombre in {1.9/3.1/blue!70!black/A, 5.3/2.9/red!75!black/B} {
+    \draw[gray!70, dashed, thick] (\cx,\cy) circle (1.05);
+    \foreach \dx/\dy in {-0.40/0.28, 0.36/0.36, -0.05/-0.42}
+      \node[punto=\col!80] at ({\cx+\dx},{\cy+\dy}) {};
+    \node[text=\col, font=\footnotesize\bfseries] at ({\cx+0.95},{\cy+0.95}) {\nombre};
+  }
+  \draw[{Stealth[length=1.8mm]}-{Stealth[length=1.8mm]}, thin] (5.3,2.9) -- ++(-45:1.05)
+    node[pos=0.6, below left=-1pt, font=\footnotesize] {$\tau$};
+
+  % Consultas: una cae dentro de la región de A y otra fuera de todas
+  \node[punto=blue!70!black, draw=black, thick] (qa) at (2.45,2.7) {};
+  \node[punto=gray!55, draw=black, thick] (qd) at (3.6,0.95) {};
+  \node[etiqueta, anchor=west, text=black!75] at (3.85,0.95) {\itshape desconocido};
+
+  % ---- Rostros de entrada ----
+  \node[rostro] (ra) at (-2.3,3.75) {\faUser};
+  \node[etiqueta, below=2pt of ra] {Persona\\registrada (A)};
+  \node[rostro] (rd) at (-2.3,0.8) {\faUser};
+  \node[etiqueta, below=2pt of rd] {Persona no\\registrada};
+  \draw[flecha] (ra.east) to[out=0, in=165] (qa);
+  \draw[flecha] (rd.east) to[out=0, in=180] (qd);
+\end{tikzpicture}

@@ -1,0 +1,110 @@
+[
+  {
+    "detector": "SCRFD-500M",
+    "umbral_trabajo": 0.5,
+    "ap_rostros_>=10%": 0.9700294632421512,
+    "en_umbral_>=10%": {
+      "precision": 0.9802712700369913,
+      "recall": 0.9222737819025522,
+      "f1": 0.9503885236102808,
+      "rostros": 1724,
+      "detecciones_validas": 1622
+    },
+    "ap_rostros_>=20%": 0.9821509080265813,
+    "en_umbral_>=20%": {
+      "precision": 0.9899598393574297,
+      "recall": 0.9408396946564885,
+      "f1": 0.9647749510763208,
+      "rostros": 524,
+      "detecciones_validas": 498
+    },
+    "en_umbral_todos": {
+      "precision": 0.9655725567620927,
+      "recall": 0.48970523812503913,
+      "f1": 0.6498359838890504,
+      "rostros": 31958,
+      "detecciones_validas": 16208
+    }
+  },
+  {
+    "detector": "BlazeFace short-range",
+    "umbral_trabajo": 0.5,
+    "ap_rostros_>=10%": 0.6432704048651001,
+    "en_umbral_>=10%": {
+      "precision": 0.6713244228432563,
+      "recall": 0.6409512761020881,
+      "f1": 0.655786350148368,
+      "rostros": 1724,
+      "detecciones_validas": 1646
+    },
+    "ap_rostros_>=20%": 0.8963646464161508,
+    "en_umbral_>=20%": {
+      "precision": 0.5482758620689655,
+      "recall": 0.9103053435114504,
+      "f1": 0.684361549497848,
+      "rostros": 524,
+      "detecciones_validas": 870
+    },
+    "en_umbral_todos": {
+      "precision": 0.6791221826809015,
+      "recall": 0.03582827461042618,
+      "f1": 0.06806562834383546,
+      "rostros": 31958,
+      "detecciones_validas": 1686
+    }
+  },
+  {
+    "detector": "BlazeFace full-range",
+    "umbral_trabajo": 0.5,
+    "ap_rostros_>=10%": 0.7293046288406795,
+    "en_umbral_>=10%": {
+      "precision": 0.9161931818181818,
+      "recall": 0.7482598607888631,
+      "f1": 0.8237547892720305,
+      "rostros": 1724,
+      "detecciones_validas": 1408
+    },
+    "ap_rostros_>=20%": 0.8017543358103364,
+    "en_umbral_>=20%": {
+      "precision": 0.9488888888888889,
+      "recall": 0.8148854961832062,
+      "f1": 0.8767967145790554,
+      "rostros": 524,
+      "detecciones_validas": 450
+    },
+    "en_umbral_todos": {
+      "precision": 0.886748844375963,
+      "recall": 0.10804806308279617,
+      "f1": 0.19262523708579718,
+      "rostros": 31958,
+      "detecciones_validas": 3894
+    }
+  },
+  {
+    "detector": "Haar Cascade",
+    "umbral_trabajo": null,
+    "ap_rostros_>=10%": 0.5126789993384608,
+    "en_umbral_>=10%": {
+      "precision": 0.5064333504889347,
+      "recall": 0.5707656612529002,
+      "f1": 0.5366784837742024,
+      "rostros": 1724,
+      "detecciones_validas": 1943
+    },
+    "ap_rostros_>=20%": 0.6071645928106646,
+    "en_umbral_>=20%": {
+      "precision": 0.6360225140712945,
+      "recall": 0.6469465648854962,
+      "f1": 0.641438032166509,
+      "rostros": 524,
+      "detecciones_validas": 533
+    },
+    "en_umbral_todos": {
+      "precision": 0.6905582356995176,
+      "recall": 0.18812191000688402,
+      "f1": 0.29569152075545935,
+      "rostros": 31958,
+      "detecciones_validas": 8706
+    }
+  }
+]

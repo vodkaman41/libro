@@ -1,0 +1,19 @@
+\begin{table}[H]
+\centering
+\estilotabla
+\caption[Salidas de cada detector]{Salidas de cada detector.}
+\label{tab:lab-detectores-salidas}
+\begin{tabular}{|L{3.2cm}|L{1.9cm}|L{1.9cm}|L{1.9cm}|L{1.9cm}|L{1.9cm}|}
+\hline
+\textbf{Detector} & \textbf{Cinco puntos} & \textbf{Ángulos de la cabeza} & \textbf{Apertura de los ojos} & \textbf{Seguimiento entre cuadros} & \textbf{Se ejecuta en Android} \\
+\hline
+SCRFD & Sí & No & No & No & Si se convierte a TensorFlow Lite \\
+\hline
+BlazeFace & No, seis puntos sin comisuras & No & No & No & Sí \\
+\hline
+Haar Cascade & No & No & No & No & Sí \\
+\hline
+ML Kit \cite{mlkitface} & Sí & Sí & Sí & Sí & Sí \\
+\hline
+\end{tabular}
+\end{table}

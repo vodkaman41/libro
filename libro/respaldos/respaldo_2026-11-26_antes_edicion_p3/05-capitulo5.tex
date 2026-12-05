@@ -1,0 +1,109 @@
+\chapter{Conclusiones y trabajos futuros}
+\label{cap:conclusiones}
+% Título y secciones 5.1 y 5.2 fijados por el revisor (autor, 2026-11-23). No cambiarlos.
+% Reescrito el 2026-11-26 con el libro completo (Caps. 1 a 4). Borrador anterior en
+% respaldos/respaldo_2026-11-26_antes_cap5/. Forma, la respuesta a la pregunta de ingeniería, una
+% tabla de cumplimiento de objetivos (en vez de un párrafo por objetivo que repetía el Cap. 3), los
+% hallazgos que le sirven a quien haga un trabajo parecido (como Machado y ARVT) y los trabajos
+% futuros en lista por prioridad (como Laboratorio remoto). Todas las cifras salen de los Caps. 3 y 4.
+
+\section{Conclusiones}
+\label{sec:conclusiones-finales}
+
+DimeQuién responde la pregunta de ingeniería que planteó este trabajo. Es un aplicativo para
+Android que reconoce a las personas dentro del teléfono, sin conexión a INTERNET, dice por voz el
+nombre de las personas registradas, avisa cuando una persona es desconocida y permite registrar a
+alguien nuevo con instrucciones por voz, después de pedir su autorización. En las pruebas en el
+teléfono, con fotografías presentadas en un monitor, dijo el nombre correcto al 99,0\,\% de los
+registrados, le dio un nombre a uno de 350 desconocidos y empezó a decir el nombre a los 393\,ms en
+mediana. Con eso se cumple el objetivo general, identificar a las personas del entorno inmediato
+diferenciando entre las registradas y las no registradas. La
+Tabla~\ref{tab:objetivos-cumplidos} resume cómo se cumplió cada objetivo específico.
+
+\begin{table}[htbp]
+\centering
+\estilotabla
+\caption[Cumplimiento de los objetivos específicos]{Cumplimiento de los objetivos específicos.}
+\label{tab:objetivos-cumplidos}
+\begin{tabular}{|L{3.4cm}|L{10.2cm}|}
+\hline
+\textbf{Objetivo} & \textbf{Cómo se cumplió} \\
+\hline
+1. Definir los requerimientos & La revisión de 15 trabajos mostró que ninguna de las ocho
+aplicaciones asistivas resuelve a la vez el aviso de desconocidos, el registro en el propio
+teléfono, el seguimiento de la presencia y el funcionamiento sin conexión. De esa revisión salieron 14
+requerimientos funcionales, de reconocimiento, registro, gestión de personas, configuración e
+interacción, y siete no funcionales. \\
+\hline
+2. Diseñar el aplicativo & El diagrama conceptual ubica todo el proceso dentro del teléfono. La base
+de datos guarda de cada persona su nombre, su embedding y la fecha del registro, sin imágenes. Las
+17 historias de usuario, con sus criterios de aceptación, y el diagrama de navegación organizan
+siete pantallas. \\
+\hline
+3. Implementar el aplicativo & DimeQuién se implementó en Kotlin con cuatro módulos, configuración,
+documentación, reconocimiento facial y registro y gestión de personas. El detector ML Kit, el
+extractor MobileFaceNet, el umbral de 0,67 y el margen de 20\,\% se eligieron con pruebas sobre
+datasets públicos. \\
+\hline
+4. Realizar las pruebas & Las pruebas de integración cumplieron todos sus pasos en los cuatro
+módulos. Las cuantitativas midieron en el teléfono la precisión, el tiempo hasta el aviso y la
+memoria, con un pico de 433\,MB. En la prueba con seis participantes vendados, todas las preguntas
+de la encuesta tuvieron una media de 4,3 o más sobre 5. \\
+\hline
+\end{tabular}
+\end{table}
+
+% 2026-11-26 (autor): por ahora queda un solo hallazgo, el del registro. Los otros seis (FPIR,
+% detector por sus salidas, extractor por conversión, calibración, tiempo del aviso, interacción por
+% voz) están en respaldos/respaldo_2026-11-26_antes_cap5/05-capitulo5_hallazgos.tex.
+El desarrollo y las pruebas dejan además un hallazgo para quien construya un aplicativo parecido.
+El registro con autorización cabe en un flujo guiado por voz. Ninguno de los antecedentes describe
+cómo obtiene el consentimiento de las personas que registra. En DimeQuién la autorización se pide de
+viva voz antes de encender la cámara, el registro no exige reentrenar ningún modelo y eliminar a una
+persona borra todos sus datos, como pide la Ley 1581 de 2012. Los seis participantes respondieron 5
+a que el aplicativo pidió la autorización y a que registraron a una persona en menos de 2\,min.
+
+\section{Trabajos futuros}
+\label{sec:trabajos-futuros}
+
+Las pruebas se hicieron en interiores con buena luz, con fotografías presentadas en un monitor y
+con personas videntes vendadas, y las conclusiones valen para esas condiciones. Los trabajos
+futuros buscan llevar DimeQuién al uso diario, y van del que más afecta la validez de los
+resultados al que amplía el aplicativo.
+
+\begin{itemize}
+  \item \textbf{Validar con personas con discapacidad visual.} Una persona vendada no tiene la
+    orientación ni las costumbres de quien usa el teléfono sin ver. Falta una prueba con personas
+    con discapacidad visual, durante semanas de
+    uso en su vida diaria. Ese uso plantea preguntas que una sesión controlada no responde, como si
+    el usuario prefiere oír los avisos por audífonos o cómo combina el aplicativo con sus propias
+    formas de reconocer a alguien, por ejemplo por la voz. También falta saber si anunciar en voz
+    alta a un desconocido, delante de esa persona, incomoda a alguno de los dos. A los usuarios de
+    aplicaciones asistivas con cámara les preocupa captar a otras personas sin darse cuenta
+    \cite{akter2020uncomfortable}. Como la deficiencia visual es más frecuente con la edad
+    \cite{oms2020informe}, conviene incluir a personas mayores y revisar con ellas el volumen, la
+    velocidad y la redacción de los avisos.
+  \item \textbf{Medir el reconocimiento con personas y en condiciones difíciles.} La precisión se
+    midió con fotografías casi de frente en un monitor. Falta medirla con personas que se mueven
+    frente a la cámara y en las condiciones que no se probaron, como distancias mayores, poca luz,
+    contraluz, exteriores con sol directo, gafas oscuras y tapabocas. Con esas mediciones se pueden
+    ajustar los filtros de pose y de calidad y los niveles de Exigencia.
+  \item \textbf{Estudiar galerías más grandes.} Las pruebas registraron diez personas. Con más
+    personas registradas es más probable que un desconocido se parezca a alguna, así que conviene
+    medir cómo cambia la tasa de desconocidos con nombre al crecer la galería y si el umbral debe
+    depender del número de registrados. Esa prueba debería usar más de 350 desconocidos, para
+    que la tasa no dependa de uno o dos errores y se pueda comprobar si queda por debajo del
+    1\,\%.
+  \item \textbf{Guiar el encuadre en el registro.} El aplicativo dice qué corregir cuando hay más de
+    una persona, poca luz, una pose inadecuada o movimiento, pero no indica hacia dónde mover el
+    teléfono para encuadrar el rostro. Agregar esa indicación facilitaría el registro sin ayuda.
+  \item \textbf{Actualizar el rostro registrado.} El rostro de una persona cambia con una barba
+    nueva, otro peinado o el paso de los años, y hoy la única forma de actualizarlo es eliminarla y
+    registrarla de nuevo. El aplicativo podría actualizar el prototipo con las capturas en que la
+    reconoce lejos del umbral, o avisar cuando conviene repetir el registro.
+  \item \textbf{Medir en teléfonos de gama baja.} Las pruebas cuantitativas se hicieron en un
+    Samsung Galaxy A56, con Android 16 y 8\,GB de memoria, que puede considerarse un teléfono de
+    gama media estándar. Falta el caso límite, un teléfono de gama baja con Android 8.1 y 4\,GB de
+    memoria, el mínimo de los requerimientos, donde habría que medir el tiempo hasta el aviso, la
+    memoria, la batería y el espacio del aplicativo instalado.
+\end{itemize}

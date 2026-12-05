@@ -1,0 +1,46 @@
+# --- LaTeX: archivos de compilación ---
+*.aux
+*.log
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.out
+*.toc
+*.lof
+*.lot
+*.run.xml
+*.synctex.gz
+*-SAVE-ERROR
+
+# --- Python ---
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# --- Sistema ---
+Thumbs.db
+desktop.ini
+~$*
+
+# --- Laboratorio: solo INVENTARIO.md y final/ (sin datasets, venv ni cachés) ---
+/Laboratorio reconocimiento facial/*
+!/Laboratorio reconocimiento facial/INVENTARIO.md
+!/Laboratorio reconocimiento facial/final/
+/Laboratorio reconocimiento facial/final/.venv/
+/Laboratorio reconocimiento facial/final/.cache/
+/Laboratorio reconocimiento facial/final/ajuste_fino/datos/
+/Laboratorio reconocimiento facial/final/ajuste_fino/salidas/*.pt
+
+# --- Pruebas: solo scripts, tablas, textos y figuras de resultados ---
+# (fuera fotos y videos de participantes, bases de datos de la app y manifiestos)
+/pruebas/**
+!/pruebas/**/
+!/pruebas/**/*.py
+!/pruebas/**/*.js
+!/pruebas/**/*.csv
+!/pruebas/**/*.md
+!/pruebas/**/*.txt
+!/pruebas/**/*.xlsx
+!/pruebas/**/figuras/*.png

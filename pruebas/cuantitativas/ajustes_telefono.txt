@@ -1,0 +1,2 @@
+2026-11-24T22:20:57-05:00 screen_off_timeout_original=30000
+2026-11-25T00:40:37-05:00 restaurado screen_off_timeout=30000 y stayon=false

@@ -1,0 +1,165 @@
+% Mismo enfoque que Laboratorio remoto (Bacca): en el cuerpo, cómo se organizó; el detalle de
+% historias y sprints va en los anexos. Fuente: tablero de Taiga (capturas del 2026-10-28).
+
+El desarrollo se organizó con una adaptación de Scrum y se registró en Taiga, una herramienta para
+gestionar proyectos ágiles. Las historias de usuario se agruparon en siete épicas, una por cada
+parte del aplicativo, más una de investigación y otra de pruebas. A cada historia se le asignaron
+puntos, una medida relativa del esfuerzo que exige. El trabajo se dividió en 14 sprints, entre el
+24 de marzo y el 21 de octubre de 2026, con las etapas de la Tabla~\ref{tab:etapas-desarrollo}.
+
+\begin{table}[htbp]
+\centering
+\estilotabla
+\caption{Etapas del desarrollo}
+\label{tab:etapas-desarrollo}
+\begin{tabular}{|L{1.6cm}|L{3.4cm}|L{2.2cm}|L{6.4cm}|}
+\hline
+\textbf{Sprints} & \textbf{Fechas} & \textbf{Duración} & \textbf{Resultado} \\
+\hline
+1 a 4 & 24 de marzo a 2 de junio & Dos a cuatro semanas & Pipeline de reconocimiento elegido y
+evaluado, con su umbral de decisión (Sección~\ref{sec:seleccion}). \\
+\hline
+5 a 10 & 2 de junio a 14 de julio & Una semana & Registro, reconocimiento con avisos de voz,
+navegación con TalkBack y velocidad de la voz. \\
+\hline
+11 a 13 & 14 de julio a 14 de octubre & Un mes & Consulta, cambio de nombre y eliminación de
+personas. \\
+\hline
+14 & Desde el 14 de octubre & Una semana & Diseño de las pruebas de integración. \\
+\hline
+\end{tabular}
+\end{table}
+
+La Figura~\ref{fig:burndown} muestra el avance con los puntos que faltaban al cerrar cada sprint.
+Al cierre del sprint 13 se habían completado 120 de los 176 puntos definidos, un 68\,\%. Los 56
+restantes son las historias de pruebas de integración y de desempeño.
+% Cuando se activen los anexos (main.tex), agregar: El Anexo~\ref{anx:historias} lista todas las
+% historias y el Anexo~\ref{anx:sprints} detalla cada sprint.
+
+% Datos del burndown de Taiga: 176 puntos menos los cerrados en cada sprint (Anexo B). La captura
+% original quedó en figuras/taiga-burndown.png, sin usar.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=\linewidth, height=5.5cm, xlabel={Sprint}, ylabel={Puntos pendientes},
+  xmin=0, xmax=13, ymin=0, ymax=190, xtick={0,...,13}, grid=major, font=\small]
+\addplot[mark=*, thick] coordinates {(0,176) (1,160) (2,145) (3,133) (4,118) (5,113) (6,108)
+  (7,100) (8,89) (9,76) (10,71) (11,65) (12,61) (13,56)};
+\end{axis}
+\end{tikzpicture}
+\caption{Puntos pendientes al cerrar cada sprint}
+\label{fig:burndown}
+\end{figure}
+
+\section{Requerimientos}
+\label{sec:requerimientos}
+
+Los requerimientos de DimeQuién se derivan de la revisión de antecedentes y del marco teórico. Cada
+uno indica su origen, para que se pueda rastrear de qué hallazgo proviene. También indica la
+historia de usuario con que se planeó su construcción en el tablero del proyecto
+(Sección~\ref{sec:proceso}). Una historia puede cubrir más de un requerimiento, y los requerimientos
+sin historia se incorporaron durante los sprints.
+
+% Requerimiento = lo que el sistema debe hacer, verificable en el Cap. 4. La historia de usuario es
+% solo trazabilidad con Taiga (épicas #1 a #6). Si el autor crea en Taiga las historias que faltan
+% (presencia, pausa, consentimiento, perfiles), reemplazar "No tiene" por su número y ajustar la
+% última oración del párrafo anterior.
+
+\subsection{Requerimientos funcionales}
+\label{sec:req-funcionales}
+
+Los requerimientos funcionales de la Tabla~\ref{tab:req-funcionales} describen lo que el aplicativo
+hace para el usuario, agrupados en reconocimiento, registro, gestión de personas y configuración.
+
+% OJO RF-10. Hoy la app hace borrado lógico (PersonaDao.softDelete, activo = 0, el embedding queda en
+% la base). Para cumplir la supresión de la Ley 1581 el embedding debe borrarse. Decidir con el autor
+% si se corrige la app o se reescribe el requerimiento.
+% [H] para que las dos tablas no se pasen a la sección 3.4.
+\begin{table}[H]
+\centering
+\estilotabla
+\caption{Requerimientos funcionales}
+\label{tab:req-funcionales}
+\begin{tabular}{|L{1.3cm}|L{7.0cm}|L{3.6cm}|L{1.5cm}|}
+\hline
+\textbf{Código} & \textbf{Requerimiento} & \textbf{Origen} & \textbf{Historia} \\
+\hline
+RF-01 & Identificar a las personas registradas que están frente a la cámara y decir su nombre en voz
+alta. & Antecedentes (\ref{sec:antecedentes}) & \#10 \\
+\hline
+RF-02 & Anunciar como desconocida a una persona que no está registrada, sin asignarle ningún nombre. &
+Antecedentes (\ref{sec:antecedentes}) & \#11 \\
+\hline
+RF-03 & Anunciar por voz quiénes están frente a la cámara cada vez que alguien llega o se va, sin
+repetir el anuncio mientras nadie cambie. & Reconocimiento sobre video (\ref{sec:video}) & \#9 \\
+\hline
+RF-04 & Pausar y reanudar los anuncios cuando el usuario lo pida. & Interacción sin pantalla
+(\ref{sec:interaccion}) & No tiene \\
+\hline
+RF-05 & Pedir la autorización de la persona antes de capturar su rostro, de forma oral o tocando un
+botón. & Normativa de datos biométricos (\ref{sec:datos-biometricos}) & No tiene \\
+\hline
+RF-06 & Capturar el rostro de la persona que se registra con instrucciones por voz, y descartar las
+capturas con mala postura, poca luz o desenfoque. & Calidad de la captura
+(\ref{sec:calidad-captura}) & \#13 \\
+\hline
+RF-07 & Asignar el nombre de la persona dictándolo por voz, repetirlo para que el usuario lo confirme
+y permitir escribirlo si no se entiende. & Interacción sin pantalla (\ref{sec:interaccion}) & \#15 \\
+\hline
+RF-08 & Consultar las personas registradas, en pantalla o por voz. & Antecedentes
+(\ref{sec:antecedentes}) & \#16 \\
+\hline
+RF-09 & Cambiar el nombre de una persona registrada, por voz o con el teclado. & Antecedentes
+(\ref{sec:antecedentes}) & \#17 \\
+\hline
+RF-10 & Eliminar a una persona registrada después de confirmarlo, y borrar sus datos del teléfono. &
+Normativa de datos biométricos (\ref{sec:datos-biometricos}) & \#18 \\
+\hline
+RF-11 & Ajustar la velocidad de la voz. & Interacción sin pantalla (\ref{sec:interaccion}) & \#12 \\
+\hline
+RF-12 & Ajustar qué tan exigente es el reconocimiento y cuánta batería consume. & Decisión de
+identidad (\ref{sec:decision}) & No tiene \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Requerimientos no funcionales}
+\label{sec:req-no-funcionales}
+
+Los requerimientos no funcionales de la Tabla~\ref{tab:req-no-funcionales} fijan las condiciones en
+que el aplicativo debe operar. Los RNF-04 y RNF-05 se expresan con las métricas de identificación
+del marco teórico, porque son los que guían la elección de los componentes del pipeline.
+
+% Tiempo de respuesta queda fuera hasta tener una cifra objetivo que se pueda verificar (Cap. 4).
+\begin{table}[H]
+\centering
+\estilotabla
+\caption{Requerimientos no funcionales}
+\label{tab:req-no-funcionales}
+\begin{tabular}{|L{1.3cm}|L{7.0cm}|L{3.6cm}|L{1.5cm}|}
+\hline
+\textbf{Código} & \textbf{Requerimiento} & \textbf{Origen} & \textbf{Historia} \\
+\hline
+RNF-01 & Funcionar sin INTERNET. El aplicativo no solicita el permiso de acceso a la red. &
+Antecedentes (\ref{sec:antecedentes}) & \#7 \\
+\hline
+RNF-02 & Procesar los rostros en el teléfono y guardar solo los embeddings de las personas
+registradas, sin fotografías. & Normativa de datos biométricos (\ref{sec:datos-biometricos}) & No
+tiene \\
+\hline
+RNF-03 & Poder usarse sin mirar la pantalla, por voz o con TalkBack y sus gestos, sin que la voz del
+aplicativo se superponga a la del lector. & Interacción sin pantalla (\ref{sec:interaccion}) & \#8 \\
+\hline
+RNF-04 & No anunciar un nombre a más de 1 de cada 100 personas desconocidas, es decir, una FPIR de
+1\,\% o menos. & Observaciones finales (\ref{sec:cap2-observaciones}) & No tiene \\
+\hline
+RNF-05 & Cumplir el RNF-04 en cada grupo demográfico, incluido el latino o hispano. & Métricas y
+bases de datos (\ref{sec:bases-datos}) & No tiene \\
+\hline
+RNF-06 & Ejecutarse en un teléfono con Android 8.1 o superior, sin hardware adicional. &
+Antecedentes (\ref{sec:antecedentes}) & No tiene \\
+\hline
+RNF-07 & Hablar y mostrar todos sus mensajes en español. & Población objetivo & No tiene \\
+\hline
+\end{tabular}
+\end{table}

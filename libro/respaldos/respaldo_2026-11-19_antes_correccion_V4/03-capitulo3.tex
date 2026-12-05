@@ -1,0 +1,1115 @@
+\chapter{Diseño e Implementación de \mbox{DimeQuién}}
+\label{cap:diseno}
+
+% Esqueleto. Cada sección lleva en comentario qué debe contener y de dónde sale el material.
+% Fuente principal del código: recursos/historico/alineacion_libro_vs_codigo.md §3 y §7 (fechado 2026-09-06,
+% anterior a Vosk; verificar contra el código actual antes de redactar).
+% Preferencia del autor: en la prosa, pocas remisiones a capítulos anteriores ("como se vio en el
+% Capítulo 2"). El capítulo debe leerse por sí solo. Las menciones al Cap. 2 en estos comentarios
+% son guía de redacción, no texto para el libro.
+% Hilo del capítulo: las Observaciones finales del Cap. 2 prometen que aquí se definen los
+% requerimientos, se fija el umbral, se diseña el protocolo de registro y se construye la lógica
+% de presencia. Cada una de esas promesas tiene su sección abajo.
+% Decisión del autor (2026-11-05): el aplicativo NO anuncia la salida. Se usa un momento para
+% recorrer el lugar con la cámara y luego se guarda el teléfono. La presencia solo evita repetir el
+% anuncio de quien sigue frente a la cámara.
+% 2026-11-12: reorganizado según la corrección del revisor sobre libro-V3 (estructura 3.2 Diseño,
+% 3.3 Implementación, 3.4 Conclusiones). Versión anterior en
+% respaldos/respaldo_2026-11-12_antes_correccion_V3/03-capitulo3.tex.
+
+\section{Introducción}
+\label{sec:cap3-intro}
+
+% 2026-11-13 (autor): la introducción ya no habla de objetivos (la versión con los cambios literales
+% del revisor asignaba mal el segundo y el tercero). Sigue la estructura que fijó el revisor.
+% Versión anterior en respaldos/respaldo_2026-11-13_antes_revision_cap3/.
+En este capítulo se presentan el diseño y la implementación del aplicativo móvil DimeQuién. El
+diseño reúne los requerimientos funcionales y no funcionales, el diagrama conceptual con la base de
+datos, las historias de usuario, organizadas con Scrum, y el diagrama de navegación. La
+implementación describe los módulos de configuración, de documentación, de reconocimiento facial y
+de registro y gestión de personas, y el proceso de reconocimiento facial que comparten, cuyos
+componentes se eligieron comparando alternativas con bases públicas de fotografías. El capítulo
+cierra con unas conclusiones sobre lo construido.
+
+\section{Diseño del aplicativo móvil}
+\label{sec:diseno}
+
+% Cumple los objetivos específicos 1 y 2. Diagramas armados con figuras/capturas/armar_figuras.py.
+% Tablas de Room verificadas en android/app/.../data/db.
+% 2026-11-13: quitado el párrafo que anunciaba las subsecciones (el revisor marca "quitar" en ese
+% tipo de frase).
+
+\subsection{Requerimientos funcionales y no funcionales}
+\label{sec:requerimientos}
+
+% Lista simple por pedido del autor. Las versiones con código y origen están en
+% respaldos/respaldo_2026-10-29_proceso_requerimientos/.
+Los requerimientos de DimeQuién responden a lo que ninguna de las aplicaciones revisadas resuelve a
+la vez, como avisar cuando la persona es desconocida, seguir su presencia y registrar a alguien nuevo en el
+propio teléfono. También responden a la norma sobre datos biométricos, que exige pedir la
+autorización de cada persona y permitir que se borren sus datos. Los requerimientos de interacción y
+accesibilidad responden a la forma en que se usa un teléfono con lector de pantalla, como convivir
+con TalkBack, ajustar la velocidad de la voz y no depender de un botón en pantalla.
+
+\label{sec:req-funcionales}
+% Eliminar borra la fila de la persona (decisión del autor, 2026-11-10, ver sec:datos).
+% "Una sola vez" se flexibilizó el 2026-11-10 (autor): con varias personas, la app vuelve a anunciar
+% la frase completa cuando alguien llega o se va.
+% Estilo de producto, el 2026-11-05. Cada requerimiento dice qué hace el aplicativo, no cómo. Los
+% detalles (ojos cerrados, repetir el nombre dictado, varias personas a la vez, confirmar antes de
+% borrar) van en la sección de Implementación de cada módulo.
+% Agrupados por categoría como en las tesis de referencia (Laboratorio remoto, Chávez, Orozco).
+% Forma revisada contra ISO/IEC/IEEE 29148 y Sommerville cap. 4, sin citarlos en el texto.
+El aplicativo debe cumplir los siguientes requerimientos funcionales.
+
+\begin{itemize}
+  \item \textbf{Reconocimiento.}
+  \begin{itemize}
+    \item Detectar los rostros que aparecen frente a la cámara.
+    \item Reconocer a las personas registradas y anunciar su nombre.
+    \item Anunciar como desconocidas a las personas que no están registradas.
+    \item No repetir el anuncio mientras las mismas personas sigan frente a la cámara.
+  \end{itemize}
+  \item \textbf{Registro.}
+  \begin{itemize}
+    \item Solicitar la autorización de la persona antes de registrarla.
+    \item Registrar a una persona nueva con instrucciones por voz.
+  \end{itemize}
+  \item \textbf{Gestión de personas.}
+  \begin{itemize}
+    \item Permitir consultar las personas registradas.
+    \item Permitir editar el nombre de una persona registrada.
+    \item Permitir eliminar a una persona registrada.
+  \end{itemize}
+  \item \textbf{Configuración.}
+  \begin{itemize}
+    \item Permitir ajustar la velocidad de la voz, la certeza, la exigencia y el rendimiento.
+  \end{itemize}
+  \item \textbf{Interacción.}
+  \begin{itemize}
+    \item Recibir comandos por voz, y nombres por voz o por teclado.
+    \item Comunicar sus avisos e instrucciones por voz.
+    \item Permitir navegar entre pantallas con gestos táctiles propios del aplicativo.
+    \item Ofrecer una guía que enseñe a usar el aplicativo.
+  \end{itemize}
+\end{itemize}
+
+\label{sec:req-no-funcionales}
+% Salió "Evitar anunciar un nombre a una persona desconocida". Repetía el segundo requerimiento
+% funcional y es una cifra de desempeño. El 1 % queda como criterio del umbral en 3.4.
+El aplicativo debe cumplir los siguientes requerimientos no funcionales, agrupados por categoría.
+
+\begin{itemize}
+  \item \textbf{Conectividad.} Funcionar sin INTERNET.
+  \item \textbf{Privacidad.} Guardar solo los embeddings de las personas registradas, sin almacenar
+    imágenes.
+  \item \textbf{Accesibilidad.} Poder usarse sin depender de la pantalla, con TalkBack activo o sin él.
+  \item \textbf{Plataforma.} Ejecutarse en un teléfono con Android 8.1 o superior, sin hardware
+    adicional.
+\end{itemize}
+
+\subsection{Diagrama conceptual}
+\label{sec:arquitectura}
+
+% Diagrama ilustrado al estilo de la Fig. 3.1 de Orozco (imágenes reales y verbos en las flechas),
+% pedido por el autor el 2026-11-10. Las fotos de apoyo (mano con teléfono, audífonos, persona de
+% ejemplo) están en figuras/recursos/. Sin cita en el pie, como las imágenes sueltas dentro de los
+% diagramas de Laboratorio remoto (Fig. 3.4) y Chávez (Fig. 3.1).
+La Figura~\ref{fig:conceptual} muestra cómo funciona DimeQuién. Todo ocurre dentro del teléfono, sin
+conexión a INTERNET. El aplicativo toma las imágenes de la cámara con CameraX, detecta los rostros
+de las personas que están al frente con ML Kit, alinea cada uno con OpenCV y lo convierte en un
+embedding con MobileFaceNet. Cada embedding se compara con las personas registradas, que Room guarda en el
+teléfono, y el resultado se anuncia con la síntesis de voz de Android. El usuario lo oye por el
+parlante o por audífonos.
+
+El usuario, o su acompañante cuando ayuda a registrar a alguien, maneja el aplicativo hablando o
+tocando la pantalla. Los comandos se reconocen con Vosk \cite{vosk} y los nombres dictados con el
+reconocedor de voz del teléfono \cite{androidspeech}, los dos sin conexión. Para registrar a alguien
+nuevo, el aplicativo usa la misma cámara, pide primero la autorización de la persona y guarda su
+embedding y su nombre en Room.
+
+% Verificado el 2026-11-10 en C:\Users\diego\Documents\android\app: AndroidManifest.xml quita
+% INTERNET con tools:node="remove", ML Kit es com.google.mlkit:face-detection (modelo empaquetado),
+% el modelo de Vosk se copia a assets en el build y ModeloVozOffline.kt pide triggerModelDownload.
+% 2026-11-13: párrafo traído desde las Conclusiones.
+El manifiesto del aplicativo, el archivo donde se declaran los permisos que necesita, no incluye el
+de INTERNET, incluso si alguna biblioteca lo agrega, así que el sistema no le deja abrir
+conexiones. Los modelos de ML Kit, MobileFaceNet y Vosk vienen dentro del aplicativo y no se
+descargan por Google Play Services. La única descarga es la del modelo de idioma del dictado, que
+hace el servicio de voz del propio teléfono si no lo tiene, y sin ese modelo el nombre se escribe
+con el teclado.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{capturas/fig-conceptual.png}
+\caption[Diagrama conceptual de DimeQuién]{Diagrama conceptual de DimeQuién.}
+\label{fig:conceptual}
+\end{figure}
+
+% Párrafo de capas (interfaz, dominio, infraestructura, \cite{androidarquitectura}) quitado el
+% 2026-11-10 por decisión del autor. Está en respaldos/respaldo_2026-11-10_antes_revision_3.5_3.6/.
+\label{sec:datos}
+% Solo personas y configuraciones. Las tablas log y log_rechazos fueron de auditoría durante el
+% desarrollo y no hacen parte de la solución (decisión del autor, 2026-11-10).
+% Eliminar borra la fila y el campo activo salió del diagrama (decisión del autor, 2026-11-10). La
+% copia de android/ todavía hace softDelete, el autor lo cambia en la app.
+La base de datos se construyó con Room y tiene dos tablas (Figura~\ref{fig:relacional}). La tabla
+personas guarda, de cada persona registrada, su nombre, su embedding, que es el prototipo que la
+representa, y la fecha del registro. Dos personas no pueden tener el mismo nombre, sin importar
+mayúsculas y minúsculas. La tabla configuraciones tiene una fila por cada ajuste
+del aplicativo. La columna clave dice qué ajuste es, por ejemplo la velocidad de la voz, y la
+columna valor guarda lo que el usuario eligió para él. Ninguna de las dos guarda imágenes. De las
+personas no registradas que aparecen frente a la cámara no se guarda ningún dato, su rostro se
+procesa en el momento y se descarta.
+
+\begin{figure}[H] % pegada a su párrafo (2026-11-10)
+\centering
+\includegraphics[width=0.6\linewidth]{capturas/fig-relacional.png}
+\caption[Diagrama relacional de la base de datos]{Diagrama relacional de la base de datos.}
+\label{fig:relacional}
+\end{figure}
+
+\subsection{Historias de usuario}
+\label{sec:historias}
+\label{sec:proceso}
+
+% 2026-11-12: el párrafo de Scrum viene de la antigua sección Proceso de desarrollo (decisión del
+% autor). Historias copiadas literal del campo description de userstories.csv (exportado de Taiga
+% el 2026-11-12), épicas de epics.csv. Solo las historias del aplicativo con forma Como, quiero y
+% para (sin #104, #103 ni #105, que no la tienen, ni las de investigación y pruebas). Los
+% criterios de aceptación de Taiga no se muestran porque varios no coinciden con lo implementado.
+% 2026-11-12: #8 y #9 corregidas aquí para que coincidan con la app (autor). #8 decía "Reconocimiento,
+% Registro, Gestión y Configuración" y #9 "cuando se detecta o pierde un rostro". Corregir igual en Taiga.
+El desarrollo se organizó con Scrum. Las historias de usuario se registraron en Taiga, una
+herramienta para gestionar proyectos ágiles, y se agruparon en épicas, una por cada parte del
+aplicativo. La Tabla~\ref{tab:historias} presenta las historias de usuario del proyecto como se
+registraron en Taiga, agrupadas por épica.
+% 2026-11-13 (autor): quitado el detalle de los 14 sprints (no lo pidió el revisor). Texto en
+% respaldos/respaldo_2026-11-13_antes_revision_cap3/.
+
+% 2026-11-12 (autor): se agregaron las historias de pruebas (#23 a #25, #27 a #29) y se quitaron
+% las columnas Código y Sprint. 2026-11-13 (autor): de investigación queda solo #7, recortada antes
+% de "y seleccionar el más adecuado para dispositivos de gama media según TAR, FAR, MFLOPs y
+% latencia". Salieron todas las de Validación y pruebas del sistema (#23 a #29), por si no se hacen
+% todas (autor, 2026-11-13). Texto literal en userstories.csv por si se vuelven a poner.
+% #104 agregada el 2026-11-13, reescrita en forma Como, quiero y para (en Taiga es una nota sin esa
+% forma y sin épica, su prefijo es Gestión). Actualizarla igual en Taiga.
+% 2026-11-13 (autor): nuevas historias de autorización, comandos de voz, guía y exigencia (no
+% existen en Taiga, crearlas). Ajustadas #8, #13, #17 y #18. Quitada #9 (la cubren #10 y #11). Siguen fuera #45, #47, #48, #82 a #89, #93, #103, #104 y #105.
+{\estilotabla
+\begin{longtable}{|L{3.0cm}|L{9.8cm}|}
+\caption[Historias de usuario del proyecto]{Historias de usuario del proyecto.}
+\label{tab:historias} \\
+\hline
+\textbf{Épica} & \textbf{Historia} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Épica} & \textbf{Historia} \\
+\hline
+\endhead
+Investigación y arquitectura & Como desarrollador, quiero comparar modelos de reconocimiento facial en conjunto abierto ejecutables sin conexión, para elegir el que usará el aplicativo. \\
+\hline
+Registro de personas & Como persona con discapacidad visual, quiero pedir la autorización de la persona antes de registrarla, para guardar su rostro solo si ella acepta. \\
+\hline
+Registro de personas & Como persona con discapacidad visual, quiero que el sistema detecte el rostro de la persona que voy a registrar y me indique por voz qué corregir, para registrarla de forma autónoma sin necesitar ayuda visual. \\
+\hline
+Registro de personas & Como persona con discapacidad visual, quiero asignar el nombre de la persona detectada mediante voz o teclado, para completar el registro de una nueva persona de forma autónoma. \\
+\hline
+Interfaz gráfica & Como persona con discapacidad visual, quiero navegar el aplicativo con el lector de pantalla o con gestos táctiles, para moverme entre pantallas de forma autónoma. \\
+\hline
+Interfaz gráfica & Como persona con discapacidad visual, quiero manejar el aplicativo con comandos de voz, para usarlo sin depender de la pantalla. \\
+\hline
+Interfaz gráfica & Como persona con discapacidad visual, quiero una guía con lecciones prácticas, para aprender a usar el aplicativo por mi cuenta. \\
+\hline
+Reconocimiento facial & Como persona con discapacidad visual, quiero escuchar el nombre de las personas registradas tras identificarlas, para reconocer a la persona a la que me estoy dirigiendo sin necesitar confirmación visual. \\
+\hline
+Reconocimiento facial & Como persona con discapacidad visual, quiero escuchar cuando se identifica a alguien que no tengo registrado, para saber que estoy interactuando con una persona desconocida. \\
+\hline
+Configuración & Como persona con discapacidad visual, quiero ajustar la velocidad de los anuncios de voz, para escucharlos a un ritmo cómodo según mis preferencias. \\
+\hline
+Configuración & Como persona con discapacidad visual, quiero ajustar la exigencia del reconocimiento, para adaptarlo a las condiciones en que lo uso. \\
+\hline
+% 2026-11-13: historias de Certeza y Rendimiento agregadas en el libro. Crearlas igual en Taiga.
+Configuración & Como persona con discapacidad visual, quiero ajustar la certeza del reconocimiento, para no oír nombres equivocados. \\
+\hline
+Configuración & Como persona con discapacidad visual, quiero ajustar el rendimiento, para ahorrar batería cuando lo necesite. \\
+\hline
+Gestión de identidades & Como persona con discapacidad visual, quiero que las personas registradas se guarden en el teléfono, para que estén disponibles en el reconocimiento cada vez que abra el aplicativo. \\
+\hline
+Gestión de identidades & Como persona con discapacidad visual, quiero navegar por la lista de personas registradas con retroalimentación auditiva, para saber quién forma parte de mis registros. \\
+\hline
+Gestión de identidades & Como persona con discapacidad visual, quiero editar el nombre de una persona registrada por voz o con el teclado, para corregirlo si quedó mal. \\
+\hline
+Gestión de identidades & Como persona con discapacidad visual, quiero eliminar a una persona de mis registros, para borrar sus datos cuando ya no deba reconocerla. \\
+\hline
+\end{longtable}}
+
+\subsection{Diagrama de navegación}
+\label{sec:navegacion}
+
+Al abrir el aplicativo aparece una pantalla de carga mientras se preparan los modelos, y después el
+Menú de inicio, desde donde se llega a Visión, a la Guía y a Configuración
+(Figura~\ref{fig:navegacion}). Visión, Agregar persona y Personas son las pantallas principales y
+se recorren con la barra inferior, y desde Personas se abre el detalle de cada persona. La Guía
+termina en Visión. Cada paso de una pantalla a otra se puede hacer tocando, por voz o con gestos,
+como se describe a continuación.
+
+\begin{figure}[htbp]
+\centering
+% Versión a lo ancho (2026-11-10), al estilo de la Fig. 3.1 de Laboratorio remoto.
+\includegraphics[width=\linewidth]{capturas/fig-navegacion.png}
+\caption[Diagrama de navegación]{Diagrama de navegación.}
+\label{fig:navegacion}
+\end{figure}
+
+\label{sec:impl-audio}
+% Transversal: lo usan todas las pantallas. Desde 2026-11-12 va en Diagrama de navegación, porque
+% describe cómo el usuario se mueve y responde en cada pantalla, y la estructura del revisor no
+% tiene una sección propia para la interacción.
+
+Sin TalkBack, el aplicativo habla con su propia voz, generada con el motor de síntesis de Android
+\cite{androidtts}, a la velocidad que el usuario elija en Configuración. Siempre habla en primera
+persona, como en ``No entendí'' o ``Guardé a Ana''. Cada mensaje nuevo reemplaza de inmediato al
+que esté sonando, para que el usuario oiga siempre lo más reciente.
+
+Para responder, el usuario toca el botón Hablar, abajo a la derecha, o mantiene presionado el botón
+de bajar volumen. Un tono indica que el aplicativo está escuchando y el botón cambia a
+``Escuchando''. Vosk reconoce un vocabulario corto que cambia según la pantalla
+(Tabla~\ref{tab:impl-vocabulario}). En cada pregunta solo escucha las palabras de las opciones de
+ese momento. Cada opción que se dice
+es la primera palabra de su botón, de modo que lo que se oye coincide con lo que se ve.
+
+% Vocabulario sacado de domain/ComandoVoz.kt (SINONIMOS_COMANDO), domain/Atajo.kt (FRASES_ATAJO),
+% GuiaFragment, GestionFragment, PersonaDetalleFragment y DialogEstilo (2026-11-10). Solo se
+% muestran algunos sinónimos, la lista de "sí" tiene 19.
+\begin{table}[htbp]
+\centering
+\estilotabla
+\caption[Palabras que entiende el aplicativo]{Palabras que entiende el aplicativo.}
+\label{tab:impl-vocabulario}
+% Una fila por palabra (pedido del autor, 2026-11-10). Lo que hace depende de la pantalla.
+\begin{tabular}{|L{2.2cm}|L{4.0cm}|L{6.6cm}|}
+\hline
+\textbf{Palabra} & \textbf{También entiende} & \textbf{Qué hace} \\
+\hline
+sí & acepto, autorizado, correcto, listo & Acepta el registro, guarda un nombre o cumple la primera
+lección de la Guía \\
+\hline
+no & no acepta & No registra a la persona o no borra a nadie \\
+\hline
+repetir & otra vez, de nuevo, otro nombre & Vuelve a pedir el nombre o repite una práctica de la
+Guía \\
+\hline
+escribir & teclado, escribirlo & Abre el teclado para escribir el nombre \\
+\hline
+salir & cancelar, volver, atrás & Sale sin guardar, cancela una confirmación o vuelve a Personas \\
+\hline
+un nombre & & En Personas, abre el detalle de esa persona \\
+\hline
+lista & & En Personas, lee los nombres de cinco en cinco \\
+\hline
+siguiente & seguir, continuar & En Personas, lee los cinco nombres siguientes, y en la Guía pasa a
+la lección siguiente \\
+\hline
+editar & cambiar nombre, renombrar & Abre el cambio de nombre de una persona \\
+\hline
+eliminar & borrar & Pide confirmar y, dicha otra vez, borra a la persona \\
+\hline
+visión & empezar & Va a Visión desde cualquier pantalla \\
+\hline
+guía & ayuda & Va a la Guía desde cualquier pantalla \\
+\hline
+menú & inicio, menú de inicio & Va al Menú de inicio desde cualquier pantalla \\
+\hline
+configuración & & Va a Configuración desde cualquier pantalla \\
+\hline
+\end{tabular}
+\end{table}
+
+% Dictado verificado el 2026-11-07: SpeechRecognizer local (Android 13+, modelo es-US), 2 fallos
+% llevan al teclado.
+Los nombres no se reconocen con Vosk, que solo escucha las palabras de cada pregunta, sino con el
+reconocedor de voz del teléfono, que el aplicativo usa sin conexión desde Android 13
+\cite{androidspeech}. Si no entiende el nombre después de dos intentos, o si el teléfono no tiene el reconocedor o su
+modelo de idioma, el aplicativo ofrece escribirlo con el teclado.
+
+Con TalkBack activo, el aplicativo no habla ni abre el micrófono por su cuenta, para no
+superponer dos voces. El recuadro de resultados de Visión se marca como región viva, una zona de la
+pantalla que TalkBack lee cada vez que cambia. De esa forma los anuncios llegan con la voz de
+TalkBack.
+
+% Gestos en tabla (pedido del autor, 2026-11-10). Verificados en ConDeslizarDosDedos.kt (izquierda =
+% pantalla siguiente) y Atajo.kt (arriba Menú, izquierda Guía, derecha Visión, mantener Configuración).
+Sin TalkBack, el usuario se mueve entre pantallas con los gestos de la
+Tabla~\ref{tab:impl-gestos}. Con TalkBack esos gestos los usa el lector de pantalla, así que se
+reemplazan por la barra inferior y por las palabras de la Tabla~\ref{tab:impl-vocabulario}.
+
+\begin{table}[htbp]
+\centering
+\estilotabla
+\caption[Gestos del aplicativo]{Gestos del aplicativo.}
+\label{tab:impl-gestos}
+\begin{tabular}{|L{4.6cm}|L{4.4cm}|L{3.8cm}|}
+\hline
+\textbf{Gesto} & \textbf{Qué hace} & \textbf{Con TalkBack} \\
+\hline
+Deslizar dos dedos a la izquierda & Pasa a la pantalla principal siguiente & Tocar la barra inferior \\
+\hline
+Deslizar dos dedos a la derecha & Vuelve a la pantalla principal anterior & Tocar la barra inferior \\
+\hline
+Deslizar tres dedos a la derecha & Va a Visión & Decir visión \\
+\hline
+Deslizar tres dedos a la izquierda & Va a la Guía & Decir guía \\
+\hline
+Deslizar tres dedos hacia arriba & Va al Menú de inicio & Decir menú \\
+\hline
+Mantener tres dedos & Va a Configuración & Decir configuración \\
+\hline
+\end{tabular}
+\end{table}
+
+El aplicativo pide los permisos de micrófono y de cámara con el diálogo de Android la primera vez
+que los necesita \cite{androidpermisos}. Si el usuario no los concede, lo dice en voz alta. Sin
+cámara, Visión y Agregar persona dicen ``Sin cámara no puedo ver. Actívala en los ajustes del
+celular.'', y sin micrófono las opciones se eligen tocando la pantalla.
+
+\section{Implementación del aplicativo móvil}
+\label{sec:implementacion}
+
+% Orden de módulos fijado por el revisor (2026-11-12). El proceso de reconocimiento facial va al
+% final e incluye la elección del detector, el extractor y la regla de decisión (decisión del
+% autor, es la parte previa de la implementación).
+DimeQuién se implementó en Kotlin para Android, con las bibliotecas del diagrama conceptual
+(Figura~\ref{fig:conceptual}). Como el aplicativo se usa sobre todo de oído, en las figuras de pantallas aparece debajo de cada
+pantalla, entre comillas, lo que el aplicativo dice en voz alta, y sobre las flechas entre pantallas
+aparece lo que responde el usuario.
+
+\subsection{Módulo de configuración}
+\label{sec:impl-configuracion}
+
+% Reescrita el 2026-11-10 con las capturas de capturas/configuracion/ (versión nueva de la pantalla)
+% y los niveles de ConfiguracionState.kt (valoresPresetRendimiento, valoresPresetAdaptacion,
+% angulosDeRigurosidad).
+% 2026-11-10: los ajustes se explican en el orden de la pantalla, y la prosa ya no relee las filas de
+% la tabla de niveles. Velocidad de voz sacada de ConfiguracionFragment.kt (0,75, 1 y 1,25).
+Configuración reúne los ajustes en una sección principal y otra avanzada
+(Figura~\ref{fig:impl-configuracion}). La principal tiene cuatro ajustes, Certeza,
+Rendimiento, Exigencia y Velocidad de voz. La avanzada deja cambiar uno por uno los parámetros que
+fijan los niveles de Rendimiento y de Exigencia, y el número de fotos del registro. Al final,
+Restaurar valores devuelve todos los ajustes a sus valores por defecto.
+
+Los valores que usa el reconocimiento, como el umbral de decisión, los límites de pose y los
+mínimos de calidad, no están fijos en el código. Son parámetros que se cambian desde este módulo.
+El umbral y el margen por defecto se eligen en el proceso de reconocimiento facial
+(Sección~\ref{sec:proceso-rf}). Los demás valores, como los mínimos de calidad, los tiempos de la
+presencia y los intervalos de comprobación, se ajustaron durante el desarrollo probando el
+aplicativo en el teléfono, y por eso quedaron configurables.
+
+La certeza fija cuánto debe parecerse un rostro a una persona registrada para decir su nombre, y
+tiene dos valores, Normal, con el umbral de 0,67, y Alta, con 0,60. El usuario puede pedir más
+certeza, pero no puede subir el umbral por encima del elegido en
+la Sección~\ref{sec:config-decision}, porque dar un nombre equivocado es el error más grave. Con
+Alta se reconoce a menos registrados, pero menos desconocidos reciben un nombre, y esa sección da
+las cifras de los dos valores.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.83\linewidth]{capturas/fig-configuracion.png}
+\caption[Pantalla de Configuración]{Pantalla de Configuración.}
+\label{fig:impl-configuracion}
+\end{figure}
+
+Rendimiento y Exigencia se eligen por nivel, y cada nivel fija varios parámetros a la vez
+(Tabla~\ref{tab:impl-niveles}). Los niveles de Rendimiento reparten el trabajo entre la rapidez de
+respuesta y el consumo de batería. Con comprobaciones más frecuentes y más núcleos, el aplicativo
+reconoce antes, pero gasta más batería. El valor por defecto es Equilibrado, y Alto rendimiento es
+el único que usa el modo preciso de ML Kit.
+
+\begin{table}[htbp]
+\centering
+\estilotabla
+\caption[Niveles de Rendimiento y de Exigencia]{Niveles de Rendimiento y de Exigencia.}
+\label{tab:impl-niveles}
+\begin{tabular}{|L{4.6cm}|L{2.6cm}|L{2.6cm}|L{2.6cm}|}
+\hline
+\textbf{Rendimiento} & \textbf{Ahorro de batería} & \textbf{Equilibrado} & \textbf{Alto
+rendimiento} \\
+\hline
+Comprobación de un rostro seguido & Cada 1300\,ms & Cada 1000\,ms & Cada 700\,ms \\
+\hline
+Comprobación de un rostro nuevo & Cada 100\,ms durante 150\,ms & Cada 65\,ms durante 200\,ms &
+Cada 50\,ms durante 250\,ms \\
+\hline
+Núcleos del procesador para el extractor & 1 & 2 & 4 \\
+\hline
+Modo de detección de ML Kit & Rápido & Rápido & Preciso \\
+\hline
+\textbf{Exigencia} & \textbf{Relajado} & \textbf{Normal} & \textbf{Estricto} \\
+\hline
+Giro, inclinación y ladeado máximos de la cabeza & 35, 25 y 30 grados & 30, 20 y 25 grados & 20, 15 y
+15 grados \\
+\hline
+Tamaño mínimo del rostro & 10\,\% & 15\,\% & 20\,\% \\
+\hline
+Brillo, variación de intensidad y nitidez mínimos & 10, 10 y 30 & 20, 15 y 40 & 30, 20 y 50 \\
+\hline
+Espera si el rostro se tapa & 400\,ms & 350\,ms & 300\,ms \\
+\hline
+Cuadros seguidos para detectar un rostro & 2 & 3 & 4 \\
+\hline
+Lecturas para confirmar presencia & 1 & 2 & 3 \\
+\hline
+Ausencia temporal & 800\,ms & 650\,ms & 500\,ms \\
+\hline
+\end{tabular}
+\end{table}
+
+Los niveles de Exigencia cambian qué rostros se aceptan para reconocer y cuántas lecturas se piden
+antes de anunciarlos. El valor por defecto es Normal. Estricto acepta solo rostros más grandes, más de frente y con mejor
+imagen, para reconocer con capturas de mejor calidad, a cambio de reconocer en menos situaciones.
+Relajado acepta más rostros, a cambio de reconocer también con capturas peores. El diálogo de
+Exigencia le explica ese costo al usuario.
+
+La velocidad de voz tiene tres valores, Lenta, Normal y Rápida, que multiplican la velocidad de la
+síntesis de voz por 0,75, 1 y 1,25.
+
+\subsection{Módulo de documentación}
+\label{sec:impl-inicio}
+
+La documentación de DimeQuién es la Guía, que enseña a usar el aplicativo desde el propio teléfono
+y se abre desde el Menú de inicio (Figura~\ref{fig:impl-inicio}). El Menú de inicio ofrece tres
+opciones, Visión, Guía y Configuración. Al abrirse dice ``Menú de inicio. Di visión, guía o
+configuración.'' y escucha la respuesta. Debajo del nombre de cada opción aparece su atajo con tres
+dedos.
+
+\begin{figure}[H] % fija: con htbp caía dentro de las Observaciones finales (2026-11-10)
+\centering
+\includegraphics[width=0.83\linewidth]{capturas/fig-inicio.png}
+\caption[Menú de inicio y Guía]{Menú de inicio y Guía.}
+\label{fig:impl-inicio}
+\end{figure}
+
+La Guía enseña a usar el aplicativo con cuatro lecciones prácticas. En la primera el usuario habla
+con el aplicativo y dice ``sí'' cuando suena el tono. En la segunda agrega a alguien que esté con él
+y en la tercera lo reconoce. Estas dos no son simulaciones, se hacen en las pantallas reales de
+Agregar persona y de Visión, que muestran en su encabezado ``Guía · Lección 2 de 4'' o ``Guía ·
+Lección 3 de 4''. En la cuarta el usuario pasa de una pantalla a otra deslizando dos dedos.
+
+Cada lección avanza cuando el usuario logra la práctica, o con el botón Siguiente si no puede
+hacerla. Si la práctica no sale, el aplicativo lo dice y ofrece intentarlo otra vez, por ejemplo
+con ``No guardé a nadie. Di repetir o siguiente.''. Al terminar, el usuario pasa a Visión diciendo
+empezar, tocando el botón Empezar o deslizando tres dedos hacia la derecha.
+
+\subsection{Módulo de reconocimiento facial}
+\label{sec:impl-vision}
+
+% Varias personas verificado en presentation/common/TextoEstado.kt (deReconocimiento).
+Visión es la pantalla de reconocimiento (Figura~\ref{fig:impl-vision}). Al entrar dice ``Visión.
+Apunta el celular hacia adelante.'', y la primera vez explica además que dirá quién está. Muestra la
+imagen de la cámara y, debajo, un recuadro con lo que el aplicativo ve, como el nombre de la persona
+reconocida, ``Una persona que no conozco'' o ``No veo a nadie''. Si hay varias personas, el
+recuadro las reúne en una sola frase, con los nombres de las registradas en orden alfabético y el
+número de las desconocidas, como ``Ana y Luis'' seguido de ``2 personas que no conozco''.
+
+% Verificado en ReconocimientoFragment.kt (anunciarSiCambia del texto completo del recuadro). La app
+% se queda así (autor, 2026-11-10).
+Ese texto se anuncia solo cuando cambia, de modo que mientras las mismas personas sigan frente a la
+cámara el aplicativo no repite el anuncio. Como se anuncia la frase completa, cuando hay varias
+personas y alguien llega o se va, se vuelven a oír también los nombres de quienes siguen. Cuando
+todos se van, el recuadro vuelve a ``No veo a nadie'' y se anuncia ese cambio. Con TalkBack, el
+recuadro ofrece además las acciones Repetir y Pausar anuncios. La segunda permite detener los
+anuncios automáticos, como piden las pautas WCAG \cite{wcag22}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.73\linewidth]{capturas/fig-vision.png}
+\caption[Pantalla de Visión]{Pantalla de Visión.}
+\label{fig:impl-vision}
+\end{figure}
+
+Por dentro, Visión sigue el flujo de la Figura~\ref{fig:impl-pipeline}. Cada rostro pasa por el
+procesamiento de la Sección~\ref{sec:impl-pipeline}, y con su embedding el aplicativo decide
+quién es y si ya lo anunció.
+
+\begin{figure}[htbp]
+\centering
+% Diagrama de flujo con decisiones (2026-11-10), al estilo de los diagramas de flujo de Chávez.
+% Reemplaza la fila de cajas capturas/fig-pipeline.png, que el script sigue generando.
+% Los tres diagramas de flujo usan la misma escala (ancho = 0,00085 x píxeles), así la letra es igual.
+\includegraphics[width=0.85\linewidth]{capturas/fig-flujo-vision.png}
+\caption[Diagrama de flujo del reconocimiento en Visión]{Diagrama de flujo del reconocimiento en Visión.}
+\label{fig:impl-pipeline}
+\end{figure}
+
+% Subtítulo "Decisión de identidad" quitado el 2026-11-10 (libro en tres niveles). La etiqueta apunta a
+% Visión.
+\label{sec:impl-decision}
+% Ráfaga verificada en FaceTracker.kt y ReconocedorRostro.kt (cada comprobación extrae un embedding
+% y lo suma al buffer de 4 del mismo identificador).
+Visión comprueba cada rostro detectado a intervalos, es decir, cada cierto tiempo intenta
+reconocerlo con el cuadro más reciente. En cada comprobación el rostro pasa por ese procesamiento y
+su embedding se fusiona con los de sus tres comprobaciones anteriores, para que la decisión no
+dependa de un solo cuadro. El aplicativo sabe que se trata del mismo rostro porque ML Kit le
+mantiene el mismo identificador de seguimiento. El embedding fusionado se decide con la regla de la Sección~\ref{sec:config-decision}, por
+defecto con el umbral de 0,67 y el margen de 20\,\%.
+Así cada comprobación da una lectura, que es el nombre de una persona registrada o desconocido.
+
+Un rostro que no pasa la pose o la calidad no da lectura, así que no se anuncia como desconocido.
+Queda pendiente hasta la comprobación siguiente, porque con más luz o con el teléfono más quieto la
+captura siguiente puede servir.
+
+\label{sec:impl-presencia}
+% Revisada el 2026-11-10 contra PresenciaManager.kt. Los estados son solo para personas
+% registradas. El desconocido se anuncia en cuanto aparece, una vez por rostro.
+El seguimiento de la presencia evita que el aplicativo anuncie a la misma persona en cada
+comprobación. Cada persona
+registrada sigue el flujo de la Figura~\ref{fig:impl-presencia}. Un desconocido no sigue ese
+flujo, se anuncia en cuanto aparece y una sola vez mientras su rostro siga a la vista.
+
+Un rostro empieza sin confirmar. Pasa a presente cuando recibe el mismo nombre en dos lecturas
+seguidas, y en ese momento se anuncia. Desde entonces el nombre queda unido al identificador de
+seguimiento del rostro, así que una lectura distinta en un cuadro difícil no cambia la identidad ya
+anunciada. Si en cambio la primera lectura de una persona registrada es desconocido, el aplicativo
+la anuncia primero como desconocida, y cuando recibe su nombre en dos lecturas seguidas la anuncia
+por su nombre.
+
+\begin{figure}[htbp]
+\centering
+% Diagrama de flujo (2026-11-10), mismo estilo que el de Visión. El de estados sigue en
+% capturas/fig-presencia.png.
+\includegraphics[width=0.675\linewidth]{capturas/fig-flujo-presencia.png}
+\caption[Diagrama de flujo de la presencia de una persona registrada]{Diagrama de flujo de la presencia de una persona registrada.}
+\label{fig:impl-presencia}
+\end{figure}
+
+Si el rostro deja de verse durante 350\,ms, por ejemplo porque la persona giró la cabeza o algo la
+tapó, la persona pasa a ausencia temporal. Si reaparece y se reconoce de nuevo dentro de los
+650\,ms siguientes, vuelve a presente sin un nuevo anuncio. Si no, deja de contarse como presente, y cuando vuelva a aparecer
+empezará otra vez sin confirmar y se anunciará de nuevo.
+
+\subsection{Módulo de registro y gestión de personas}
+\label{sec:impl-registro}
+
+Este módulo tiene dos pantallas, Agregar persona, que registra a alguien nuevo, y Personas, que
+permite consultar, editar y eliminar a quienes ya están registrados.
+
+Agregar persona guía el registro en tres pasos, autorización, captura y nombre. La
+Figura~\ref{fig:impl-registro} muestra sus pantallas en el camino normal, y la
+Figura~\ref{fig:impl-flujo-registro} lo que hace el aplicativo en cada decisión. Las instrucciones
+las oye quien sostiene el teléfono, sea el usuario o su acompañante. Cuando una indicación es para
+la persona que se registra, se dice como un pedido, por ejemplo ``Pide que mire a la cámara''.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{capturas/fig-registro.png}
+\caption[Pantallas del registro guiado por audio]{Pantallas del registro guiado por audio.}
+\label{fig:impl-registro}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+% Diagrama de flujo del registro (2026-11-10), figura_flujo_registro de armar_figuras.py, mismo
+% estilo que el de Visión. Verificado en RegistroViewModel.kt.
+\includegraphics[width=0.667\linewidth]{capturas/fig-flujo-registro.png}
+\caption[Diagrama de flujo del registro]{Diagrama de flujo del registro.}
+\label{fig:impl-flujo-registro}
+\end{figure}
+
+El primer paso es la autorización. El aplicativo dice ``Primero pregúntale si acepta que guarde su
+cara. Si acepta, di sí.'' La persona responde de viva voz al usuario, y el usuario confirma esa
+respuesta en el aplicativo. La cámara no se enciende hasta que el usuario dice ``sí'' o toca el
+botón ``Sí, acepta'', y si la persona no acepta, el registro no avanza. La autorización vale para un
+solo registro. Junto con la persona se guarda la fecha del registro, y como el registro solo existe
+si hubo autorización, esa fecha registra cuándo se dio
+(Sección~\ref{sec:datos-biometricos}).
+
+El segundo paso es la captura. Debe haber un solo rostro en la imagen, y cada cuadro pasa por los
+filtros de pose y calidad de la Sección~\ref{sec:impl-pipeline} y, además, por uno de estabilidad,
+que pide que los puntos del rostro se muevan en promedio hasta 12 píxeles durante 5 cuadros
+seguidos. Cuando un cuadro no sirve, el aplicativo dice qué corregir con una
+frase corta, como ``Apunta a una sola persona'', ``Pide que mire a la cámara'', ``Busca un lugar con
+más luz'' o ``Mantén el celular quieto''. Al reunir las capturas necesarias dice ``Ya tengo las
+fotos'' y las fusiona en el prototipo de la persona. El número de capturas se ajusta en
+Configuración.
+
+El tercer paso es el nombre. El aplicativo dice ``Di su nombre.'', el usuario lo dicta o lo escribe
+(Sección~\ref{sec:impl-audio}) y el aplicativo lo repite para confirmarlo, ``¿Guardar a Ana?'', con
+las opciones sí, repetir y salir. Si el nombre ya está registrado, dice ``Ya hay alguien con ese
+nombre'' y ofrece dictarlo o escribirlo otra vez. Al guardar, la persona queda registrada con su
+nombre, su prototipo y la fecha.
+
+\label{sec:impl-gestion}
+Personas muestra la lista de quienes están registrados y cuántos son
+(Figura~\ref{fig:impl-gestion}). Por voz, el aplicativo dice cuántas personas hay y pide un nombre o
+la palabra lista. La lista se lee de cinco en cinco, para que el usuario pueda retenerla de oído, y
+al decir un nombre se abre su detalle, con las opciones editar, salir y eliminar. Editar el nombre
+usa el mismo paso del registro, para que el usuario dicte o escriba un nombre siempre de la misma
+forma.
+
+Eliminar a una persona pide una confirmación que se responde con la palabra eliminar y no con sí,
+para que un sí mal reconocido no borre a nadie. Al eliminarla se borran su nombre, su prototipo y
+la fecha de su registro, y el aplicativo deja de reconocerla. Así se atiende la revocación de la autorización
+(Sección~\ref{sec:datos-biometricos}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.91\linewidth]{capturas/fig-gestion.png}
+\caption[Pantallas de gestión de personas]{Pantallas de gestión de personas.}
+\label{fig:impl-gestion}
+\end{figure}
+
+\subsection{Proceso de reconocimiento facial}
+\label{sec:proceso-rf}
+\label{sec:seleccion}
+\label{sec:pipeline-diseno}
+
+% Fuente de todas las cifras, tablas y figuras de esta sección: Laboratorio reconocimiento
+% facial/final (resultados/*.json, resumidos en resultados/decisiones.md, regenerado el 2026-11-04). Las tablas (tablas/lab-*.tex) y figuras
+% (figuras/lab-*.pdf) las generan experimentos/tablas_libro.py y experimentos/figuras_libro.py.
+% No editarlas a mano.
+% Criterio: la sección es agnóstica del aplicativo. Los errores de implementación del aplicativo
+% (orden de colores, alineación con RANSAC, fidelidad del modelo) van en Pruebas de integración del
+% Cap. 4.
+% Estilo pedido por el autor: texto corto y directo. Cada subsección dice qué se comparó y cómo,
+% muestra tablas y figuras, y cierra con lo que se eligió. Sin párrafo "Decisión" aparte.
+
+% Prosa revisada el 2026-10-29 con recursos/criterios_de_escritura.md: un párrafo una idea, definir
+% en palabras antes de dar la cifra, decir el propósito de cada decisión, sin frases efectistas.
+El reconocimiento facial se hace en cuatro pasos, detectar el rostro, alinearlo, extraer su
+embedding y decidir de quién es. Antes de implementarlo se eligieron para DimeQuién el detector,
+el extractor y la regla de decisión, y después se construyó el procesamiento que sigue cada rostro
+en el aplicativo. La alineación no se eligió aparte, porque la fija el extractor.
+
+% Solo las cuatro piezas del pipeline del marco teórico. El pipeline completo del aplicativo
+% (calidad, fusión, presencia y voz) va en la arquitectura, figuras/arquitectura-pipeline.tex,
+% cuando se escriba sec:arquitectura.
+% Figura oculta: repetía la del pipeline del marco teórico (fig:pipeline) y la Tabla de
+% procedimiento ya dice qué se elige en cada pieza. Cambiar \iffalse por \iftrue para volver a verla.
+\iffalse
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  etapa/.style={draw, rectangle, align=center, minimum width=2.8cm, minimum height=1.3cm,
+                font=\small, inner sep=2pt},
+  flecha/.style={-{Stealth[length=2mm]}},
+  node distance=0.5cm]
+\node[etapa] (det) {Detección\\[-1pt]{\scriptsize qué detector}};
+\node[etapa, right=of det] (ali) {Alineación\\[-1pt]{\scriptsize qué transformación}};
+\node[etapa, right=of ali] (ext) {Extracción\\[-1pt]{\scriptsize qué extractor}};
+\node[etapa, right=of ext] (dec) {Decisión\\[-1pt]{\scriptsize qué umbral y margen}};
+\node[etapa, below=0.55cm of dec, minimum height=0.9cm] (bd) {Personas\\registradas};
+\draw[flecha] (det) -- (ali);
+\draw[flecha] (ali) -- (ext);
+\draw[flecha] (ext) -- (dec);
+\draw[flecha] (bd) -- (dec);
+\end{tikzpicture}
+\caption[Piezas del pipeline de reconocimiento facial y qué se elige en cada una]{Piezas del pipeline de reconocimiento facial y qué se elige en cada una.}
+\label{fig:pipeline-dimequien}
+\end{figure}
+\fi
+
+% Se quitó la lista "Las elecciones parten de lo que DimeQuién necesita" (cercanas, sin INTERNET,
+% nombre equivocado, grupo latino) porque repetía los requerimientos de 3.3. Cada subsección dice su
+% propia condición.
+Donde había alternativas, se compararon con bases públicas de fotografías, para conocer qué ofrece
+cada tecnología antes de elegir. Ningún modelo se reentrenó, todos se usaron tal como los publican
+sus autores.
+
+% Tabla de procedimiento (tab:lab-procedimiento) quitada el 2026-11-02: cada subsección ya dice qué se
+% compara, con qué bases, qué se mide y con qué criterio. El script la sigue generando en
+% tablas/lab-procedimiento.tex, por si se quiere volver a mostrar.
+
+\label{sec:sel-detector}
+El detector busca los rostros en cada imagen de la cámara. En DimeQuién debe cumplir dos
+condiciones, encontrar a las personas cercanas con un modelo liviano que pueda ejecutarse en el
+teléfono, y entregar, además de la ubicación del rostro, los datos que usan los pasos siguientes.
+Los cinco puntos del rostro, que son los centros de los ojos, la nariz y las comisuras de la boca,
+sirven para alinearlo. Los ángulos de la cabeza y la apertura de los ojos sirven para
+descartar fotografías malas. Un identificador de seguimiento permite seguir al mismo rostro de un
+cuadro al siguiente.
+
+% Quitado por ahora a pedido del autor: "El detector del aplicativo es ML Kit, de Google, que funciona
+% únicamente en teléfonos. Por eso la primera condición se midió con otros cuatro detectores que sí
+% funcionan en el computador."
+% BlazeFace de largo alcance se midió (experimento 1b) pero se quitó del libro el 2026-11-02: con ML
+% Kit medido ya no sostiene ninguna decisión. Dejaba sin encontrar 19 de cada 100 rostros cercanos.
+Se compararon cuatro detectores, SCRFD en su variante de 500 millones de operaciones, BlazeFace en su
+versión de corto alcance, Haar Cascade con la cascada frontal que incluye OpenCV y ML Kit
+\cite{mlkitface}, de Google. ML Kit funciona únicamente en Android, así que se ejecutó en un
+teléfono.
+% PENDIENTE: modelo del teléfono donde corrió ML Kit (lo da el autor).
+% Detalle de la corrida de ML Kit (experimento 1c): configuración de FaceDetector.kt, pero con
+% setMinFaceSize(0.10), su valor por defecto, para que corriera libre como los otros detectores y el
+% filtro del 20 % lo aplicara el evaluador.
+
+Los cuatro se evaluaron en las mismas condiciones. Todos procesaron las mismas fotografías, las 3226 de la
+parte de validación de WIDER FACE \cite{yang2016widerface}. En todos se contaron únicamente los
+524 rostros que ocupan al menos el 20\,\% del ancho de la imagen, que corresponden a personas
+cercanas, las que DimeQuién debe reconocer. En cada uno se midieron la precisión, el recall y
+el F1, y una detección se contó como acierto si su IoU con la caja anotada era de al menos 0,5. SCRFD y BlazeFace se usaron con un umbral de confianza de 0,5, y Haar Cascade y ML Kit, que no
+entregan un puntaje comparable, con su decisión por defecto.
+
+Sin el filtro de tamaño, un detector hecho para rostros cercanos parecería peor de lo que es. En la
+Figura~\ref{fig:lab-deteccion}, BlazeFace, a la derecha, no encuentra a ninguna de
+las personas lejanas que SCRFD, a la izquierda, sí encuentra, pero los dos encuentran el rostro
+cercano.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\linewidth]{lab-deteccion-casos.pdf}
+\caption[Detección con SCRFD y con BlazeFace]{Detección con SCRFD y con BlazeFace.}
+\label{fig:lab-deteccion}
+\end{figure}
+
+\input{tablas/lab-detectores}
+
+SCRFD obtiene el mejor resultado de la Tabla~\ref{tab:lab-detectores}.
+% Oculto el 2026-11-11 por decisión del autor: ", aunque tiene la ventaja de haberse entrenado con
+% la parte de entrenamiento de WIDER FACE, con escenas parecidas a las de la parte de validación."
+ML Kit queda segundo, cerca de SCRFD, con un recall del 93,3\,\% y una
+precisión del 95,9\,\%.
+
+BlazeFace muestra lo que se sacrifica con un modelo más liviano. Llega a un recall del 91,0\,\% con
+la sexta parte de los parámetros de SCRFD, pero su precisión es del 54,8\,\%, es decir,
+casi la mitad de lo que detecta no es un rostro. Haar Cascade, el método clásico, queda por debajo
+en los tres valores.
+
+ML Kit es además el único de los cuatro que entrega todas las salidas que necesitan los pasos
+siguientes (Tabla~\ref{tab:lab-detectores-salidas}), por eso es el detector del aplicativo. Las
+cifras anteriores son de su modo preciso.
+% 2026-11-13: quitado el modo rápido (recall 90,3 %) y el filtro de detecciones falsas, que se
+% repetían en la configuración del aplicativo dentro del procesamiento de cada rostro.
+
+\input{tablas/lab-detectores-salidas}
+
+\label{sec:sel-extractor}
+% Antes la alineación era la subsección 3.4.2. Se volvió párrafo del extractor porque no se comparó
+% nada, se adopta la del entrenamiento de los extractores.
+
+Después del detector se eligió el extractor, que recibe el rostro ya alineado. Los tres candidatos se entrenaron con rostros de 112 por
+112 píxeles alineados con una transformación de similitud sobre los cinco puntos del detector
+\cite{umeyama1991least,chen2018mobilefacenets}. Se adoptó la misma, para que el extractor reciba los
+rostros preparados igual que en su entrenamiento.
+
+Se compararon MobileFaceNet, EdgeFace-XS y GhostFaceNet V1 en LFW y en CFP-FP, que agrega los
+cambios de pose que LFW casi no tiene.
+De MobileFaceNet se usó la versión que publica InsightFace \cite{insightfacemodelzoo}, más grande
+que la del artículo original, con 3,40\,M de parámetros en lugar de 0,99\,M y embeddings de 512
+dimensiones en lugar de 128.
+MobileFaceNet y EdgeFace-XS se entrenaron con subconjuntos de WebFace260M \cite{zhu2021webface260m}
+y GhostFaceNet V1 con MS1MV3, derivado de MS-Celeb-1M \cite{guo2016msceleb1m}, bases distintas de
+las de evaluación. Los tres recibieron los mismos rostros, detectados
+con SCRFD, el detector más preciso de la comparación anterior, y alineados de la forma descrita.
+Así las diferencias entre ellos se deben al extractor y no a la preparación del rostro. Se siguió el
+protocolo oficial de cada base, con 6000 pares de fotografías en LFW y 7000 en CFP-FP, la mitad de
+la misma persona y la mitad de personas distintas.
+
+Se midieron la exactitud y la TAR con una FAR de 0,1\,\%. Como se midió con un número limitado
+de pares, la TAR se da con su intervalo de confianza del 95\,\%, el rango en el que estaría su valor
+real.
+
+\input{tablas/lab-extractores}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\linewidth]{lab-roc-extractores.pdf}
+\caption[TAR frente a FAR de los extractores en CFP-FP]{TAR frente a FAR de los extractores en CFP-FP.}
+\label{fig:lab-roc}
+\end{figure}
+
+Los tres extractores dan resultados equivalentes. En LFW coinciden con lo que publican sus autores,
+y en CFP-FP sus intervalos de confianza se solapan, así que ninguno resulta mejor que los otros (Tabla~\ref{tab:lab-extractores}). La Figura~\ref{fig:lab-roc} muestra solo CFP-FP, porque en
+LFW los tres superan el 99\,\% y sus curvas se confunden.
+
+Como la exactitud no los separa, el criterio que decidió fue poder ejecutarse en el teléfono, y para
+eso cada modelo debe convertirse antes a TensorFlow Lite \cite{litert2024}. EdgeFace-XS se publica en PyTorch
+y su conversión, que pasa por formatos intermedios, no se logró completar. Entre los otros dos se
+eligió MobileFaceNet, que tiene menos parámetros y la cifra más alta en CFP-FP, aunque esa ventaja
+cae dentro del intervalo de confianza. Convertido a TensorFlow Lite con números de 16 bits, el
+modelo pesa 6,5\,MB.
+% Licencia, sacada de aquí: los pesos de MobileFaceNet (InsightFace) se publican solo para
+% investigación no comercial \cite{insightfacemodelzoo}. Si se menciona, va en las limitaciones
+% (Observaciones finales o Conclusiones), no en la elección del extractor.
+
+Además de la exactitud general, interesa que el extractor no se equivoque más con unos grupos de
+personas que con otros, porque los sistemas de reconocimiento facial no fallan igual con todos
+\cite{grother2019frvtdemographic}. Por eso los tres se compararon también con FairFace
+\cite{karkkainen2021fairface}, una base de fotografías separadas en siete grupos demográficos. Los
+grupos se asignaron según la apariencia de cada rostro, así que no equivalen a la identidad étnica
+de las personas, y en este capítulo se nombran con la traducción de sus etiquetas.
+FairFace no indica qué fotografías son de la misma persona, así que cada par de fotografías se
+trató como un par de personas distintas. Para cada extractor se contó, dentro de cada grupo,
+cuántos pares acepta por error como de la misma persona. El umbral se fijó para que, con todos los
+grupos juntos, acepte por error el 0,1\,\% de los pares. Un grupo por encima de esa cifra es uno con el que el extractor se equivoca más.
+
+En la Figura~\ref{fig:lab-grupos-extractores}, los tres siguen el mismo patrón, con menos errores en
+el grupo blanco y más en el del sudeste asiático. MobileFaceNet es el más parejo, porque en el grupo
+con más errores se equivoca 5,1 veces más que en el grupo con menos, frente a 6,1 veces de
+EdgeFace-XS y 8,7 de GhostFaceNet V1. Esta comparación no decidió la elección, pero la confirma.
+Con MobileFaceNet, el grupo latino o hispano es el segundo con menos errores,
+0,07\,\%, después del blanco.
+
+\begin{figure}[H] % fija, si flota se pasa a Decisión de identidad
+\centering
+\includegraphics[width=0.8\linewidth]{lab-grupos-extractores.pdf}
+\caption[Falsas aceptaciones por grupo demográfico de cada extractor]{Falsas aceptaciones por grupo demográfico de cada extractor.}
+\label{fig:lab-grupos-extractores}
+\end{figure}
+
+\label{sec:config-decision}
+
+% Versión corta del 2026-11-04. La regla (prototipo, umbral, margen) y los dos errores ya se explican
+% en el Cap. 2; aquí solo se dice cuál se aplica y qué se eligió.
+Con el extractor elegido quedaba la regla de decisión. DimeQuién compara cada rostro con el
+prototipo de cada persona registrada y le asigna el nombre del
+más cercano si su distancia coseno no supera el umbral y cumple el margen frente al segundo
+candidato. Si no, el rostro se anuncia como desconocido. La distancia coseno es uno menos la
+similitud coseno, y va de 0, para dos embeddings con la misma dirección, a 2, para dos opuestos. Un
+margen de 20\,\% exige que la distancia a la persona más cercana sea al menos un 20\,\% menor que la
+distancia a la segunda. Con una sola persona registrada no hay segundo candidato, y la decisión
+depende solo del umbral.
+
+En la Figura~\ref{fig:lab-pares}, los dos primeros pares son de la misma persona y los dos últimos
+de personas distintas. La misma persona en condiciones difíciles queda a 0,63 y dos personas
+distintas que se parecen quedan a 0,79. Un umbral por debajo de 0,63 deja sin reconocer a la
+persona del segundo par, y uno por encima de 0,79 le da a una persona del cuarto par el nombre de
+la otra. El umbral elegido, 0,67, queda entre esos dos valores.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\linewidth]{lab-distancias-pares.pdf}
+\caption[Pares de fotografías de LFW y su distancia coseno]{Pares de fotografías de LFW y su distancia coseno.}
+\label{fig:lab-pares}
+\end{figure}
+
+% Orden de los párrafos: regla (qué se busca), simulación (cómo se mide), procedimiento (qué se
+% probó y con qué mitad), resultado.
+Dar un nombre equivocado es el error más grave, porque el usuario no tiene cómo notarlo. Por eso
+el umbral y el margen se eligieron con una regla que limita cuántos desconocidos reciben un nombre
+y, dentro de ese límite, busca reconocer a la mayor cantidad de registrados. La regla, fijada antes de ver los resultados, fue que no más del
+1\,\% de los desconocidos reciba un nombre, ni en LFW ni en ningún grupo de FairFace. Si dos opciones
+reconocen lo mismo, se prefiere la que da menos nombres a desconocidos en el grupo con más errores.
+
+Para aplicar esa regla se simuló el reconocimiento de personas registradas y desconocidas con dos
+bases, cada una para medir un error distinto. LFW tiene varias fotografías de cada persona, así que
+sirve para medir si se reconoce a los registrados. En cada repetición se registraron 10 personas con 3 fotografías y se presentaron
+otras fotografías suyas y de 50 desconocidos. Con eso se cuenta cuántos registrados se
+reconocen (TPIR), cuántos quedan como desconocidos (FNIR) y cuántos desconocidos reciben un nombre
+(FPIR). Se hicieron 200 repeticiones con personas distintas, para que el resultado no
+dependa de a quiénes se registró.
+
+Como FairFace no tiene varias fotografías de una misma persona, no sirve para medir si se reconoce
+a los registrados. Sí sirve para medir si los desconocidos reciben un nombre dentro de cada grupo.
+En cada repetición se registraron 10 personas de un grupo, cada una con una sola fotografía, y se
+presentaron 200 desconocidos del mismo grupo, para obtener la FPIR de ese grupo.
+
+En esta simulación cada fotografía pasó por las piezas ya elegidas. Se detectó con ML Kit en su modo
+preciso y se aplicó el filtro de pose que usa el aplicativo por defecto, que descarta las
+fotografías con los ojos cerrados o con la cabeza girada, inclinada o ladeada más allá de sus
+límites. Ese filtro deja fuera el 13,7\,\% de las fotografías de LFW, la mayoría por tener los ojos
+cerrados. Una fotografía descartada no recibe ninguna respuesta, y en el aplicativo equivale a
+esperar otra captura.
+% Hasta el 2026-10-29 la simulación usaba MediaPipe Face Landmarker como sustituto de ML Kit
+% (resultados/*.landmarker.*, umbral 0,66 y margen 15 %). Con ML Kit la regla eligió 0,67 y 20 %.
+
+Con esa simulación se probaron umbrales de 0,40 a 1,00 y márgenes de 0 a 25\,\%. La elección se hizo
+con la mitad de las personas y se comprobó con la otra mitad, para que el resultado no quede
+ajustado a las mismas fotografías con que se eligió.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\linewidth]{lab-curva-umbral.pdf}
+\caption[Errores según el umbral, con margen de 20\,\%]{Errores según el umbral, con margen de 20\,\%.}
+\label{fig:lab-umbral}
+\end{figure}
+
+Se eligió un umbral de 0,67 con un margen de 20\,\%, la combinación que más registrados reconoció sin
+pasar el límite en la mitad usada para elegir. La Figura~\ref{fig:lab-umbral} muestra los dos
+errores en la otra mitad, la FNIR en LFW y la FPIR del grupo de FairFace con más errores, y cómo al
+subir el umbral baja la primera y sube la segunda. En esa mitad, con 0,67 se reconoce al 99,7\,\% de
+los registrados y, en el grupo de FairFace con más errores, recibe un nombre el 0,62\,\% de los
+desconocidos. El aplicativo ofrece también un umbral de 0,60, para quien prefiera más certeza. Con
+él se reconoce al 99,2\,\% de los registrados y recibe un nombre el 0,37\,\% de los desconocidos.
+% 0,60 verificado en resultados/07_calibracion.json, curva de prueba (tpir 0,9916, fpir_peor_grupo 0,0037).
+
+% 2026-11-13: quitada la figura lab-distancias.pdf (distribución de distancias de LFW) y su
+% párrafo, porque repetían la idea de la figura de los cuatro pares.
+
+El margen casi no cambia cuántos registrados se reconocen. Con márgenes de 0 a 15\,\% el mejor
+umbral es 0,65 y se reconoce al 99,6\,\% de los registrados, y con 20\,\% el umbral puede subir a
+0,67 y se reconoce al 99,7\,\%. El margen sirve sobre todo cuando dos personas registradas se
+parecen, un caso poco frecuente al registrar 10 personas al azar.
+% 2026-11-13: la limitación de galerías de más de diez personas pasó a las Conclusiones.
+
+% Fotografías de registro, quitado el 2026-11-04 por decisión del autor (la app captura 10 y no se
+% quiere fijar el número en el libro). En el laboratorio, con una se reconoce a 98,5 de cada 100
+% registrados, con tres a 99,7 y con cinco a 99,9 (07_calibracion.json).
+
+Por último, como DimeQuién se usará en Colombia, se comprobó en cada grupo de FairFace, en especial
+en el latino o hispano, que ML Kit encuentra los rostros y que la decisión no pasa el límite de
+desconocidos con nombre. La comprobación se hizo con la mitad de las personas que no se usó para
+elegir.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{lab-grupos.pdf}
+\caption[Pipeline completo por grupo demográfico de FairFace]{Pipeline completo por grupo demográfico de FairFace.}
+\label{fig:lab-grupos}
+\end{figure}
+
+En la Figura~\ref{fig:lab-grupos}, a la izquierda, ML Kit detecta el rostro en el 95,5 al 98,1\,\%
+de las fotografías de cada grupo, y en el 97,5\,\% en el latino o hispano. A la derecha, los
+desconocidos que reciben un nombre van del 0,44\,\% en los grupos blanco y asiático oriental al
+0,62\,\% en el del sudeste asiático, todos por debajo del límite marcado con la línea punteada. En el
+grupo latino o hispano son el 0,49\,\%. La diferencia entre grupos se mantiene, pero ningún grupo
+pasa el límite.
+
+% Cierre de la sección, sin título propio (decisión del autor, la sección solo tiene una
+% subsección por pieza del pipeline).
+\label{sec:sel-configuracion}
+% Antes este párrafo presentaba la Tabla lab-configuracion, oculta el 2026-11-11 por decisión del autor.
+El aplicativo usa por defecto el mismo filtro de pose, la misma alineación, el mismo extractor, el
+mismo umbral y el mismo margen que se eligieron. Además agrega dos pasos que la simulación no tenía,
+el filtro de calidad de imagen y la fusión de varios embeddings de un mismo rostro, que buscan descartar o
+compensar las capturas malas antes de decidir. Todas las piezas se midieron con fotografías y no
+con el video de la cámara.
+
+% \input{tablas/lab-configuracion} % oculta el 2026-11-11, al autor le pareció rara
+
+\label{sec:impl-pipeline}
+Con esas piezas elegidas, Visión y Agregar persona procesan cada rostro de la misma forma hasta obtener su embedding. Lo que
+hace cada pantalla con ese embedding cambia. Visión lo compara con las personas registradas y
+Agregar persona lo guarda como prototipo. El procesamiento sigue tres pasos, primero la captura y la
+detección del rostro, después la revisión de su pose, su alineación y la revisión de su calidad, y
+al final la extracción del embedding y su fusión con los anteriores.
+
+% Subtítulos Captura y detección / Pose, alineación y calidad / Extracción y fusión quitados el
+% 2026-11-10 (libro en tres niveles). Las etiquetas se conservan y apuntan a esta subsección.
+\label{sec:impl-deteccion}
+CameraX entrega los cuadros de la cámara trasera con una resolución de 640 por 480 píxeles, y cada
+cuadro pasa a ML Kit. El detector se configura para entregar los puntos de referencia, la
+probabilidad de ojos abiertos y el identificador de seguimiento de cada rostro. El primer panel de
+la Figura~\ref{fig:impl-alineacion} muestra un rostro detectado con su recuadro y sus cinco puntos.
+
+% Precisión y recall del modo rápido: resultados/01b_rostros_grandes.json ("ML Kit fast").
+Por defecto, ML Kit trabaja en su modo rápido e ignora los rostros que ocupan menos del 15\,\% del
+ancho de la imagen. Son valores distintos de los evaluados en la comparación de detectores, el
+modo preciso y el 20\,\%, porque el modo rápido favorece la velocidad sobre la exactitud
+\cite{mlkitface} y el 15\,\% alcanza a personas un poco más lejanas. Medido con el mismo
+procedimiento de la comparación de detectores, el modo rápido tiene un recall del 90,3\,\% y una
+precisión del 93,1\,\%, frente al 93,3\,\% y el 95,9\,\% del preciso. Los valores evaluados se
+pueden elegir en Configuración, con los niveles Alto rendimiento y Estricto.
+
+Un rostro se da por detectado cuando aparece en tres cuadros seguidos, para no reaccionar a una
+detección aislada. Las detecciones que no traen los cinco puntos necesarios para la alineación se
+descartan. Desde ese momento el aplicativo sigue el rostro de un cuadro al siguiente con su
+identificador de seguimiento.
+
+% Orden del código: PoseFilter antes de alinear, CalidadImagen sobre el recorte alineado.
+\label{sec:impl-calidad}
+Antes de extraer el embedding, el rostro pasa por un filtro de pose y otro de calidad de imagen,
+con los límites del nivel de Exigencia elegido (Tabla~\ref{tab:impl-niveles}). Un rostro que no
+pasa alguno de los dos se descarta en ese cuadro y no llega al extractor.
+
+El filtro de pose usa los ángulos de la cabeza que entrega ML Kit, el giro a izquierda o derecha,
+la inclinación hacia arriba o abajo y el ladeado. Además pide que la probabilidad de que cada ojo
+esté abierto sea de al menos 0,4. El rostro que lo pasa se alinea con OpenCV. Con los cinco puntos de ML Kit se calcula, por mínimos
+cuadrados, la transformación de similitud que los lleva a la plantilla de cinco puntos con que se
+entrenó el extractor \cite{umeyama1991least}, y el resultado es un recorte de 112 por 112 píxeles
+(Figura~\ref{fig:impl-alineacion}). ML Kit entrega la base de la nariz y no la punta que usa la
+plantilla. La simulación con que se eligieron el umbral y el margen ya detectaba con ML Kit, así
+que sus cifras incluyen esa diferencia.
+
+El filtro de calidad mide, sobre ese recorte, el brillo promedio, de 0 a 255, la variación de intensidad, que
+baja cuando la imagen tiene poco contraste, y la nitidez, calculada como la varianza del laplaciano
+\cite{pertuz2013focus}.
+
+% 2026-11-13: quitada la Tabla tab:impl-calidad, repetía la columna Normal de tab:impl-niveles. Lo
+% propio (ojos 0,4, rango del brillo y estabilidad) pasó a la prosa. Respaldo en
+% respaldos/respaldo_2026-11-13_antes_consistencia_cap3/.
+\begin{figure}[htbp]
+\centering
+% Armada con figura_alineacion de figuras/capturas/armar_figuras.py (2026-11-10). Los puntos son
+% los de SCRFD del laboratorio sobre la foto de ejemplo, y la alineación es la misma similitud por
+% mínimos cuadrados del aplicativo.
+\includegraphics[width=0.9\linewidth]{capturas/fig-alineacion.png}
+\caption[Alineación del rostro y extracción del embedding]{Alineación del rostro y extracción del embedding.}
+\label{fig:impl-alineacion}
+\end{figure}
+
+\label{sec:impl-extraccion}
+MobileFaceNet corre con TensorFlow Lite en su versión de 16 bits, de 6,5\,MB. Se ejecuta en la
+unidad de procesamiento gráfico cuando el teléfono la ofrece y, si no, en el procesador, con el
+número de núcleos que fija el nivel de Rendimiento (Tabla~\ref{tab:impl-niveles}). El recorte
+entra con los canales en el orden rojo, verde y azul que espera el modelo. La salida es un embedding de 512 dimensiones normalizado a
+longitud uno.
+
+Visión y Agregar persona combinan varios embeddings en uno. Primero se descartan los que se alejan
+del resto, como el de una captura borrosa, con un criterio basado en la mediana de sus distancias
+al centro del grupo \cite{leys2013outliers}. Los restantes se promedian y el resultado se
+normaliza.
+% 2026-11-11: el uso de la fusión en cada pantalla pasó a su módulo (Visión y Registro).
+
+\section{Conclusiones}
+\label{sec:cap3-observaciones}
+
+% Cierre al estilo de Orozco (JPO 3.3): qué módulo atiende cada requerimiento, sin repetir lo dicho.
+En este capítulo se presentó el diseño de DimeQuién, con sus requerimientos, su arquitectura, sus
+historias de usuario y su navegación. También se describió la implementación de sus módulos y del
+proceso de reconocimiento facial, cuyo detector, extractor y regla de decisión se eligieron
+comparando alternativas con bases públicas de fotografías. La Tabla~\ref{tab:req-implementacion}
+muestra en qué sección se atiende cada requerimiento funcional.
+
+\begin{table}[H] % fija, si flota queda sola en una página (2026-11-10)
+\centering
+\estilotabla
+\caption[Requerimientos funcionales y sección donde se implementan]{Requerimientos funcionales y sección donde se implementan.}
+\label{tab:req-implementacion}
+\begin{tabular}{|L{8.2cm}|L{4.8cm}|}
+\hline
+% 2026-11-12: con la estructura nueva, Visión y presencia comparten 3.3.3, registro y gestión
+% comparten 3.3.4, y la interacción por voz y gestos quedó en el Diagrama de navegación.
+\textbf{Requerimiento funcional} & \textbf{Sección} \\
+\hline
+Detectar los rostros que aparecen frente a la cámara & \ref{sec:impl-pipeline} \\
+\hline
+Reconocer a las personas registradas y anunciar su nombre & \ref{sec:impl-vision} \\
+\hline
+Anunciar como desconocidas a las personas que no están registradas & \ref{sec:impl-vision} \\
+\hline
+No repetir el anuncio mientras las mismas personas sigan frente a la cámara &
+\ref{sec:impl-presencia} \\
+\hline
+Solicitar la autorización de la persona antes de registrarla & \ref{sec:impl-registro}, primer paso \\
+\hline
+Registrar a una persona nueva con instrucciones por voz & \ref{sec:impl-registro} \\
+\hline
+Consultar, editar y eliminar a las personas registradas & \ref{sec:impl-gestion} \\
+\hline
+Ajustar la velocidad de la voz, la certeza, la exigencia y el rendimiento &\ref{sec:impl-configuracion} \\
+\hline
+Recibir comandos por voz, y nombres por voz o por teclado & \ref{sec:impl-audio} y
+\ref{sec:impl-registro}, tercer
+paso \\
+\hline
+Comunicar avisos e instrucciones por voz & \ref{sec:impl-audio} \\
+\hline
+Navegar entre pantallas con gestos táctiles propios & \ref{sec:impl-audio} \\
+\hline
+Ofrecer una guía que enseñe a usar el aplicativo & \ref{sec:impl-inicio} \\
+\hline
+\end{tabular}
+\end{table}
+
+Los requerimientos no funcionales se atienden en el diseño. El reconocimiento, la voz y la base de
+datos funcionan dentro del teléfono, la base de datos guarda embeddings y no imágenes, cada pantalla
+se puede usar con TalkBack o sin él, y el aplicativo se ejecuta desde Android 8.1.
+
+% 2026-11-13: el párrafo del manifiesto pasó al Diagrama conceptual. La limitación viene del
+% párrafo del margen en la elección de la regla de decisión.
+El umbral y el margen se eligieron registrando 10 personas en cada repetición de la simulación.
+Esa simulación no muestra qué pasa con galerías más grandes, en las que es más probable que un
+desconocido se parezca a alguno de los registrados.
+% 2026-11-13: quitada la oración final "Las piezas del pipeline se eligieron y calibraron con
+% fotografías...", que repetía el cierre de la elección de componentes.

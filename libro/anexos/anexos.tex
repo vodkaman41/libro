@@ -1,0 +1,146 @@
+% Anexos, con el mismo enfoque de Laboratorio remoto (Bacca): historias de usuario y planificación
+% de sprints. Fuente: tablero de Taiga (capturas del 2026-10-28). Estado al cierre del sprint 13.
+
+\chapter{Historias de usuario}
+\label{anx:historias}
+
+La Tabla~\ref{tab:anx-historias} lista las historias de usuario del proyecto en Taiga, con el sprint
+en que se completaron y sus puntos. El área es el prefijo con que cada historia se nombró en el
+tablero. Las historias sin sprint siguen en el backlog.
+
+% Si se agregan a Taiga las historias de presencia, pausa de anuncios, autorización y perfiles,
+% añadirlas aquí y en la columna Historia de las tablas de requerimientos.
+% longtable para que la tabla pueda partirse entre páginas y repita el encabezado.
+{\estilotabla
+\begin{longtable}{|L{1.0cm}|L{2.2cm}|L{7.4cm}|L{1.3cm}|L{1.2cm}|}
+\caption{Historias de usuario del proyecto}
+\label{tab:anx-historias} \\
+\hline
+\textbf{Código} & \textbf{Área} & \textbf{Historia} & \textbf{Sprint} & \textbf{Puntos} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Código} & \textbf{Área} & \textbf{Historia} & \textbf{Sprint} & \textbf{Puntos} \\
+\hline
+\endhead
+\#7 & Investigación & Selección del modelo de reconocimiento facial sin conexión & 1 & 10 \\
+\hline
+\#47 & Arquitectura & Elaborar el diagrama conceptual del sistema & 1 & 3 \\
+\hline
+\#48 & Arquitectura & Diseñar los bocetos de la aplicación Android & 1 & 3 \\
+\hline
+\#45 & Arquitectura & Redactar el reporte del pipeline de selección del método & 2 & 5 \\
+\hline
+\#82 & Investigación & Seleccionar tres métodos de reconocimiento facial basados en los antecedentes & 2
+& 5 \\
+\hline
+\#83 & Investigación & Definir el pipeline del proceso para seleccionar el método definitivo & 2 & 5 \\
+\hline
+\#84 & Evaluación & Ejecutar pruebas de detección de rostros con métricas de rendimiento & 3 & 3 \\
+\hline
+\#85 & Evaluación & Comparar los detectores SCRFD, Haar y MediaPipe & 3 & 3 \\
+\hline
+\#86 & Evaluación & Reportar cuantitativamente los detectores & 3 & 3 \\
+\hline
+\#87 & Evaluación & Probar cuantitativamente la extracción de características y el clasificador & 3
+& 3 \\
+\hline
+\#88 & Evaluación & Probar la latencia del sistema & 4 & 5 \\
+\hline
+\#89 & Evaluación & Calcular el umbral de distancia para MobileFaceNet & 4 & 5 \\
+\hline
+\#93 & Documentación & Redactar el cuaderno de Jupyter con las pruebas y los resultados & 4 & 5 \\
+\hline
+\#13 & Registro & Capturar el rostro de una persona para su registro & 5 & 5 \\
+\hline
+\#15 & Registro & Asignar un nombre al rostro capturado durante el registro & 6 & 5 \\
+\hline
+\#104 & Gestión & Guardar las personas registradas para que estén disponibles en cualquier sesión &
+7 & 5 \\
+\hline
+\#103 & Interfaz & Aplicar una paleta de colores accesible en toda la aplicación & 7 & 3 \\
+\hline
+\#8 & Interfaz & Navegar la aplicación con el lector de pantalla y gestos táctiles & 8 & 6 \\
+\hline
+\#9 & Reconocimiento & Recibir una alerta de voz al detectar un rostro & 8 & 5 \\
+\hline
+\#105 & Identidad & Definir el nombre y el logo de la aplicación & 9 & 1 \\
+\hline
+\#10 & Reconocimiento & Escuchar el nombre de una persona registrada al identificarla & 9 & 5 \\
+\hline
+\#11 & Reconocimiento & Recibir un aviso de voz al detectar una persona desconocida & 9 & 7 \\
+\hline
+\#12 & Configuración & Ajustar la velocidad de la voz & 10 & 5 \\
+\hline
+\#16 & Gestión & Consultar la lista de personas registradas & 11 & 6 \\
+\hline
+\#17 & Gestión & Editar el nombre de una persona registrada por voz o con el teclado & 12 & 4 \\
+\hline
+\#18 & Gestión & Eliminar el registro de una persona con confirmación previa & 13 & 5 \\
+\hline
+\#23 & Pruebas & Diseño de pruebas de integración & 14 & 10 \\
+\hline
+\#24 & Pruebas & Ejecución de pruebas de integración & Backlog & 10 \\
+\hline
+\#25 & Pruebas & Análisis de resultados de pruebas de integración & Backlog & 8 \\
+\hline
+\#27 & Pruebas & Diseño de pruebas de desempeño & Backlog & 10 \\
+\hline
+\#28 & Pruebas & Ejecución de pruebas de desempeño & Backlog & 10 \\
+\hline
+\#29 & Pruebas & Análisis de resultados de pruebas de desempeño & Backlog & 8 \\
+\hline
+\end{longtable}}
+
+\chapter{Planificación de sprints}
+\label{anx:sprints}
+
+La Tabla~\ref{tab:anx-sprints} resume cada sprint con sus fechas, su objetivo y los puntos que se
+completaron. Los cuatro primeros tienen el nombre que se les dio en Taiga. Los demás se nombran por
+las historias que cerraron.
+
+% Pendiente, como en Laboratorio remoto: ejecución (reuniones de seguimiento con el director, cada
+% cuánto, por qué medio) y revisión y retrospectiva. No escribir hasta que el autor dé los datos.
+\begin{center}
+\estilotabla
+\captionof{table}{Sprints del proyecto}
+\label{tab:anx-sprints}
+\begin{tabular}{|L{1.0cm}|L{3.6cm}|L{5.6cm}|L{2.4cm}|L{1.0cm}|}
+\hline
+\textbf{Sprint} & \textbf{Fechas} & \textbf{Objetivo} & \textbf{Historias} & \textbf{Puntos} \\
+\hline
+1 & 24 de marzo a 7 de abril & Diseño inicial & \#7, \#47, \#48 & 16 \\
+\hline
+2 & 7 a 21 de abril & Pipeline del sistema de reconocimiento facial & \#45, \#82, \#83 & 15 \\
+\hline
+3 & 21 de abril a 5 de mayo & Pruebas de detección y clasificación & \#84 a \#87 & 12 \\
+\hline
+4 & 5 de mayo a 2 de junio & Selección del umbral de decisión & \#88, \#89, \#93 & 15 \\
+\hline
+5 & 2 a 9 de junio & Captura del rostro en el registro & \#13 & 5 \\
+\hline
+6 & 9 a 16 de junio & Nombre de la persona en el registro & \#15 & 5 \\
+\hline
+7 & 16 a 23 de junio & Persistencia de las personas y paleta accesible & \#104, \#103 & 8 \\
+\hline
+8 & 23 a 30 de junio & Navegación con TalkBack y alerta de voz & \#8, \#9 & 11 \\
+\hline
+9 & 30 de junio a 7 de julio & Anuncio de personas registradas y desconocidas & \#105, \#10, \#11
+& 13 \\
+\hline
+10 & 7 a 14 de julio & Velocidad de la voz & \#12 & 5 \\
+\hline
+11 & 14 de julio a 13 de agosto & Consulta de personas & \#16 & 6 \\
+\hline
+12 & 13 de agosto a 13 de septiembre & Cambio de nombre & \#17 & 4 \\
+\hline
+13 & 13 de septiembre a 14 de octubre & Eliminación de personas & \#18 & 5 \\
+\hline
+14 & 14 a 21 de octubre & Diseño de pruebas de integración & \#23 & 10 \\
+\hline
+\end{tabular}
+\end{center}
+
+En Taiga, cada sprint tiene un tablero de tareas donde las historias pasan de nuevas a terminadas.
+Con esos cierres la herramienta calcula el avance de la Figura~\ref{fig:burndown} y un promedio de
+9 puntos completados por sprint.

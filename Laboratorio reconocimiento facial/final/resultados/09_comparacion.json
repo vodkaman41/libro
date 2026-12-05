@@ -1,0 +1,206 @@
+{
+  "verificacion": {
+    "LFW": {
+      "modelos": {
+        "MobileFaceNet": {
+          "protocolo": "LFW",
+          "detector": "scrfd",
+          "extractor": "MobileFaceNet",
+          "pares": 6000,
+          "imagenes": 7701,
+          "imagenes_sin_rostro": 0,
+          "pares_con_fallo_deteccion": 0,
+          "exactitud_10f": 0.9953333333333335,
+          "exactitud_10f_std": 0.0030550504633038997,
+          "umbral_10f": 0.7772300243377686,
+          "eer": 0.0038333333333333535,
+          "umbral_eer": 0.8088521361351013,
+          "auc": 0.999283888888889,
+          "tar@far=0.001": 0.993,
+          "umbral@far=0.001": 0.7540033459663391,
+          "tar@far=0.001_ic95": [
+            0.9831621004372604,
+            0.9958544829218084
+          ],
+          "tar@far=0.01": 0.9966666666666667,
+          "umbral@far=0.01": 0.8188486099243164,
+          "tar@far=0.01_ic95": [
+            0.9943961596535489,
+            0.9986462961337902
+          ]
+        },
+        "MobileFaceNet ajustado": {
+          "protocolo": "LFW",
+          "detector": "scrfd",
+          "extractor": "MobileFaceNet ajustado",
+          "pares": 6000,
+          "imagenes": 7701,
+          "imagenes_sin_rostro": 0,
+          "pares_con_fallo_deteccion": 0,
+          "exactitud_10f": 0.9959999999999999,
+          "exactitud_10f_std": 0.003265986323710916,
+          "umbral_10f": 0.7779300212860107,
+          "eer": 0.0031666666666666497,
+          "umbral_eer": 0.7852960824966431,
+          "auc": 0.9993054444444445,
+          "tar@far=0.001": 0.9923333333333333,
+          "umbral@far=0.001": 0.7142255902290344,
+          "tar@far=0.001_ic95": [
+            0.9879188443332977,
+            0.9968182228236355
+          ],
+          "tar@far=0.01": 0.9966666666666667,
+          "umbral@far=0.01": 0.7852960824966431,
+          "tar@far=0.01_ic95": [
+            0.9943393995243534,
+            0.9983590356998323
+          ]
+        }
+      },
+      "diferencia_ic95": {
+        "tar@far=0.001": [
+          -0.002589017717110903,
+          0.005747981212920257
+        ],
+        "exactitud": [
+          -0.0008333333333333526,
+          0.0015000000000000568
+        ]
+      }
+    },
+    "CFP-FP": {
+      "modelos": {
+        "MobileFaceNet": {
+          "protocolo": "CFP-FP",
+          "detector": "scrfd",
+          "extractor": "MobileFaceNet",
+          "pares": 7000,
+          "imagenes": 5901,
+          "imagenes_sin_rostro": 6,
+          "pares_con_fallo_deteccion": 27,
+          "exactitud_10f": 0.9774285714285714,
+          "exactitud_10f_std": 0.005413512948998974,
+          "umbral_10f": 0.8372399210929871,
+          "eer": 0.023285714285714278,
+          "umbral_eer": 0.8570241928100586,
+          "auc": 0.9933990204081633,
+          "tar@far=0.001": 0.9234285714285714,
+          "umbral@far=0.001": 0.7650212049484253,
+          "tar@far=0.001_ic95": [
+            0.89855237847842,
+            0.9454621386759625
+          ],
+          "tar@far=0.01": 0.9642857142857143,
+          "umbral@far=0.01": 0.8238886594772339,
+          "tar@far=0.01_ic95": [
+            0.9566279589860891,
+            0.9713422383212943
+          ]
+        },
+        "MobileFaceNet ajustado": {
+          "protocolo": "CFP-FP",
+          "detector": "scrfd",
+          "extractor": "MobileFaceNet ajustado",
+          "pares": 7000,
+          "imagenes": 5901,
+          "imagenes_sin_rostro": 6,
+          "pares_con_fallo_deteccion": 27,
+          "exactitud_10f": 0.975,
+          "exactitud_10f_std": 0.006585388898066356,
+          "umbral_10f": 0.8258199691772461,
+          "eer": 0.02614285714285712,
+          "umbral_eer": 0.8497674465179443,
+          "auc": 0.9933397551020408,
+          "tar@far=0.001": 0.9151428571428571,
+          "umbral@far=0.001": 0.752103865146637,
+          "tar@far=0.001_ic95": [
+            0.8780854331104081,
+            0.9278317730771483
+          ],
+          "tar@far=0.01": 0.9591428571428572,
+          "umbral@far=0.01": 0.8144329786300659,
+          "tar@far=0.01_ic95": [
+            0.947790739933576,
+            0.9665292286119788
+          ]
+        }
+      },
+      "diferencia_ic95": {
+        "tar@far=0.001": [
+          -0.03254244912568589,
+          0.0054819996360878295
+        ],
+        "exactitud": [
+          -0.004857142857142782,
+          -0.0002857142857143308
+        ]
+      }
+    }
+  },
+  "fairface": {
+    "MobileFaceNet": {
+      "umbral": 0.6867028108239174,
+      "far_por_grupo": {
+        "Black": 0.0012488039053503948,
+        "East Asian": 0.0010800305849369186,
+        "Indian": 0.0017112994240726018,
+        "Latino_Hispanic": 0.0007040081438112982,
+        "Middle Eastern": 0.0007882464611448145,
+        "Southeast Asian": 0.0020407742148487473,
+        "White": 0.000399624367813385
+      },
+      "razon_max_min": 5.106731168610168
+    },
+    "MobileFaceNet ajustado": {
+      "umbral": 0.6765343545675278,
+      "far_por_grupo": {
+        "Black": 0.0012776363187495382,
+        "East Asian": 0.0009637441060277813,
+        "Indian": 0.0009033204703083894,
+        "Latino_Hispanic": 0.0007814628708317946,
+        "Middle Eastern": 0.0008914200817135075,
+        "Southeast Asian": 0.0026763237175518964,
+        "White": 0.0005048661442356944
+      },
+      "razon_max_min": 5.3010560286301684
+    }
+  },
+  "calibracion": {
+    "MobileFaceNet": {
+      "umbral": 0.67,
+      "margen": 0.2,
+      "tpir": 0.9966790958037012,
+      "fnir": 0.003320904196298774,
+      "error_nombre": 0.0,
+      "fpir": 0.0002,
+      "fpir_por_grupo": {
+        "Black": 0.005025000000000004,
+        "East Asian": 0.004400000000000004,
+        "Indian": 0.005450000000000002,
+        "Latino_Hispanic": 0.0048750000000000035,
+        "Middle Eastern": 0.004775000000000003,
+        "Southeast Asian": 0.006174999999999997,
+        "White": 0.004425000000000003
+      },
+      "fpir_peor_grupo": 0.006174999999999997
+    },
+    "MobileFaceNet ajustado": {
+      "umbral": 0.62,
+      "margen": 0.2,
+      "tpir": 0.9957886243890591,
+      "fnir": 0.004211375610940876,
+      "error_nombre": 0.0,
+      "fpir": 0.0,
+      "fpir_por_grupo": {
+        "Black": 0.0023500000000000014,
+        "East Asian": 0.0024000000000000015,
+        "Indian": 0.002625000000000002,
+        "Latino_Hispanic": 0.004050000000000003,
+        "Middle Eastern": 0.004175000000000003,
+        "Southeast Asian": 0.004675000000000004,
+        "White": 0.004175000000000002
+      },
+      "fpir_peor_grupo": 0.004675000000000004
+    }
+  }
+}

@@ -1,0 +1,7 @@
+OK deteccion_wider
+OK extractores_roc
+OK canales
+OK distancias_app
+OK umbral_identificacion
+OK det_identificacion
+OK diversidad

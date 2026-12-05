@@ -1,0 +1,92 @@
+{
+  "epoca": 4,
+  "cumple_regla_general": false,
+  "tar_peor_seguro_original": 0.8676,
+  "tar_peor_seguro_elegida": 0.8884,
+  "mejora_sobre_original": true,
+  "similitud_exportacion": 0.9999998211860657,
+  "metricas": {
+    "epoca": 4,
+    "minutos": 25.6,
+    "arcface_media": 5.0431,
+    "destilacion_media": 0.0532,
+    "acierto_media": 0.4872,
+    "LFW": {
+      "tar@far=0.001": 0.9923,
+      "exactitud": 0.9968
+    },
+    "CFPFP": {
+      "tar@far=0.001": 0.9154,
+      "exactitud": 0.9756
+    },
+    "Balancedface_apartadas": {
+      "umbral": 0.2693,
+      "Caucásico": {
+        "far": 0.0007,
+        "tar": 0.9536
+      },
+      "Indio": {
+        "far": 0.00111,
+        "tar": 0.9593
+      },
+      "Asiático": {
+        "far": 0.00119,
+        "tar": 0.8912
+      },
+      "Africano": {
+        "far": 0.00101,
+        "tar": 0.9396
+      },
+      "razon_far_peor_mejor": 1.7,
+      "far_peor": 0.00119,
+      "umbral_todos_bajo_far": 0.2751,
+      "tar_con_umbral_seguro": {
+        "Caucásico": 0.952,
+        "Indio": 0.9581,
+        "Asiático": 0.8884,
+        "Africano": 0.936
+      },
+      "tar_peor_seguro": 0.8884
+    }
+  },
+  "original": {
+    "epoca": 0,
+    "LFW": {
+      "tar@far=0.001": 0.993,
+      "exactitud": 0.9965
+    },
+    "CFPFP": {
+      "tar@far=0.001": 0.9286,
+      "exactitud": 0.9784
+    },
+    "Balancedface_apartadas": {
+      "umbral": 0.2758,
+      "Caucásico": {
+        "far": 0.00033,
+        "tar": 0.9388
+      },
+      "Indio": {
+        "far": 0.00143,
+        "tar": 0.9552
+      },
+      "Asiático": {
+        "far": 0.00143,
+        "tar": 0.8816
+      },
+      "Africano": {
+        "far": 0.00083,
+        "tar": 0.9332
+      },
+      "razon_far_peor_mejor": 4.33,
+      "far_peor": 0.00143,
+      "umbral_todos_bajo_far": 0.2866,
+      "tar_con_umbral_seguro": {
+        "Caucásico": 0.9304,
+        "Indio": 0.9486,
+        "Asiático": 0.8676,
+        "Africano": 0.922
+      },
+      "tar_peor_seguro": 0.8676
+    }
+  }
+}

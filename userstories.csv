@@ -1,0 +1,159 @@
+id,ref,subject,description,sprint_id,sprint,sprint_estimated_start,sprint_estimated_finish,owner,owner_full_name,assigned_to,assigned_to_full_name,assigned_users,assigned_users_full_name,status,is_closed,swimlane,back-points,design-points,front-points,qa-1474-points,ux-points,total-points,backlog_order,sprint_order,kanban_order,created_date,modified_date,finish_date,client_requirement,team_requirement,attachments,generated_from_issue,generated_from_task,from_task_ref,external_reference,tasks,tags,watchers,voters,due_date,due_date_reason,epics
+9111292,7,Spike | Selección del modelo de reconocimiento facial offline,"Como desarrollador, quiero comparar modelos de reconocimiento facial en conjunto abierto ejecutables sin conexión, y seleccionar el más adecuado para dispositivos de gama media según TAR, FAR, MFLOPs y latencia.
+
+*   [ ] Informe comparativo de modelos medidos en el hardware objetivo.
+*   [ ] Modelo seleccionado documentado con justificación técnica.
+*   [ ] Stack tecnológico definido: motor de inferencia, detector, base de datos local, frameworks, etc",521983,Sprint 1 - Diseño Inicial,2026-03-24,2026-04-07,diegoalban,Diego Andres Alban,diegoalban,Diego Andres Alban,diegoalban,Diego Andres Alban,Done,True,,10.0,,,,,10.0,1774975209892638,2,1780424829299117,2026-03-31 16:35:47.625918+00:00,2026-06-02 18:28:00.090098+00:00,2026-06-09 16:15:06.113151+00:00,False,False,0,,,,,"20,21,22,31,32,36,34,38,35,39,37,33,40,41,42,43,44",,[919930],0,,,6
+9111305,8,Interfaz | Navegar la app mediante lector de pantalla y gestos táctiles,"Historia de usuario
+
+*   Como persona con discapacidad visual, quiero que todos los botones de la pantalla de inicio sean leídos por el lector de pantalla en orden lógico y con una descripción clara de su función, para poder acceder de forma autónoma a Reconocimiento, Registro, Gestión y Configuración sin necesitar ayuda visual.
+
+Criterios de aceptación:
+
+*   [ ] Todos los botones y menús deben tener textos que describan la acción a realizar.
+*   [ ] El lector de pantalla debe recorrer los elementos en orden lógico de arriba hacia abajo.
+*   [ ] No deben quedar elementos visuales que el lector de pantalla ignore al navegar.",525645,Sprint 8,2026-06-23,2026-06-30,diegoalban,Diego Andres Alban,diegoalban,Diego Andres Alban,diegoalban,Diego Andres Alban,Done,True,,1.0,2.0,1.0,,2.0,6.0,1774975209892642,1,1783448745542439,2026-03-31 16:40:09.906515+00:00,2026-07-07 18:25:45.545566+00:00,2026-07-07 18:35:17.671839+00:00,False,False,0,,,,,"30,52,56",,[919930],0,,,1
+9111311,9,Reconocimiento | Recibir alerta de voz al detectar un rostro,"Historia de usuario:
+
+Como persona con discapacidad visual, quiero recibir una confirmación auditiva cuando se detecta o pierde un rostro en cámara, para saber si estoy dirigiéndome a una persona sin necesitar confirmación visual.
+
+Criterios de aceptación:
+
+*   [ ] El sistema emite un mensaje de voz indicando ""Persona detectada"" en cuanto aparece un rostro frente a la cámara.
+*   [ ] El sistema emite un mensaje de voz indicando ""Persona fuera de cámara"" en cuanto se pierde el rostro detectado.
+*   [ ] La latencia entre la detección y el aviso sonoro debe ser inferior a 500 ms.",525645,Sprint 8,2026-06-23,2026-06-30,diegoalban,Diego Andres Alban,diegoalban,Diego Andres Alban,diegoalban,Diego Andres Alban,Done,True,,2.0,1.0,1.0,,1.0,5.0,1774975209892642,2,1783448797030442,2026-03-31 16:44:08.329010+00:00,2026-07-07 18:26:37.033939+00:00,2026-07-07 18:35:19.192527+00:00,False,False,0,,,,,"51,60,98,99,100,101",,[],0,,,2
+9111319,10,Reconocimiento | Escuchar el nombre de una persona registrada al identificarla,"Historia de usuario:
+
+Como persona con discapacidad visual, quiero escuchar el nombre de las personas registradas tras identificarlas, para reconocer a la persona a la que me estoy dirigiendo sin necesitar confirmación visual.
+
+Criterios de aceptación:
+
+*   [ ] El sistema anuncia el nombre de la persona mediante voz en menos de 1 segundo tras identificarla.
+*   [ ] El nombre se anuncia una única vez por aparición, solo se repite si la persona sale del encuadre y vuelve a ingresar.
+*   [ ] Si se detecta un rostro no registrado, el sistema anuncia ""Persona desconocida"" en lugar de un nombre.",525646,Sprint 9,2026-06-30,2026-07-07,diegoalban,Diego Andres Alban,diegoalban,Diego Andres Alban,diegoalban,Diego Andres Alban,Done,True,,3.0,,1.0,,1.0,5.0,1774975209892643,3,1783449376650401,2026-03-31 16:46:18.118058+00:00,2026-07-07 18:36:16.653353+00:00,2026-07-07 18:36:19.318302+00:00,False,False,0,,,,,"53,61",,[],0,,,2
+9111324,11,Reconocimiento | Recibir aviso de voz al detectar una persona desconocida,"Historia de usuario:
+
+Como persona con discapacidad visual, quiero escuchar cuando se identifica a alguien que no tengo registrado, para saber que estoy interactuando con una persona desconocida.
+
+Criterios de aceptación:
+
+*   [ ] El sistema anuncia ""Persona desconocida"" mediante voz en menos de 1 segundo al detectar un rostro no registrado.
+*   [ ] El aviso se emite una única vez por aparición; solo se repite si la persona sale del encuadre y vuelve a ingresar.
+*   [ ] Si hay varias personas desconocidas en cámara simultáneamente, los avisos se emiten de izquierda a derecha sin superponerse.",525646,Sprint 9,2026-06-30,2026-07-07,diegoalban,Diego Andres Alban,diegoalban,Diego Andres Alban,diegoalban,Diego Andres Alban,Done,True,,5.0,,1.0,,1.0,7.0,1774975209892644,4,1783449396764212,2026-03-31 16:48:21.475649+00:00,2026-07-07 18:36:36.766987+00:00,2026-07-07 18:36:29.884270+00:00,False,False,0,,,,,54,,[],0,,,2
+9111328,12,Configuración | Ajustar la velocidad de la voz del sistema TTS,"Historia de usuario:
+
+*   Como persona con discapacidad visual, quiero ajustar la velocidad de los anuncios de voz, para escucharlos a un ritmo cómodo según mis preferencias.
+
+Criterios de aceptación:
+
+*   [ ] El usuario debe poder cambiar la velocidad de la voz en un rango de 0.5x a 2.0x.
+*   [ ] La velocidad elegida debe quedar guardada de forma permanente aunque se cierre la aplicación.
+*   [ ] Al mover el ajuste, la app debe dar un ejemplo de voz con el nuevo ritmo seleccionado.",525647,Sprint 10,2026-07-07,2026-07-14,diegoalban,Diego Andres Alban,diegoalban,Diego Andres Alban,diegoalban,Diego Andres Alban,Done,True,,2.0,1.0,1.0,,1.0,5.0,1774975209892645,1,1791984179112120,2026-03-31 16:50:50.163595+00:00,2026-10-14 13:22:59.115545+00:00,2026-10-14 13:23:24.267656+00:00,False,False,0,,,,,"65,94,95,96,97",,[],0,,,3
+9111332,13,Registro | Capturar el rostro de una persona para su registro,"Historia de usuario:
+
+Como persona con discapacidad visual, quiero que el sistema detecte un rostro al entrar al módulo de registro, para registrar una identidad nueva de forma autónoma sin necesitar ayuda visual.
+
+Criterios de aceptación:
+
+*   [ ] Al abrir la pantalla de registro, la cámara se activa automáticamente y el sistema anuncia ""Buscando rostro para registrar"".
+*   [ ] El sistema anuncia ""Rostro detectado, listo para registrar"" en menos de 1 segundo tras identificar un rostro válido en el encuadre.
+*   [ ] Si no se detecta ningún rostro tras 5 segundos, el sistema repite el aviso ""Buscando rostro"" para orientar al usuario.",521988,Sprint 5,2026-06-02,2026-06-09,diegoalban,Diego Andres Alban,diegoalban,Diego Andres Alban,diegoalban,Diego Andres Alban,Done,True,,2.0,,2.0,,1.0,5.0,1774975209892644,3,1781627000386653,2026-03-31 16:54:17.638857+00:00,2026-06-16 16:23:59.454920+00:00,2026-06-16 16:37:39.766461+00:00,False,False,0,,,,,50,,[919930],0,,,4
+9111341,15,Registro | Asignar un nombre al rostro capturado durante el registro,"Historia de usuario:
+
+Como persona con discapacidad visual, quiero asignar el nombre de la persona detectada mediante voz o teclado, para completar el registro de una nueva persona de forma autónoma.
+
+Criterios de aceptación:
+
+*   [ ] El sistema debe ofrecer dos métodos para ingresar el nombre: dictado por voz o escritura mediante teclado, y el usuario puede elegir cualquiera de los dos.
+*   [ ] El sistema debe repetir el nombre capturado en voz alta para que el usuario lo valide.
+*   [ ] El registro solo se guarda si el usuario confirma la acción.",522938,Sprint 6,2026-06-09,2026-06-16,diegoalban,Diego Andres Alban,diegoalban,Diego Andres Alban,diegoalban,Diego Andres Alban,Done,True,,2.0,,2.0,,1.0,5.0,1774975209892644,1,1782232649672624,2026-03-31 16:59:42.217335+00:00,2026-06-23 16:37:29.676139+00:00,2026-06-23 16:55:49.657909+00:00,False,False,0,,,,,58,,[919930],0,,,4
+9111343,16,Gestión | Consultar la lista de personas registradas en el sistema,"Historia de usuario:
+
+*   Como persona con discapacidad visual, quiero navegar por la lista de personas registradas con retroalimentación auditiva, para saber quién forma parte de mis registros.
+
+Criterios de aceptación:
+
+*   [ ] La app debe leer cada nombre de la lista al recibir el foco táctil del lector de pantalla.
+*   [ ] Al abrir la lista, el sistema debe decir el total de personas guardadas.
+*   [ ] La app debe avisar con un sonido o mensaje de voz cuando se llegue al final de la lista.",536240,Sprint 11,2026-07-14,2026-08-13,diegoalban,Diego Andres Alban,diegoalban,Diego Andres Alban,diegoalban,Diego Andres Alban,Done,True,,1.0,2.0,2.0,,1.0,6.0,1774975209892646,1774976423070286,1791984180669611,2026-03-31 17:00:23.085053+00:00,2026-10-14 13:23:00.673711+00:00,2026-10-14 13:23:25.412512+00:00,False,False,0,,,,,67,,[],0,,,5
+9111348,17,Gestión | Editar el nombre de una persona registrada por voz o teclado,"Historia de usuario;
+
+*   Como persona con discapacidad visual, quiero editar el nombre de una persona registrada, para mantenerlos actualizados.
+
+Criterios de aceptación:
+
+*   [ ] El sistema debe permitir cambiar el nombre usando comandos de voz como método principal.
+*   [ ] Se debe habilitar el teclado en pantalla como alternativa si el reconocimiento de voz no es preciso.
+*   [ ] El sistema debe confirmar el éxito de la operación con el mensaje: ""Nombre cambiado correctamente"".",536241,Sprint 12,2026-08-13,2026-09-13,diegoalban,Diego Andres Alban,diegoalban,Diego Andres Alban,diegoalban,Diego Andres Alban,Done,True,,1.0,1.0,1.0,,1.0,4.0,1774975209892647,1774976606858501,1791984148807603,2026-03-31 17:03:26.871444+00:00,2026-10-14 13:22:28.810547+00:00,2026-10-14 13:22:24.355215+00:00,False,False,0,,,,,57,,[],0,,,5
+9111352,18,Gestión | Eliminar el registro de una persona con confirmación previa,"Historia de usuario:
+
+*   Como persona con discapacidad visual, quiero eliminar a una persona de mis registros, para mantenerlos actualizados.
+
+Criterios de aceptación:
+
+*   [ ] El sistema debe pedir una confirmación de seguridad como ""¿Estás seguro?"" antes de borrar.
+*   [ ] Al confirmar, la app debe avisar con voz que el registro fue eliminado definitivamente.
+*   [ ] La lista auditiva debe actualizar el foco al elemento anterior tras eliminar un registro.",536242,Sprint 13,2026-09-13,2026-10-14,diegoalban,Diego Andres Alban,diegoalban,Diego Andres Alban,diegoalban,Diego Andres Alban,Done,True,,2.0,,2.0,,1.0,5.0,1774975209892653,1774976653654244,1791984182214763,2026-03-31 17:04:13.666916+00:00,2026-10-14 13:23:02.218076+00:00,2026-10-14 13:23:26.655183+00:00,False,False,0,,,,,68,,[],0,,,5
+9156302,23,Pruebas | Diseño de pruebas de integración,"Como desarrollador, quiero diseñar los casos de prueba que validen la interacción entre los módulos del sistema, para asegurar que el flujo completo funciona correctamente. 
+
+Criterios de aceptación:
+
+Cada caso de prueba debe especificar el módulo origen, el módulo destino y el resultado esperado de la interacción.
+
+Deben cubrirse los flujos principales: Reconocimiento → TTS, Registro → Base de datos, Gestión → Base de datos.
+
+Los casos deben quedar documentados en una tabla con ID, descripción, precondición, pasos y resultado esperado.",536243,Sprint 14,2026-10-14,2026-10-21,diegoalban,Diego Andres Alban,,,,,New,False,,,,,10.0,,10.0,2,0,1776183417252262,2026-04-14 16:16:57.252268+00:00,2026-10-14 14:09:40.990201+00:00,,False,False,0,,,,,"59,55",,[],0,,,26
+9156305,24,Pruebas | Ejecución de pruebas de integración,"Como desarrollador, quiero ejecutar los casos de prueba diseñados para validar la interacción entre módulos, para verificar que el sistema funciona de forma integrada sin fallos en los flujos principales.
+
+
+Criterios de aceptación:
+
+Cada caso de prueba diseñado en la historia anterior debe ser ejecutado y su resultado registrado como pasó o falló.
+
+Si un caso falla, debe quedar documentado el comportamiento observado versus el esperado.
+
+Deben ejecutarse pruebas sobre los tres flujos principales: Reconocimiento → TTS, Registro → Base de datos, Gestión → Base de datos.",,,,,diegoalban,Diego Andres Alban,,,,,New,False,,,,,10.0,,10.0,3,0,1776183475114542,2026-04-14 16:17:55.114548+00:00,2026-10-14 14:09:36.820190+00:00,,False,False,0,,,,,63,,[],0,,,26
+9156307,25,Pruebas | Análisis de resultados de pruebas de integración,"Como desarrollador, quiero analizar los resultados obtenidos en la ejecución de las pruebas de integración, para determinar si los módulos interactúan correctamente o si se requieren correcciones antes de continuar.
+
+
+Debe generarse un informe que indique el porcentaje de casos que pasaron sobre el total ejecutado.
+
+Los fallos críticos deben tener una corrección propuesta documentada antes de cerrar la historia.
+
+Todos los casos que fallaron deben clasificarse por severidad: crítico (bloquea el flujo), mayor (afecta funcionalidad) o menor (no bloquea).",,,,,diegoalban,Diego Andres Alban,,,,,New,False,,,,,8.0,,8.0,5,0,1776183562570825,2026-04-14 16:19:22.570831+00:00,2026-10-14 14:09:37.669258+00:00,,False,False,0,,,,,66,,[],0,,,26
+9156322,27,Pruebas | Diseño de pruebas de desempeño,"Como equipo de desarrollo, quiero diseñar los casos de prueba que midan el rendimiento del sistema de reconocimiento facial, para definir bajo qué condiciones y métricas se evaluará si el sistema cumple los criterios de precisión y velocidad.
+
+Deben definirse casos de prueba que cubran las tres métricas principales de tu anteproyecto: TAR, FAR y latencia.
+
+Cada caso debe especificar las condiciones del entorno: iluminación, distancia, número de personas y dispositivo usado.
+
+Debe definirse el umbral mínimo aceptable para cada métrica antes de ejecutar las pruebas.",,,,,diegoalban,Diego Andres Alban,,,,,New,False,,,,,10.0,,10.0,4,0,1776183780216398,2026-04-14 16:23:00.216403+00:00,2026-10-14 14:09:38.493406+00:00,,False,False,0,,,,,62,,[],0,,,26
+9156325,28,Pruebas | Ejecución de pruebas de desempeño,"Como equipo de desarrollo, quiero ejecutar los casos de prueba de desempeño diseñados, para medir el rendimiento real del sistema de reconocimiento facial en el dispositivo móvil objetivo bajo condiciones controladas.
+
+Cada caso de prueba debe ejecutarse en el dispositivo móvil objetivo definido en el stack tecnológico.
+
+Deben registrarse los valores obtenidos de TAR, FAR y latencia para cada caso ejecutado.
+
+Las pruebas deben realizarse bajo las condiciones de entorno definidas en la historia anterior: iluminación, distancia y número de personas.",,,,,diegoalban,Diego Andres Alban,,,,,New,False,,,,,10.0,,10.0,2,0,1776183831645417,2026-04-14 16:23:51.645422+00:00,2026-10-14 14:09:39.325296+00:00,,False,False,0,,,,,64,,[],0,,,26
+9156327,29,Pruebas | Análisis de resultados de pruebas de desempeño,"Como equipo de desarrollo, quiero analizar los resultados obtenidos en la ejecución de las pruebas de desempeño, para determinar si el sistema de reconocimiento facial cumple con los umbrales de precisión y latencia definidos para el proyecto.
+
+Debe calcularse el TAR y FAR promedio sobre todas las repeticiones ejecutadas por caso de prueba.
+
+Debe calcularse la latencia promedio y el valor máximo registrado durante las pruebas.
+
+Los resultados deben presentarse en tablas y gráficas comparando valores obtenidos versus umbrales esperados.",,,,,diegoalban,Diego Andres Alban,,,,,New,False,,,,,8.0,,8.0,1,0,1776183877883178,2026-04-14 16:24:37.883184+00:00,2026-10-14 14:09:40.175493+00:00,,False,False,0,,,,,69,,[],0,,,26
+9309412,45,Arquitectura | Redactar reporte del pipeline de selección del método,,521986,Sprint 2 - Pipeline del sistema de reconocimiento facial,2026-04-07,2026-04-21,diegoalban,Diego Andres Alban,,,,,Done,True,,5.0,,,,,5.0,1780424964713402,1780424964713432,1780424964726192,2026-06-02 18:29:24.726198+00:00,2026-06-02 19:18:29.066847+00:00,2026-06-02 18:29:24.750201+00:00,False,False,0,,,,,"81,75",,[],0,,,
+9309413,47,Arquitectura | Elaborar diagrama conceptual del sistema,,521983,Sprint 1 - Diseño Inicial,2026-03-24,2026-04-07,diegoalban,Diego Andres Alban,,,,,Done,True,,3.0,,,,,3.0,1780424964713026,1780424964713048,1780424964726189,2026-06-02 18:29:24.726196+00:00,2026-06-02 19:17:34.474969+00:00,2026-06-02 18:29:25.009994+00:00,False,False,0,,,,,"80,77",,[],0,,,
+9309414,48,Arquitectura | Diseñar mockups de la aplicación Android,,521983,Sprint 1 - Diseño Inicial,2026-03-24,2026-04-07,diegoalban,Diego Andres Alban,,,,,Done,True,,3.0,,,,,3.0,1780424964714035,1780424964714062,1780424964727783,2026-06-02 18:29:24.727790+00:00,2026-06-02 19:17:36.839682+00:00,2026-06-02 18:29:25.135696+00:00,False,False,0,,,,,"76,79,72",,[],0,,,
+9309475,82,Investigación | Seleccionar 3 métodos de reconocimiento facial basados en antecedentes,,521986,Sprint 2 - Pipeline del sistema de reconocimiento facial,2026-04-07,2026-04-21,diegoalban,Diego Andres Alban,,,,,Done,True,,5.0,,,,,5.0,1780426518046157,1780426518046175,1780426518058881,2026-06-02 18:55:18.058887+00:00,2026-06-02 19:18:36.767269+00:00,2026-06-02 18:55:18.088493+00:00,False,False,0,,,,,,,[],0,,,
+9309481,83,Investigación | Definir pipeline del proceso para selección del método definitivo,,521986,Sprint 2 - Pipeline del sistema de reconocimiento facial,2026-04-07,2026-04-21,diegoalban,Diego Andres Alban,,,,,Done,True,,5.0,,,,,5.0,1780426557099048,1780426557099064,1780426557111392,2026-06-02 18:55:57.111399+00:00,2026-06-02 19:18:47.501802+00:00,2026-06-02 18:55:57.134683+00:00,False,False,0,,,,,,,[],0,,,
+9309482,84,Evaluación | Ejecutar pruebas de detección de rostros con métricas de rendimiento,,521985,Sprint 3 - Pruebas de Detección y Clasificación,2026-04-21,2026-05-05,diegoalban,Diego Andres Alban,,,,,Done,True,,3.0,,,,,3.0,1780426557744936,1780426557744953,1780426557757996,2026-06-02 18:55:57.758003+00:00,2026-06-02 19:16:23.480327+00:00,2026-06-02 18:55:57.778591+00:00,False,False,0,,,,,,,[],0,,,
+9309483,85,Evaluación | Análisis comparativa de detectores: SCRFD vs Haar vs MediaPipe,,521985,Sprint 3 - Pruebas de Detección y Clasificación,2026-04-21,2026-05-05,diegoalban,Diego Andres Alban,,,,,Done,True,,3.0,,,,,3.0,1780426558442733,1780426558442750,1780426558454656,2026-06-02 18:55:58.454662+00:00,2026-06-02 19:11:25.489530+00:00,2026-06-02 18:55:58.474638+00:00,False,False,0,,,,,,,[],0,,,
+9309484,86,"Evaluación | Reporte cuantitativo de detectores (Haar, MediaPipe, SCRFD)",,521985,Sprint 3 - Pruebas de Detección y Clasificación,2026-04-21,2026-05-05,diegoalban,Diego Andres Alban,,,,,Done,True,,3.0,,,,,3.0,1780426559157364,1780426559157382,1780426559170901,2026-06-02 18:55:59.170907+00:00,2026-06-02 19:11:23.175572+00:00,2026-06-02 18:55:59.190402+00:00,False,False,0,,,,,,,[],0,,,
+9309485,87,Evaluación | Pruebas cuantitativas de extracción de características y clasificador,,521985,Sprint 3 - Pruebas de Detección y Clasificación,2026-04-21,2026-05-05,diegoalban,Diego Andres Alban,,,,,Done,True,,3.0,,,,,3.0,1780426559789846,1780426559789863,1780426559801979,2026-06-02 18:55:59.801985+00:00,2026-06-02 19:11:20.370817+00:00,2026-06-02 18:55:59.823199+00:00,False,False,0,,,,,,,[],0,,,
+9309486,88,Evaluación | Pruebas de latencia del sistema,,521984,Sprint 4 - Seleccion de umbral de decision,2026-05-05,2026-06-02,diegoalban,Diego Andres Alban,,,,,Done,True,,5.0,,,,,5.0,1780426560419992,1780426560420009,1780426560435109,2026-06-02 18:56:00.435116+00:00,2026-06-02 19:16:55.173251+00:00,2026-06-02 18:56:00.456204+00:00,False,False,0,,,,,,,[],0,,,
+9309487,89,Evaluación | Calcular umbral de distancia para MobileFaceNet,,521984,Sprint 4 - Seleccion de umbral de decision,2026-05-05,2026-06-02,diegoalban,Diego Andres Alban,,,,,Done,True,,5.0,,,,,5.0,1780426561097364,1780426561097381,1780426561111188,2026-06-02 18:56:01.111196+00:00,2026-06-02 19:16:58.369868+00:00,2026-06-02 18:56:01.131338+00:00,False,False,0,,,,,,,[],0,,,
+9309491,93,Documentación | Redactar Jupyter Notebook con pruebas y resultados obtenidos,,521984,Sprint 4 - Seleccion de umbral de decision,2026-05-05,2026-06-02,diegoalban,Diego Andres Alban,,,,,Done,True,,5.0,,,,,5.0,1780426563869162,1780426563869180,1781021651203586,2026-06-02 18:56:03.882877+00:00,2026-06-09 16:14:11.207137+00:00,2026-06-09 16:14:11.220959+00:00,False,False,0,,,,,,,[],0,,,
+9363694,103,Interfaz | Aplicar paleta de colores accesible en toda la app,,524455,Sprint 7,2026-06-16,2026-06-23,diegoalban,Diego Andres Alban,,,,,Done,True,,,,3.0,,,3.0,1782233046375792,2,1782233046388950,2026-06-23 16:44:06.388956+00:00,2026-06-23 16:53:23.311057+00:00,,False,False,0,,,,,,,[],0,,,
+9363697,104,Gestión | Guardar de forma persistente las personas registradas para que estén disponibles en cualquier sesión,"Las identidades registradas ahora se almacenan de forma permanente en el dispositivo, de modo que persisten entre sesiones de la app y están disponibles para el reconocimiento sin necesidad de volver a registrar a la persona.",524455,Sprint 7,2026-06-16,2026-06-23,diegoalban,Diego Andres Alban,,,,,Done,True,,5.0,,,,,5.0,1782233111834578,1,1782233486084642,2026-06-23 16:45:11.846092+00:00,2026-06-23 16:52:40.944811+00:00,2026-06-23 16:51:26.094754+00:00,False,False,0,,,,,,,[],0,,,
+9363700,105,Identidad | Definir nombre y logo del aplicativo,,525646,Sprint 9,2026-06-30,2026-07-07,diegoalban,Diego Andres Alban,,,,,Done,True,,,,,,1.0,1.0,1774975209892639,2,1783448836284064,2026-06-23 16:45:42.321356+00:00,2026-07-07 18:27:16.287330+00:00,2026-07-07 18:27:16.298102+00:00,False,False,0,,,,,,,[],0,,,

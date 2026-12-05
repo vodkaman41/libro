@@ -1,0 +1,198 @@
+\documentclass[12pt,letterpaper,openany,oneside]{book}
+
+% ---- Idioma y codificación ----
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[spanish,es-noindentfirst]{babel}
+
+% ---- Márgenes (ajustar si el reglamento de Univalle exige otros) ----
+\usepackage[margin=3cm, headheight=1.5cm, headsep=0.4cm]{geometry}
+
+% ---- Párrafos sin sangría, separados por espacio (estilo JPO) ----
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6\baselineskip}
+
+% ---- Matemáticas ----
+\usepackage{amsmath}
+
+% ---- Figuras y tablas ----
+\usepackage{graphicx}
+\graphicspath{{figuras/}}
+\usepackage{subcaption}
+\usepackage{pdflscape}
+\usepackage{tikz}
+\usetikzlibrary{positioning, arrows.meta, shapes.geometric, shapes.misc, calc, babel}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{fontawesome5}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+% Columna de ancho fijo alineada a la izquierda, sin los huecos del texto justificado.
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+% Estilo único de tablas, tomado de la tabla de antecedentes (Cap. 2). Se pone justo después de
+% \centering en cada tabla para que todas compartan letra e interlineado.
+\newcommand{\estilotabla}{\scriptsize\renewcommand{\arraystretch}{1.15}}
+\usepackage[table]{xcolor}
+\definecolor{encabezadotabla}{RGB}{253,229,204}
+
+% Flotantes: permite figuras y tablas altas arriba de una página con texto debajo, en vez de
+% mandarlas solas a una página de flotantes (valores por defecto de LaTeX: 0.7 y 0.5).
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.75}
+
+% [H] fija una figura o tabla en el punto exacto del texto. Se usa donde un flotante se pasaba a la
+% sección siguiente (histograma de distancias del Cap. 3).
+\usepackage{float}
+\usepackage{caption}
+\captionsetup{labelfont=bf, justification=justified, singlelinecheck=false}
+\addto\captionsspanish{\renewcommand{\tablename}{Tabla}}
+\addto\captionsspanish{\renewcommand{\listtablename}{Índice de tablas}}
+% Para tablas: \caption{} ANTES del contenido (queda arriba).
+% Para figuras: \caption{} DESPUÉS de \includegraphics (queda abajo).
+% Encabezado de tabla sombreado: \rowcolor{encabezadotabla} en la primera fila.
+
+% ---- Bibliografía IEEE numérica ----
+% biblatex recomienda csquotes con babel. No está instalado en TinyTeX (requiere tlmgr update --self);
+% sin él solo sale una advertencia.
+\usepackage[backend=biber,style=ieee]{biblatex}
+\addbibresource{referencias.bib}
+% Deja partir las URL largas en cualquier letra o número, para que no se salgan del margen.
+\setcounter{biburllcpenalty}{7000}
+\setcounter{biburlucpenalty}{8000}
+\setcounter{biburlnumpenalty}{9000}
+
+% ---- Enlaces (cargar de último) ----
+\usepackage{hyperref}
+\hypersetup{colorlinks=true, linkcolor=black, citecolor=black, urlcolor=black}
+
+% ---- Estilo de capítulo: "Capítulo N" arriba, título abajo (estilo Wilson Machado) ----
+\usepackage{titlesec}
+
+% Capítulos numerados: "Capítulo N" en una línea, el título abajo, sin mayúsculas sostenidas,
+% ambos en negrilla. Tamaños recalibrados comparando la MISMA página (Capítulo 1 / Introducción)
+% palabra por palabra contra el documento de Wilson Machado — la comparación anterior (34pt)
+% estaba contaminada porque se midió contra "Marco conceptual" (con descendente en la "p"),
+% no contra "Introducción" real, y eso infló el tamaño calculado.
+\titleformat{\chapter}[display]
+  {\normalfont\bfseries}
+  {\fontsize{22}{26}\selectfont\bfseries Capítulo \thechapter}
+  {12pt}
+  {\huge\bfseries}
+\titlespacing*{\chapter}{0pt}{0pt}{12pt}
+
+% Capítulos sin numerar (Resumen, Bibliografía, Anexos, Índice general/figuras/tablas):
+% alineados a la izquierda, sin número. Wilson Machado NO les da el mismo tamaño grande de
+% los capítulos con apertura propia (Capítulo N / Título) — su "Índice general" y
+% "Agradecimientos" usan un tamaño más modesto, así que aquí se replica esa diferencia en vez
+% de igualarlos al título de capítulo.
+\titleformat{name=\chapter,numberless}[block]
+  {\normalfont\bfseries}
+  {}
+  {0pt}
+  {\huge}
+\titlespacing*{name=\chapter,numberless}{0pt}{0pt}{40pt}
+
+% Secciones y subsecciones: tamaño recalibrado igual que el resto — se midió "1.1." contra
+% "2.1." de Wilson Machado (solo los dígitos, para no arrastrar el sesgo de las descendentes)
+% y el tamaño por defecto de LaTeX (\Large) quedaba 12% más grande de lo que debía.
+\titleformat{\section}
+  {\normalfont\fontsize{15}{18}\selectfont\bfseries}{\thesection.}{1em}{}
+\titleformat{\subsection}
+  {\normalfont\fontsize{13}{16}\selectfont\bfseries}{\thesubsection.}{1em}{}
+\titlespacing*{\section}{0pt}{1.2\baselineskip}{0.6\baselineskip}
+\titlespacing*{\subsection}{0pt}{1\baselineskip}{0.4\baselineskip}
+
+% Máximo tres niveles de título (2.3.1), como Orozco y Laboratorio remoto (decisión del autor,
+% 2026-11-10). Una \subsubsection saldría sin número y fuera del índice, así que no se usan.
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+\titleformat{\subsubsection}
+  {\normalfont\fontsize{12}{15}\selectfont\bfseries}{\thesubsubsection.}{1em}{}
+\titlespacing*{\subsubsection}{0pt}{0.8\baselineskip}{0.3\baselineskip}
+
+% ---- Encabezado con logos (Univalle, GUIA, PSI) en todas las páginas, como en el anteproyecto,
+% y número de página centrado abajo. La portada y las páginas apaisadas usan el estilo empty,
+% que conserva los logos pero no imprime número. ----
+\usepackage{fancyhdr}
+\newcommand{\logosencabezado}{%
+  \fancyhead[L]{\includegraphics[height=1.3cm]{univalle_logo.png}}%
+  \fancyhead[R]{\raisebox{0.15cm}{\includegraphics[height=0.85cm]{guia_logo.png}}\hspace{0.5cm}%
+    \raisebox{0.15cm}{\includegraphics[height=0.85cm]{psi_logo.png}}}%
+  \renewcommand{\headrulewidth}{0pt}}
+\fancypagestyle{plain}{\fancyhf{}\logosencabezado\fancyfoot[C]{\thepage}}
+\fancypagestyle{empty}{\fancyhf{}\logosencabezado}
+% Páginas apaisadas (pdflscape). El encabezado y el pie del sistema quedarían en la posición de la
+% hoja vertical, así que se apagan y los logos y el número se ponen dentro del contenido girado.
+% Uso: \thispagestyle{apaisada}, \logosapaisada al inicio y \numeroapaisada al final.
+\fancypagestyle{apaisada}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}}
+\newcommand{\logosapaisada}{%
+  \noindent\makebox[\linewidth]{\includegraphics[height=1.3cm]{univalle_logo.png}\hfill
+    \raisebox{0.15cm}{\includegraphics[height=0.85cm]{guia_logo.png}}\hspace{0.5cm}%
+    \raisebox{0.15cm}{\includegraphics[height=0.85cm]{psi_logo.png}}}\par\vspace{0.3cm}}
+\newcommand{\numeroapaisada}{\vfill\begin{center}\normalsize\thepage\end{center}}
+\pagestyle{plain}
+
+\begin{document}
+
+\frontmatter
+
+\input{capitulos/00-portada}
+
+\tableofcontents
+\listoffigures
+\listoftables
+
+\input{capitulos/00-resumen}
+
+\mainmatter
+
+\input{capitulos/01-capitulo1}
+\input{capitulos/02-capitulo2}
+\input{capitulos/03-capitulo3}
+%%\input{capitulos/04-capitulo4}
+%%\input{capitulos/05-capitulo5}
+
+\backmatter
+
+\printbibliography[title={Referencias}, heading=bibintoc]
+
+% Anexos numerados con letra (Anexo A, B...). \backmatter quita la numeración de los capítulos, así
+% que se vuelve a activar y se cambia "Capítulo" por "Anexo" en el título.
+% Desactivados por ahora, el autor los incluye al final del trabajo.
+\iffalse
+\appendix
+\makeatletter\@mainmattertrue\makeatother
+\titleformat{\chapter}[display]
+  {\normalfont\bfseries}
+  {\fontsize{22}{26}\selectfont\bfseries Anexo \thechapter}
+  {12pt}
+  {\huge\bfseries}
+\input{anexos/anexos}
+\fi
+
+% Piezas retiradas del Cap. 3, guardadas para consulta (el autor pidió no borrarlas). Oculto con
+% \iffalse; cambiar a \iftrue para verlas al final del PDF.
+\iffalse
+\chapter*{Revisión temporal: piezas retiradas del Capítulo 3}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\linewidth]{revision-pr-detectores.pdf}
+\caption*{Curva de precisión y recall de los detectores en WIDER FACE, con los rostros que ocupan al
+menos el 20\,\% del ancho de la fotografía. Estaba en Detector facial.}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\linewidth]{revision-distancias.pdf}
+\caption*{Distancia coseno entre pares de fotografías de LFW de la misma persona y de personas
+distintas, con el umbral elegido. Estaba en Umbral de decisión.}
+\end{figure}
+
+\input{tablas/revision-margenes}
+\fi
+
+\end{document}

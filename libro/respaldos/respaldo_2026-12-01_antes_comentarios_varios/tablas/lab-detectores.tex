@@ -1,0 +1,23 @@
+% Editada a mano el 2026-11-19 (correcciones V4): la columna Parámetros pasó a Tamaño del modelo
+% (06_eficiencia.json y, para ML Kit, los modelos incluidos en face-detection 16.1.7) y se agregó el
+% tiempo por imagen (06_eficiencia.json, mediana en WIDER FACE, un núcleo). Si se regenera con
+% tablas_libro.py, repetir este cambio.
+\begin{table}[htbp]
+\centering
+\estilotabla
+\caption[Detectores con rostros cercanos]{Detectores con rostros cercanos.}
+\label{tab:lab-detectores}
+\begin{tabular}{|L{3.6cm}|L{1.6cm}|L{2.2cm}|L{1.6cm}|L{1.6cm}|L{1.6cm}|}
+\hline
+\textbf{Detector} & \textbf{Tamaño del modelo} & \textbf{Tiempo por imagen en el computador} & \textbf{Precisión} & \textbf{Recall} & \textbf{F1} \\
+\hline
+SCRFD \cite{guo2022scrfd} & 2,41\,MB & 19,6\,ms & 99,0\,\% & 94,1\,\% & 96,5\,\% \\
+\hline
+BlazeFace, corto alcance \cite{bazarevsky2019blazeface} & 0,22\,MB & 5,1\,ms & 54,8\,\% & 91,0\,\% & 68,4\,\% \\
+\hline
+Haar Cascade \cite{viola2001rapid} & 0,89\,MB & 553,0\,ms & 63,6\,\% & 64,7\,\% & 64,1\,\% \\
+\hline
+ML Kit, modo preciso \cite{mlkitface} & 4,08\,MB & No aplica, se ejecuta en el teléfono & 95,9\,\% & 93,3\,\% & 94,6\,\% \\
+\hline
+\end{tabular}
+\end{table}

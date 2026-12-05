@@ -1,0 +1,242 @@
+{
+  "fidelidad": {
+    "LFW": {
+      "coseno_min": 0.999992311000824,
+      "coseno_medio": 0.9999974370002747,
+      "exactitud_onnx": 0.9953333333333335,
+      "exactitud_tflite": 0.9953333333333335
+    },
+    "CFP-FP": {
+      "coseno_min": 0.9999258518218994,
+      "coseno_medio": 0.9999963641166687,
+      "exactitud_onnx": 0.9774285714285714,
+      "exactitud_tflite": 0.9768571428571429
+    }
+  },
+  "integracion": [
+    {
+      "protocolo": "LFW",
+      "detector": "scrfd",
+      "extractor": "TFLite fp16 RGB",
+      "pares": 6000,
+      "imagenes": 7701,
+      "imagenes_sin_rostro": 0,
+      "pares_con_fallo_deteccion": 0,
+      "exactitud_10f": 0.9953333333333335,
+      "exactitud_10f_std": 0.0030550504633038997,
+      "umbral_10f": 0.7789199948310852,
+      "eer": 0.0038333333333333535,
+      "umbral_eer": 0.8085808157920837,
+      "auc": 0.9992848888888889,
+      "tar@far=0.001": 0.993,
+      "umbral@far=0.001": 0.7536871433258057,
+      "tar@far=0.001_ic95": [
+        0.9831621004372604,
+        0.9958544829218084
+      ],
+      "tar@far=0.01": 0.9966666666666667,
+      "umbral@far=0.01": 0.8186229467391968,
+      "tar@far=0.01_ic95": [
+        0.9943961596535489,
+        0.9986462961337902
+      ],
+      "caso": "Flujo básico"
+    },
+    {
+      "protocolo": "LFW",
+      "detector": "scrfd",
+      "extractor": "TFLite fp16 BGR",
+      "pares": 6000,
+      "imagenes": 7701,
+      "imagenes_sin_rostro": 0,
+      "pares_con_fallo_deteccion": 0,
+      "exactitud_10f": 0.9951666666666666,
+      "exactitud_10f_std": 0.0028333333333333335,
+      "umbral_10f": 0.7576999664306641,
+      "eer": 0.005666666666666688,
+      "umbral_eer": 0.8005396723747253,
+      "auc": 0.9993055555555556,
+      "tar@far=0.001": 0.9893333333333333,
+      "umbral@far=0.001": 0.7363066077232361,
+      "tar@far=0.001_ic95": [
+        0.977473337730848,
+        0.9946402155100963
+      ],
+      "tar@far=0.01": 0.9956666666666667,
+      "umbral@far=0.01": 0.8213441967964172,
+      "tar@far=0.01_ic95": [
+        0.9928938196742831,
+        0.9977046130087975
+      ],
+      "caso": "Orden de colores de la app"
+    },
+    {
+      "protocolo": "LFW",
+      "detector": "scrfd",
+      "extractor": "TFLite fp16 RGB",
+      "pares": 6000,
+      "imagenes": 7701,
+      "imagenes_sin_rostro": 0,
+      "pares_con_fallo_deteccion": 0,
+      "exactitud_10f": 0.9951666666666666,
+      "exactitud_10f_std": 0.0021666666666666644,
+      "umbral_10f": 0.7860100269317627,
+      "eer": 0.005000000000000003,
+      "umbral_eer": 0.8086627721786499,
+      "auc": 0.9991184444444444,
+      "tar@far=0.001": 0.991,
+      "umbral@far=0.001": 0.7609090805053711,
+      "tar@far=0.001_ic95": [
+        0.9776870177207336,
+        0.9953592672884182
+      ],
+      "tar@far=0.01": 0.996,
+      "umbral@far=0.01": 0.8234281539916992,
+      "tar@far=0.01_ic95": [
+        0.9937381883349625,
+        0.9979998432805711
+      ],
+      "caso": "Alineación de la app"
+    },
+    {
+      "protocolo": "LFW",
+      "detector": "scrfd",
+      "extractor": "TFLite fp16 BGR",
+      "pares": 6000,
+      "imagenes": 7701,
+      "imagenes_sin_rostro": 0,
+      "pares_con_fallo_deteccion": 0,
+      "exactitud_10f": 0.9938333333333335,
+      "exactitud_10f_std": 0.0023629078131262994,
+      "umbral_10f": 0.7843199968338013,
+      "eer": 0.006499999999999985,
+      "umbral_eer": 0.8061286211013794,
+      "auc": 0.9990828888888889,
+      "tar@far=0.001": 0.9886666666666667,
+      "umbral@far=0.001": 0.7629348039627075,
+      "tar@far=0.001_ic95": [
+        0.9701833791657813,
+        0.9921340848129182
+      ],
+      "tar@far=0.01": 0.995,
+      "umbral@far=0.01": 0.8238565325737,
+      "tar@far=0.01_ic95": [
+        0.9915390859639799,
+        0.9973622616133303
+      ],
+      "caso": "Los dos, como la app actual"
+    },
+    {
+      "protocolo": "CFP-FP",
+      "detector": "scrfd",
+      "extractor": "TFLite fp16 RGB",
+      "pares": 7000,
+      "imagenes": 5901,
+      "imagenes_sin_rostro": 6,
+      "pares_con_fallo_deteccion": 27,
+      "exactitud_10f": 0.9768571428571429,
+      "exactitud_10f_std": 0.005488392203513867,
+      "umbral_10f": 0.8363900184631348,
+      "eer": 0.022857142857142854,
+      "umbral_eer": 0.856145977973938,
+      "auc": 0.9933917551020408,
+      "tar@far=0.001": 0.924,
+      "umbral@far=0.001": 0.7654600739479065,
+      "tar@far=0.001_ic95": [
+        0.8988406180799726,
+        0.9450799589502278
+      ],
+      "tar@far=0.01": 0.9645714285714285,
+      "umbral@far=0.01": 0.8245095610618591,
+      "tar@far=0.01_ic95": [
+        0.9566095242652316,
+        0.9713422383212943
+      ],
+      "caso": "Flujo básico"
+    },
+    {
+      "protocolo": "CFP-FP",
+      "detector": "scrfd",
+      "extractor": "TFLite fp16 BGR",
+      "pares": 7000,
+      "imagenes": 5901,
+      "imagenes_sin_rostro": 6,
+      "pares_con_fallo_deteccion": 27,
+      "exactitud_10f": 0.9720000000000001,
+      "exactitud_10f_std": 0.005827450872677476,
+      "umbral_10f": 0.8418300747871399,
+      "eer": 0.030714285714285722,
+      "umbral_eer": 0.8559145331382751,
+      "auc": 0.991478775510204,
+      "tar@far=0.001": 0.8917142857142857,
+      "umbral@far=0.001": 0.7700080871582031,
+      "tar@far=0.001_ic95": [
+        0.8500246138304672,
+        0.9132792863935874
+      ],
+      "tar@far=0.01": 0.9497142857142857,
+      "umbral@far=0.01": 0.8222687244415283,
+      "tar@far=0.01_ic95": [
+        0.9345249080516931,
+        0.9588038403837928
+      ],
+      "caso": "Orden de colores de la app"
+    },
+    {
+      "protocolo": "CFP-FP",
+      "detector": "scrfd",
+      "extractor": "TFLite fp16 RGB",
+      "pares": 7000,
+      "imagenes": 5901,
+      "imagenes_sin_rostro": 6,
+      "pares_con_fallo_deteccion": 27,
+      "exactitud_10f": 0.899,
+      "exactitud_10f_std": 0.023439457401256237,
+      "umbral_10f": 0.8782499432563782,
+      "eer": 0.10914285714285712,
+      "umbral_eer": 0.904599666595459,
+      "auc": 0.9576219591836734,
+      "tar@far=0.001": 0.6714285714285714,
+      "umbral@far=0.001": 0.7849951982498169,
+      "tar@far=0.001_ic95": [
+        0.6375058620783104,
+        0.7180178799235739
+      ],
+      "tar@far=0.01": 0.7768571428571428,
+      "umbral@far=0.01": 0.835171103477478,
+      "tar@far=0.01_ic95": [
+        0.7599100406425019,
+        0.7965205489036898
+      ],
+      "caso": "Alineación de la app"
+    },
+    {
+      "protocolo": "CFP-FP",
+      "detector": "scrfd",
+      "extractor": "TFLite fp16 BGR",
+      "pares": 7000,
+      "imagenes": 5901,
+      "imagenes_sin_rostro": 6,
+      "pares_con_fallo_deteccion": 27,
+      "exactitud_10f": 0.8765714285714286,
+      "exactitud_10f_std": 0.0189650591717441,
+      "umbral_10f": 0.8773500323295593,
+      "eer": 0.13057142857142856,
+      "umbral_eer": 0.9030770063400269,
+      "auc": 0.9426666122448979,
+      "tar@far=0.001": 0.6188571428571429,
+      "umbral@far=0.001": 0.7919486165046692,
+      "tar@far=0.001_ic95": [
+        0.5450099644025985,
+        0.646693020850426
+      ],
+      "tar@far=0.01": 0.7091428571428572,
+      "umbral@far=0.01": 0.8289012908935547,
+      "tar@far=0.01_ic95": [
+        0.6826639051841238,
+        0.7279245562249704
+      ],
+      "caso": "Los dos, como la app actual"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "lfw": [
+    {
+      "detector": "SCRFD-500M",
+      "imagenes": 7701,
+      "detectadas": 7671,
+      "tasa": 0.9961044020257109
+    },
+    {
+      "detector": "BlazeFace short-range",
+      "imagenes": 7701,
+      "detectadas": 7701,
+      "tasa": 1.0
+    },
+    {
+      "detector": "BlazeFace full-range",
+      "imagenes": 7701,
+      "detectadas": 7499,
+      "tasa": 0.9737696403064537
+    },
+    {
+      "detector": "Haar Cascade",
+      "imagenes": 7701,
+      "detectadas": 7639,
+      "tasa": 0.9919490975198026
+    },
+    {
+      "detector": "Face Landmarker",
+      "imagenes": 7701,
+      "detectadas": 7650,
+      "tasa": 0.9933774834437086
+    }
+  ],
+  "wider": [
+    {
+      "detector": "SCRFD-500M",
+      "ap_easy": 0.9080069388342276,
+      "ap_medium": 0.8824945530701109,
+      "ap_hard": 0.6916022592450954
+    },
+    {
+      "detector": "BlazeFace short-range",
+      "ap_easy": 0.16054799616368073,
+      "ap_medium": 0.08692181097201754,
+      "ap_hard": 0.03622603418037116
+    },
+    {
+      "detector": "BlazeFace full-range",
+      "ap_easy": 0.4359736105200578,
+      "ap_medium": 0.24968315959478712,
+      "ap_hard": 0.10405939053266694
+    },
+    {
+      "detector": "Haar Cascade",
+      "ap_easy": 0.4251662405372202,
+      "ap_medium": 0.3668279058264292,
+      "ap_hard": 0.17537589245573715
+    }
+  ]
+}

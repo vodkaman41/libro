@@ -1,0 +1,96 @@
+% Borrador descartado del Capítulo 2 el 2026-09-23. No se incluye en main.tex.
+% Para recuperarlo, pegar de nuevo antes de \section{Observaciones finales} en 02-capitulo2.tex.
+
+\section{Selección de componentes del pipeline}
+\label{sec:seleccion}
+
+El marco teórico presentó varias alternativas para cada etapa del pipeline. Esta sección explica
+cuáles se eligieron para DimeQuién y por qué. La elección se apoyó en un laboratorio de evaluación
+propio, construido en Python antes de implementar el aplicativo, donde se compararon detectores y
+extractores sobre los bancos de prueba presentados en la subsección de Datasets. En el caso del
+detector hubo dos criterios distintos. En el laboratorio importaba la robustez para generar buenos
+recortes. En el aplicativo importaba lo que el pipeline necesita del detector dentro del teléfono.
+
+La Tabla~\ref{tab:detectores} resume la comparación de detectores sobre 210 rostros frontales de
+LFW. Esas cifras se leen con cuidado. LFW no es un banco de detección, sus imágenes se
+seleccionaron con el propio detector de Viola y Jones, lo que favorece a Haar Cascade, y con 210
+rostros la diferencia entre SCRFD y BlazeFace equivale a unos pocos aciertos. El banco que decidió
+fue WIDER FACE, con rostros pequeños y ocluidos. En su subconjunto más difícil, SCRFD, en su
+variante de 500 MFLOPs, alcanzó un mAP de 0,759 frente a 0,347 de Haar Cascade. BlazeFace no se
+evaluó en ese banco, porque está diseñado para rostros cercanos a la cámara y no para escenas con
+muchas personas a distancia. Por esa robustez, SCRFD fue el detector que generó los recortes con
+los que se evaluaron los extractores.
+
+\begin{table}[h]
+\centering
+\caption{Comparación de detectores faciales sobre 210 rostros frontales de LFW.}
+\label{tab:detectores}
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+\textbf{Detector} & \textbf{Precisión} & \textbf{Recall} & \textbf{F1} & \textbf{mAP@0,5} \\
+\hline
+SCRFD & 0,976 & 0,976 & 0,976 & 0,973 \\
+\hline
+BlazeFace & 0,991 & 0,995 & 0,993 & 0,995 \\
+\hline
+Haar Cascade & 0,922 & 0,957 & 0,939 & 0,935 \\
+\hline
+\end{tabular}
+\end{table}
+
+En el aplicativo, sin embargo, la detección la hace ML Kit. La razón es lo que el pipeline necesita
+además de la caja del rostro. SCRFD entrega la caja y cinco puntos de referencia, y BlazeFace seis,
+sin las comisuras de la boca. ML Kit entrega también los ángulos de la cabeza, la probabilidad de
+ojos abiertos y un identificador de seguimiento entre cuadros. El aplicativo usa esos tres datos
+para descartar capturas de mala pose y para sostener la presencia de cada persona en el tiempo.
+Con cualquiera de los otros dos detectores habría que construirlos por separado. ML Kit no aparece
+en la Tabla~\ref{tab:detectores} porque solo se ejecuta en Android y el laboratorio corría en un
+computador. Su desempeño se mide directamente en el teléfono, en el Capítulo 4. Hay además una
+diferencia fina con la plantilla de alineación. ML Kit entrega la base de la nariz y no la punta,
+así que uno de los cinco puntos no coincide exactamente con el de la plantilla.
+
+La Tabla~\ref{tab:extractores} resume la comparación de extractores con los protocolos oficiales de
+verificación de LFW y CFP-FP, y con una prueba de conjunto abierto sobre veinte identidades. El
+laboratorio pasó por varias iteraciones. Las cifras de la tabla vienen de la más rigurosa, la única
+que usa los protocolos oficiales de ambos bancos y que, en la prueba de conjunto abierto, separa
+por completo las imágenes de registro de las imágenes de prueba.
+
+\begin{table}[h]
+\centering
+\caption{Comparación de extractores de embeddings.}
+\label{tab:extractores}
+\small
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+\textbf{Extractor} & \textbf{EER LFW} & \shortstack{\textbf{Exactitud}\\\textbf{CFP-FP}} & \shortstack{\textbf{EER}\\\textbf{CFP-FP}} & \shortstack{\textbf{DIR}\\\textbf{(FPIR 1\,\%)}} \\
+\hline
+MobileFaceNet & 0,47\,\% & 97,34 $\pm$ 0,65\,\% & 2,71\,\% & 94,34\,\% \\
+\hline
+EdgeFace-XS & 0,37\,\% & 97,14 $\pm$ 0,65\,\% & 2,94\,\% & 94,34\,\% \\
+\hline
+GhostFaceNet V1 & 0,33\,\% & 97,20 $\pm$ 0,60\,\% & 2,77\,\% & 94,58\,\% \\
+\hline
+\end{tabular}
+\end{table}
+
+LFW no sirve para decidir. Los tres extractores quedan por debajo de 0,5\,\% de EER, así que el
+banco está saturado. CFP-FP sí discrimina mejor, porque compara rostros frontales contra perfiles,
+una variación de pose parecida a la de la fotografía a ciegas. Aun así, las diferencias entre los
+tres caben dentro de su variación entre particiones, y en conjunto abierto quedan a menos de un
+cuarto de punto. Ninguno domina con claridad. Se eligió MobileFaceNet porque obtuvo la mayor
+exactitud y el menor EER en CFP-FP, aunque por poco, y porque es la arquitectura con más
+trayectoria de ejecución en teléfonos, validada en ese tipo de hardware desde su publicación
+\cite{chen2018mobilefacenets}.
+
+Esta comparación tiene tres límites que conviene declarar. La prueba de conjunto abierto usó solo
+veinte identidades. Los extractores se evaluaron sobre recortes alineados con los puntos de SCRFD,
+mientras que el aplicativo usa los de ML Kit. Y ninguno de los pesos preentrenados escapa al
+problema de consentimiento descrito en la subsección de Datasets. EdgeFace-XS y GhostFaceNet V1 se
+entrenaron sobre MS1MV2, derivado de MS-Celeb-1M, y MobileFaceNet sobre WebFace600K, un
+subconjunto de WebFace260M \cite{zhu2021webface260m}, también recolectado de INTERNET.
+
+El pipeline de DimeQuién queda, entonces, así. ML Kit detecta el rostro y sus puntos de referencia,
+OpenCV lo alinea con una transformación de similitud, MobileFaceNet lo convierte en un embedding de
+512 dimensiones mediante LiteRT, y una regla de umbral sobre la distancia coseno decide si la
+persona es conocida o desconocida. El valor de ese umbral se calibra en el Capítulo 4.
+

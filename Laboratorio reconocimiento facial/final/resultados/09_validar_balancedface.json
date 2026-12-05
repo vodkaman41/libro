@@ -1,0 +1,113 @@
+{
+  "conteos": {
+    "lineas_lst": 1251416,
+    "registros_idx": 1279416,
+    "imagenes_segun_cabecera": 1251416,
+    "property": "27999,112,112",
+    "personas_lst": 27999
+  },
+  "por_grupo": {
+    "Caucásico": {
+      "personas": 7000,
+      "fotos": 326484,
+      "fotos_por_persona_mediana": 44.0
+    },
+    "Indio": {
+      "personas": 6999,
+      "fotos": 275063,
+      "fotos_por_persona_mediana": 32.0
+    },
+    "Asiático": {
+      "personas": 7000,
+      "fotos": 325493,
+      "fotos_por_persona_mediana": 45.0
+    },
+    "Africano": {
+      "personas": 7000,
+      "fotos": 324376,
+      "fotos_por_persona_mediana": 44.0
+    },
+    "personas_con_mas_de_un_grupo": 0
+  },
+  "muestra": {
+    "imagenes": 640,
+    "ilegibles": 0,
+    "tamanos": {
+      "(112, 112)": 640
+    },
+    "identidad_distinta_al_lst": 0
+  },
+  "alineacion_px": {
+    "sin_rostro": 1,
+    "Caucásico": {
+      "mediana": 3.53,
+      "p95": 7.76,
+      "mas_de_5px": 25,
+      "n": 159
+    },
+    "Indio": {
+      "mediana": 4.07,
+      "p95": 6.78,
+      "mas_de_5px": 35,
+      "n": 160
+    },
+    "Asiático": {
+      "mediana": 2.98,
+      "p95": 10.29,
+      "mas_de_5px": 21,
+      "n": 160
+    },
+    "Africano": {
+      "mediana": 4.01,
+      "p95": 8.02,
+      "mas_de_5px": 43,
+      "n": 160
+    }
+  },
+  "similitud_mobilefacenet": {
+    "RGB": {
+      "Caucásico": {
+        "misma_persona": 0.475,
+        "personas_distintas": 0.023,
+        "misma_bajo_0.3": 0.087
+      },
+      "Indio": {
+        "misma_persona": 0.539,
+        "personas_distintas": 0.045,
+        "misma_bajo_0.3": 0.079
+      },
+      "Asiático": {
+        "misma_persona": 0.457,
+        "personas_distintas": 0.021,
+        "misma_bajo_0.3": 0.167
+      },
+      "Africano": {
+        "misma_persona": 0.498,
+        "personas_distintas": 0.028,
+        "misma_bajo_0.3": 0.054
+      }
+    },
+    "BGR": {
+      "Caucásico": {
+        "misma_persona": 0.459,
+        "personas_distintas": 0.028,
+        "misma_bajo_0.3": 0.1
+      },
+      "Indio": {
+        "misma_persona": 0.514,
+        "personas_distintas": 0.047,
+        "misma_bajo_0.3": 0.1
+      },
+      "Asiático": {
+        "misma_persona": 0.441,
+        "personas_distintas": 0.031,
+        "misma_bajo_0.3": 0.175
+      },
+      "Africano": {
+        "misma_persona": 0.468,
+        "personas_distintas": 0.037,
+        "misma_bajo_0.3": 0.087
+      }
+    }
+  }
+}

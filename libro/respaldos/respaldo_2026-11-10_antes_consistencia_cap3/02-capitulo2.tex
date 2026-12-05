@@ -1,0 +1,909 @@
+\chapter{Antecedentes y marco teórico}
+
+En este capítulo se revisan los trabajos que usan reconocimiento facial para asistir a personas con
+discapacidad visual, se presenta el marco teórico que sustenta las decisiones de diseño y se cierra
+con las observaciones que conectan ambos con el aplicativo. Los antecedentes van desde aplicaciones
+para teléfonos inteligentes y sistemas vestibles hasta arquitecturas neuronales ligeras para
+dispositivos con recursos limitados. Cada trabajo se examina según lo que aporta a la interacción
+social independiente de una persona con discapacidad visual, el problema que motiva este trabajo.
+
+\section{Antecedentes}
+\label{sec:antecedentes}
+
+La Tabla~\ref{tab:antecedentes} compara los quince trabajos revisados. Con ella se distingue qué
+capacidades ya consolidó el campo y cuáles ningún trabajo resuelve todavía de forma integral,
+sobre todo en exactitud, dependencia de INTERNET y detección de rostros no registrados. Los
+primeros ocho trabajos son aplicaciones dirigidas a personas con discapacidad visual, y los siete
+últimos son modelos ligeros de propósito general que la literatura desarrolló por separado, sin
+ninguna capa de interacción asistida. Por espacio, la tabla abrevia \emph{asistencia a personas
+con discapacidad visual} como \emph{asistencia visual}, y usa N/A donde el dato no aplica, no se
+especifica en el artículo original o no se utilizó. La exactitud y el tiempo de respuesta se
+reportan tal como los dio cada autor, con condiciones y unidades distintas, así que no deben leerse
+como un ranking entre filas. Muchas de esas cifras se miden sobre LFW, por
+Labeled Faces in the Wild, una base pública de fotografías de rostros \cite{huang2007lfw}
+(Sección~\ref{sec:bases-datos}).
+
+Para leer la revisión importa la diferencia entre conjunto cerrado y conjunto abierto. Un sistema de conjunto cerrado asume que toda
+persona frente a la cámara está registrada, así que siempre responde con algún nombre, mientras que
+uno de conjunto abierto puede responder también que la persona es desconocida
+(Tabla~\ref{tab:tareas}).
+
+\newcommand{\encabezadotablaantecedentes}{%
+\hline
+\textbf{Ref} & \textbf{Hardware} & \textbf{Exactitud} & \textbf{Dependencia de INTERNET} & \textbf{Detección de rostros no registrados} & \textbf{Registro de nuevas identidades} & \textbf{Retroali\-mentación de audio} & \textbf{Detección y reconocimiento} & \textbf{Tamaño del modelo} & \textbf{Tiempo de respuesta} & \textbf{Enfoque y tipo de aplicación} \\
+\hline}
+
+% En las páginas apaisadas los márgenes laterales de la hoja son el borde superior e inferior de la
+% vista horizontal. Se reducen a 1,2 cm para que quepan los logos, la tabla y el número de página.
+\newgeometry{left=1.2cm, right=1.2cm, top=3cm, bottom=3cm, headheight=1.5cm, headsep=0.4cm}
+\begin{landscape}
+\thispagestyle{apaisada}
+\logosapaisada
+\estilotabla
+\centering
+\captionof{table}[Comparación de antecedentes]{Comparativa de antecedentes en reconocimiento facial asistivo y modelos ligeros.}
+\label{tab:antecedentes}
+\begin{tabular}{|L{0.5cm}|L{1.5cm}|L{1.6cm}|L{1.8cm}|L{1.6cm}|L{1.5cm}|L{1.8cm}|L{1.9cm}|L{1.1cm}|L{1.3cm}|L{1.9cm}|}
+\encabezadotablaantecedentes
+\cite{aza2019face} & Teléfono inteligente & 85,57 a 94,65\,\% (varía con la altura del usuario) & No, local & No, conjunto cerrado & N/A & Sí, salida por voz & Haar Cascade + LBPH & N/A & Tiempo real & Asistencia visual, app móvil Android \\
+\hline
+\cite{uppin2023visioface} & Teléfono inteligente & 88\,\% & No, local & No, conjunto cerrado & No permite añadir personas & Sí, TTS nativo de Android & CNN personalizada (TensorFlow Lite) & N/A & Tiempo real & Asistencia visual, app móvil Android \\
+\hline
+\cite{sarwar2021developing} & Computador con cámara web & 93\,\% (LBPH) & No, local & Sí, alerta explícita & Sí, requiere reentrenar & Sí, salida por voz & Haar Cascade + LBPH & N/A & Tiempo real & Asistencia visual, app de escritorio \\
+\hline
+\cite{ngo2025deeplearning} & Dispositivo vestible & N/A, reporta similitud de 0,96 a 1 & No, local & Sí, lo avisa y permite pedir su descripción & N/A & Sí, salida por voz & MTCNN + FaceNet & N/A & Tiempo real (1,65 a 1,88 fps) & Asistencia visual, prototipo vestible \\
+\hline
+\cite{sanjar2024realtime} & Dispositivo vestible & 95,64\,\% (rostro) & Sí, procesa en la nube & Clasifica, no informa & No, propuesto como mejora futura & No, propuesta como mejora futura & dlib (68 puntos) + YOLOv7 & 30,4\,M & N/A & Asistencia visual, dispositivo portátil personalizado \\
+\hline
+\cite{kumar2023visual} & Teléfono inteligente & 85\,\% (configuración manual) & Parcial, solo para registrar rostros & Sí, lo anuncia por voz & Sí, en servidor remoto & Sí, salida por voz y TalkBack & MobileFace\-Nets + navegación GPS & N/A & Variable & Asistencia visual, app móvil Android \\
+\hline
+\cite{bharathi2025smart} & Gafas inteligentes, ESP32-CAM & N/A & Sí, procesa en la nube & Sí, lo marca como desconocido en la app & Sí, actualización incremental & Sí, salida por voz y comandos de voz & Haar Cascade + MobileNetV2 + k-NN & N/A & Variable, depende de la red & Asistencia visual, app móvil Android \\
+\hline
+\cite{mekonnen2025development} & Raspberry Pi 5 & N/A & No, local & N/A & Sí, guiado por voz & Sí, salida por voz & Biblioteca face\_recognition & N/A & N/A & Asistencia visual, sistema embebido autónomo \\
+\hline
+\end{tabular}
+
+\numeroapaisada
+\end{landscape}
+
+\begin{landscape}
+\thispagestyle{apaisada}
+\logosapaisada
+\estilotabla
+\centering
+\begin{tabular}{|L{0.5cm}|L{1.5cm}|L{1.6cm}|L{1.8cm}|L{1.6cm}|L{1.5cm}|L{1.8cm}|L{1.9cm}|L{1.1cm}|L{1.3cm}|L{1.9cm}|}
+\encabezadotablaantecedentes
+\cite{chen2018mobilefacenets} & Teléfono inteligente & 99,55\,\% (LFW) & No, local & N/A & N/A & No & MTCNN + MobileFaceNet & 0,99\,M & 18\,ms & Verificación general, solo modelo \\
+\hline
+\cite{hassanpour2023lightweight} & Teléfono inteligente & 99,52 a 99,65\,\% & No, local & N/A & N/A & No & MobileFaceNet mejorado & 1,1 a 2,1\,M & N/A & Verificación general, solo modelo \\
+\hline
+\cite{alansari2023ghostfacenets} & Dispositivo de borde & 99,73\,\% (LFW) & No, local & N/A & N/A & No & GhostFaceNet V1 & 4,09\,M & N/A & Verificación general, solo modelo \\
+\hline
+\cite{george2024edgeface} & Dispositivo de borde & 99,73\,\% (LFW) & No, local & N/A & N/A & No & EdgeFace-XS (híbrido CNN-Transformer) & 1,77\,M & N/A & Verificación general, solo modelo \\
+\hline
+\cite{zhang2025mskfacenet} & Dispositivos de borde & 99,39\,\% (LFW) & No, local & Sí, en control de acceso & N/A & No & MSKFaceNet & 0,54\,M & 10,8\,ms & Registro de asistencia, sistema de control de acceso \\
+\hline
+\cite{setyawan2025facelivt} & Teléfono inteligente & 99,60\,\% (LFW) & No, local & N/A & N/A & No & FaceLiVT & 5,05 a 9,75\,M & 0,47 a 0,67\,ms & Verificación general, solo modelo \\
+\hline
+\cite{luevano2025swiftfaceformer} & Dispositivo de borde & 99,4\,\% (LFW) & No, local & N/A & N/A & No & SwiftFace\-Former-XXS-KD (híbrido CNN-Transformer) & 1,5\,M & 4,6\,ms (Jetson Nano) & Verificación general, solo modelo \\
+\hline
+\end{tabular}
+
+\numeroapaisada
+\end{landscape}
+\restoregeometry
+
+% Orden por eje de la brecha (2026-11-04): conjunto cerrado y local (Aza, VisioFace), conjunto
+% abierto (Sarwar, Ngo), dependencia de la nube (Sanjar, Kumar, Bharathi) y el más cercano a
+% DimeQuién (Mekonnen). La tabla sigue el mismo orden.
+% Selvarathi et al. (selvarathi2024visually) salió el 2026-11-04 por decisión del autor. Su tema es
+% estimar distancias con la cámara y el reconocimiento facial ocupa tres oraciones del artículo.
+Entre las aplicaciones asistenciales, Aza et al. \cite{aza2019face} describen un asistente personal
+para teléfonos Android que procesa las imágenes de forma local. Antes de reconocer, el sistema
+normaliza la iluminación con corrección Gamma y Diferencia de Gaussianas, lo que reduce las
+variaciones de contraste típicas de la fotografía a ciegas. Esa corrección aumentó la exactitud
+entre un 6,22\,\% y un 8,32\,\%, hasta un máximo del 94,65\,\%. Los propios autores reconocen que el
+sistema solo distingue un rostro a la vez y que opera en conjunto cerrado, probado con ocho personas
+predefinidas, y el artículo no describe cómo añadir personas nuevas desde el dispositivo.
+
+VisioFace, de Uppin y Gorge \cite{uppin2023visioface}, es otra aplicación Android de conjunto
+cerrado, construida alrededor del reconocimiento facial, que ejecuta una CNN propia en el teléfono
+con TensorFlow Lite y responde con el motor de síntesis de voz de Android, sin conexión a INTERNET.
+Su 88\,\% de exactitud proviene de distinguir dos rostros de celebridades descargados de INTERNET,
+con seis muestras de prueba, un experimento más acotado que el caso de uso que el artículo persigue,
+reconocer a los familiares y amigos del usuario.
+
+Sarwar et al. \cite{sarwar2021developing}, en cambio, proponen un sistema de conjunto abierto que
+detecta rostros con Haar Cascade, los reconoce con LBPH y se ejecuta de forma local. El sistema
+compara histogramas por distancia euclidiana, clasifica como desconocido a quien supere un umbral de
+distancia y anuncia por voz tanto los nombres reconocidos como los rostros no registrados. Su
+exactitud del 93,33\,\% se logra entrenando con cien fotografías por persona y cae a 66,67\,\% con
+diez, una relación que anticipa cuánto trabajo de registro exigirá el sistema cuando se use con los
+contactos reales de un usuario con discapacidad visual. Esas cifras provienen de quince
+reconocimientos sobre tres personas. Además, el sistema depende de un computador con cámara web, lo
+que restringe la movilidad, y para incorporar un rostro nuevo hay que reentrenar el modelo
+manualmente.
+
+Ngo, Le y Lin \cite{ngo2025deeplearning} también distinguen al desconocido, con un sistema de
+asistencia cognitiva montado en una mochila con un Jetson AGX Xavier, que usa FaceNet para la
+verificación facial y YOLOv3 para la detección de objetos. Cuando el rostro capturado no coincide
+con ninguna identidad registrada, el sistema se lo indica al usuario, que con otro botón puede pedir
+una descripción de esa persona con su edad, su género y su emoción. El usuario no puede registrar
+nuevos rostros por su cuenta, y el Jetson AGX Xavier es un hardware más costoso que un teléfono convencional.
+
+Otras propuestas dependen de la nube para al menos parte del reconocimiento. Sanjar et al.
+\cite{sanjar2024realtime} presentan un dispositivo vestible con una arquitectura cliente servidor,
+cuyo reconocimiento facial es una clasificación binaria entre familiar y no familiar basada en
+puntos de referencia del rostro. Alcanza un 95,64\,\% de exactitud sobre una base de datos
+predefinida en la nube. Los autores dejan como mejora futura la retroalimentación de audio y el
+registro verbal de nuevas identidades.
+
+Kumar et al. \cite{kumar2023visual} desarrollan una aplicación para Android que integra
+MobileFaceNets y permite agregar rostros nuevos en un servidor remoto, con apoyo de TalkBack. La
+aplicación anuncia por voz el nombre de la persona registrada o que la persona es desconocida. Su
+85\,\% de exactitud mezcla el módulo facial con el de detección de objetos, sin distinguir cuánto
+aporta cada uno. El resto de la aplicación, navegación y detección de objetos, funciona sin
+conexión, pero incorporar un rostro nuevo depende de que el servidor esté disponible.
+
+Bharathi et al. \cite{bharathi2025smart} buscan reducir esa dependencia con unas gafas inteligentes
+que capturan la imagen con una ESP32-CAM, detectan con Haar Cascade, extraen características con
+MobileNetV2 y clasifican con k vecinos más cercanos (k-NN). Su aporte principal es una
+actualización incremental, en la que el usuario etiqueta un rostro desconocido y el clasificador
+incorpora la nueva identidad sin modificar el extractor. Los autores no reportan una cifra de
+exactitud propia y afirman de forma general que el reconocimiento es preciso. Además, el
+reentrenamiento depende de Google Drive y Firebase, así que la conexión constante sigue siendo una
+condición de funcionamiento.
+
+El trabajo más cercano a este es el de Mekonnen et al. \cite{mekonnen2025development}, de 2025, que
+combina la ejecución local con un registro guiado por voz. Su sistema funciona sin conexión sobre
+una Raspberry Pi 5, reconoce rostros con la biblioteca \emph{face\_recognition}, se controla por voz
+y pide el nombre de la persona durante el registro, y según los autores no transmite datos fuera del
+dispositivo. El sistema anuncia a las personas registradas, pero el artículo no describe qué hace
+ante un desconocido.
+
+Siete de las ocho aplicaciones asistenciales incorporan síntesis de voz y la mayoría funciona en el
+dispositivo del usuario, pero tienen carencias que ninguna resuelve a la vez. Una es la gestión de
+identidad en conjunto abierto. Ante un rostro desconocido, tres de los ocho trabajos le asignan por
+error una identidad registrada o no se lo comunican al usuario, y Mekonnen et al. no describen qué
+hace su sistema en ese caso. Esa decisión depende de un umbral, que fija
+qué tanto debe parecerse un rostro a uno registrado para aceptarlo y que ningún trabajo discute
+como tal. Si el umbral es estricto, el sistema deja sin reconocer a personas que sí están
+registradas, y si es permisivo, confunde a un desconocido con alguien registrado. Sarwar et al.,
+Kumar et al. y Ngo et al. anuncian por voz cuándo un rostro no está registrado, y Ngo et al.
+permiten además pedir una descripción de esa persona. Bharathi et al. también lo señalan, porque lo
+marcan como desconocido en la aplicación y permiten etiquetarlo, aunque ese flujo depende de la
+nube.
+
+Registrar a una persona nueva tampoco está resuelto. Aza et al. no describen una forma de hacerlo,
+VisioFace y el sistema de Ngo et al. no lo permiten y Sanjar et al. lo dejan como mejora futura.
+Sarwar et al. exigen reentrenar el modelo manualmente, y Kumar et al. y Bharathi et al. dependen de
+un servidor o de la nube. Mekonnen et al. son los únicos que ofrecen un registro guiado por voz en
+el dispositivo, pero no describen qué hace su sistema ante un desconocido. Ninguna de las ocho aplicaciones
+sigue, además, la presencia de las personas en el tiempo. A esto se suma la portabilidad, porque
+varias soluciones exigen un computador, hardware embebido costoso o conexión permanente, lo que
+limita su uso en la vida cotidiana de una persona con discapacidad visual y con recursos limitados.
+
+La literatura de modelos ligeros avanzó por separado de las aplicaciones asistenciales y ya alcanza
+cifras altas con pocos parámetros. MobileFaceNets \cite{chen2018mobilefacenets} llega al 99,55\,\%
+en LFW con 0,99\,M de parámetros, las variantes de Hassanpour y Kowsari
+\cite{hassanpour2023lightweight} llegan a entre el 99,52\,\% y el 99,65\,\% con 1,1 a 2,1\,M,
+MSKFaceNet \cite{zhang2025mskfacenet} al 99,39\,\% con 0,54\,M y SwiftFaceFormer
+\cite{luevano2025swiftfaceformer} al 99,4\,\% con 1,5\,M. Todos tienen menos de 10\,M de
+parámetros y superan el 99\,\%, así que un modelo pequeño ya no obliga a renunciar a una exactitud
+alta en LFW.
+Esas cifras deben leerse con cuidado, porque LFW tiene un sesgo demográfico documentado y los
+modelos actuales ya superan en ella el 99\,\% (Sección~\ref{sec:bases-datos}). GhostFaceNet V1 \cite{alansari2023ghostfacenets} y EdgeFace-XS
+\cite{george2024edgeface} también llegan al 99,73\,\%, con 4,09 y 1,77\,M de parámetros, y se
+describen junto a MobileFaceNet en el marco teórico (Tabla~\ref{tab:extractores}).
+
+Comprimir más tiene un costo con las capturas difíciles. Con la compresión, la versión más pequeña
+de SwiftFaceFormer baja en CFP-FP, por Celebrities in Frontal-Profile \cite{sengupta2016cfpfp}, un
+banco de prueba con fotografías de frente y de perfil,
+del 97,8\,\% al 92,5\,\%. FaceLiVT \cite{setyawan2025facelivt}, que según sus autores es 8,6 veces
+más rápido que EdgeFace, llega al 99,60\,\% en LFW con 5,05\,M de parámetros, pero su tasa de
+aceptación verdadera baja a 83,4\,\% en IJB-B \cite{whitelam2017ijbb} y a 82,5\,\% en IJB-C
+\cite{maze2018ijbc}, dos bancos de prueba con imágenes y video sin control. Sus autores atribuyen
+esa caída a que su mecanismo de atención, simplificado para ganar velocidad, maneja peor las
+oclusiones. Además, salvo MSKFaceNet, que sus autores integran en un sistema de control de acceso
+con dos cámaras que registran la entrada y la salida de las personas, ninguno de estos modelos se
+prueba dentro de un sistema completo.
+
+Ningún trabajo reúne en una sola solución la exactitud de los modelos ligeros, la interacción de
+los sistemas asistenciales y un banco de identidades que el usuario gestione por su cuenta y sin
+conexión a INTERNET. Un sistema que resuelva esas carencias debería funcionar en el dispositivo con un extractor
+eficiente y aplicar una lógica de conjunto abierto que avise cuándo el interlocutor es desconocido.
+También debería mantener esa identificación estable mientras la persona sigue presente, algo que
+ningún sistema asistencial revisado ofrece en la interacción social cotidiana. Por último, debería permitir registrar a una persona nueva en el
+propio dispositivo, sin reentrenar el modelo ni depender de un servidor, con un proceso que una
+persona con discapacidad visual pueda completar por su cuenta o con asistencia.
+
+\section{Marco teórico}
+
+El marco teórico sigue el orden en que opera el reconocimiento facial, desde encontrar el rostro en
+la imagen hasta decidir de quién es, y luego lo lleva al video de la cámara. Después trata lo que
+rodea a ese proceso en una aplicación asistiva, los datos biométricos y su consentimiento, la
+discapacidad visual y la interacción por voz y lector de pantalla, y las herramientas para desarrollar el
+aplicativo.
+
+\subsection{Reconocimiento facial}
+\label{sec:reconocimiento}
+
+El reconocimiento facial busca identificar o verificar a una persona a partir de imágenes o video
+de su rostro. Es la principal técnica biométrica para autenticar la identidad, con usos en el
+control de acceso, las finanzas y la seguridad pública \cite{li2024handbook}.
+
+Sus métodos cambiaron en las últimas décadas, como resume la Figura~\ref{fig:evolucion-rf}.
+Adjabi et al. \cite{adjabi2020past} los agrupan según cómo representan el rostro.
+
+\begin{itemize}
+  \item \textbf{Geométricos.} Miden distancias entre rasgos como los ojos, la nariz y la boca.
+  \item \textbf{Holísticos.} Representan el rostro completo con pocas dimensiones, como Eigenfaces
+    \cite{turk1991eigenfaces}.
+  \item \textbf{Textura local.} Describen por separado pequeñas regiones del rostro, como los
+    patrones binarios locales o LBP \cite{ahonen2006face}. Dos de los antecedentes revisados
+    todavía usan LBPH, una variante de LBP \cite{sarwar2021developing,aza2019face}.
+  \item \textbf{Aprendizaje profundo.} Aprenden la representación con redes neuronales entrenadas
+    sobre millones de rostros. Desde 2014 desplazaron a las demás familias por su ventaja en
+    exactitud \cite{li2024handbook}.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{rf-evolucion-adjabi.png}
+\caption[Evolución del reconocimiento facial]{Evolución del reconocimiento facial, de 1964 a
+2017. Tomada de \cite{adjabi2020past}.}
+\label{fig:evolucion-rf}
+\end{figure}
+
+Un sistema completo de reconocimiento facial encadena cuatro etapas, que muestra la
+Figura~\ref{fig:pipeline} \cite{li2024handbook}. El detector localiza el rostro en la imagen y la
+alineación lo lleva a una pose y una escala fijas. Luego el extractor lo convierte en un embedding,
+un vector de dimensión fija que condensa la identidad de la persona, y la decisión de identidad
+establece a quién pertenece.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{rf-pipeline-handbook.png}
+\caption[Pipeline de reconocimiento facial]{Pipeline de reconocimiento facial, de la imagen a la
+identidad. Tomada de \cite{li2024handbook}.}
+\label{fig:pipeline}
+\end{figure}
+
+Con ese pipeline se resuelven las tareas de la Tabla~\ref{tab:tareas}
+\cite{wang2021deepsurvey}. En todas, las personas conocidas se registran primero en una galería,
+que en una aplicación es su banco de datos de personas registradas, y cada rostro que llega para
+ser reconocido es una consulta.
+
+\begin{table}[htbp]
+\centering
+\estilotabla
+\caption[Verificación e identificación en conjunto cerrado y abierto]{Verificación e identificación en conjunto cerrado y abierto.}
+\label{tab:tareas}
+\begin{tabular}{|L{3.2cm}|L{4.0cm}|L{2.8cm}|L{3.4cm}|}
+\hline
+\textbf{Tarea} & \textbf{Pregunta que responde} & \textbf{Comparación} & \textbf{Respuestas
+posibles} \\
+\hline
+Verificación & ¿Esta persona es quien dice ser? & 1:1, contra una sola identidad & Misma persona o
+persona distinta \\
+\hline
+Identificación en conjunto cerrado & ¿Quién de la galería es? & 1:N, contra toda la galería &
+Siempre una identidad de la galería \\
+\hline
+Identificación en conjunto abierto & ¿Está en la galería y, si está, quién es? & 1:N, contra toda
+la galería & Una identidad de la galería o desconocido \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsubsection{Detección facial}
+\label{sec:deteccion}
+
+La detección encuentra el rostro dentro de la imagen completa y, generalmente, un pequeño conjunto
+de puntos de referencia sobre él. Los primeros detectores usaban características diseñadas a mano,
+como las de Haar. Con el aprendizaje profundo llegaron los detectores de varias etapas, como MTCNN, por
+Multi-task Cascaded Convolutional Networks \cite{zhang2016mtcnn}, que primero proponen zonas donde podría haber un rostro y luego las revisan
+en pasos sucesivos, lo que los hace más lentos. Los detectores de una etapa encuentran los rostros
+en una sola pasada de la red, y por eso son más rápidos \cite{li2024handbook}. La
+Tabla~\ref{tab:detectores} compara tres detectores de uso común.
+
+\begin{table}[htbp]
+\centering
+\estilotabla
+\caption[Tres detectores faciales, cómo funcionan y qué puntos entregan]{Tres detectores faciales,
+cómo funcionan y qué puntos de referencia entregan.}
+\label{tab:detectores}
+\begin{tabular}{|L{1.7cm}|L{4.1cm}|L{2.9cm}|L{2.4cm}|L{2.3cm}|}
+\hline
+\textbf{Detector} & \textbf{Cómo funciona} & \textbf{Puntos de referencia} & \textbf{Fortaleza} &
+\textbf{Limitación} \\
+\hline
+Haar Cascade \cite{viola2001rapid} & Clásico. Una cascada de clasificadores simples descarta rápido
+las regiones que claramente no son un rostro, y solo las que sobreviven pasan a etapas más
+costosas & Ninguno, solo la caja & Rápido sin aceleración dedicada & Diseñado para rostros
+frontales \\
+\hline
+BlazeFace \cite{bazarevsky2019blazeface} & Una etapa. Red convolucional ligera diseñada para la unidad de procesamiento gráfico (GPU)
+de un teléfono. Es la base del detector facial de MediaPipe, de Google & Seis. Centro de los ojos,
+orejas, punta de la nariz y centro de la boca & De 200 a más de 1000 cuadros por segundo en
+teléfonos de gama alta & Sus puntos no coinciden con los cinco de la alineación estándar \\
+\hline
+SCRFD \cite{guo2022scrfd} & Una etapa. Su nombre viene de Sample and Computation Redistribution
+for Face Detection. Genera más ejemplos de rostros pequeños durante el
+entrenamiento y reparte el cálculo entre las partes de la red mediante una búsqueda automática &
+Cinco. Ojos, punta de la nariz y comisuras de la boca & Preciso con rostros pequeños & Sus
+variantes más precisas exigen más cómputo \\
+\hline
+\end{tabular}
+\end{table}
+
+
+Un detector se evalúa comparando sus cajas con las anotadas a mano. Una detección cuenta como
+acierto si su intersección sobre la unión, o IoU, con la caja real supera un umbral, casi siempre
+0,5. Con esos aciertos se calculan la precisión, que es la proporción de detecciones que sí son
+rostros, y el recall, que es la proporción de rostros reales que el detector encuentra
+\cite{li2024handbook}. El F1, la media armónica de las dos, las resume en una sola cifra.
+
+\subsubsection{Alineación facial}
+
+El recorte que entrega el detector rara vez llega centrado y a la misma escala. Los extractores,
+en cambio, se entrenan con rostros normalizados a una pose fija. Por eso, antes de extraer el
+embedding, se corrige esa variación. La práctica habitual usa cinco puntos de referencia, los dos
+ojos, la punta de la nariz y las dos comisuras de la boca, y lleva el rostro a una imagen de 112
+por 112 píxeles mediante una transformación de similitud \cite{chen2018mobilefacenets}. La etapa
+de alineación de la Figura~\ref{fig:pipeline} muestra un rostro antes y después de esa corrección.
+
+Se usa una transformación de similitud, y no una afín completa, porque la similitud rota,
+escala y traslada, y así conserva las proporciones del rostro, mientras que una afín podría
+estirarlo o inclinarlo. Umeyama \cite{umeyama1991least} dio una fórmula directa, por mínimos cuadrados, para
+la rotación, la escala y la traslación que mejor llevan los puntos detectados en el rostro sobre
+los puntos de la plantilla.
+
+\subsubsection{Representación del rostro mediante embeddings}
+
+Una vez alineado, el rostro pasa por el extractor, una red neuronal convolucional que lo convierte
+en un embedding. La red apila capas de filtros aprendidos, y mientras las primeras detectan bordes
+y texturas, las últimas detectan rasgos propios de un rostro completo \cite{li2024handbook}. Dos
+capturas de la misma persona deben caer cerca en el espacio de los embeddings, y dos de personas
+distintas deben caer lejos, como muestra la Figura~\ref{fig:tsne}. Esa separación se sostiene
+mientras la iluminación, el ángulo o la expresión no saquen el embedding de una persona de su
+grupo.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.5\linewidth]{rf-tsne-bunda.png}
+\caption[Embeddings de diez personas proyectados a dos dimensiones]{Embeddings de diez personas
+proyectados a dos dimensiones. Cada color es una persona. Tomada de \cite{bunda2022subbyte}.}
+\label{fig:tsne}
+\end{figure}
+
+La forma en que se logra esa separación depende de la función de pérdida, que mide el error de la red y que
+el entrenamiento busca minimizar. Una de las más usadas en reconocimiento facial es
+ArcFace \cite{deng2019arcface}. Un clasificador convencional solo le exige a la red que acierte la
+identidad correcta. ArcFace le exige además que acierte con holgura, es decir, que el embedding
+quede claramente más cerca de su identidad que de cualquier otra. Esa holgura se llama margen
+angular, y produce grupos compactos y separados como los de la Figura~\ref{fig:tsne}. CosFace
+\cite{wang2018cosface} aplica la misma idea con una fórmula distinta.
+
+ArcFace mide la cercanía por el ángulo entre vectores. Por eso los embeddings se comparan con la
+distancia coseno, que depende solo de ese ángulo. Dos capturas de la misma persona forman un ángulo
+pequeño, y dos de personas distintas, uno grande.
+
+IResNet100, una de las redes usadas en el artículo de ArcFace, tiene cien capas y un modelo de unos
+249 MB \cite{li2024handbook}. Los extractores ligeros reducen ese tamaño y su cálculo,
+muchos de ellos con la convolución en profundidad, que procesa cada canal de la imagen por separado
+en lugar de combinarlos todos a la vez \cite{li2024handbook}. La Tabla~\ref{tab:extractores} resume
+algunos de ellos.
+
+\begin{table}[htbp]
+\centering
+\estilotabla
+\caption[Extractores de embeddings ligeros para teléfonos]{Extractores de embeddings ligeros para teléfonos.}
+\label{tab:extractores}
+\begin{tabular}{|L{2.3cm}|L{1.9cm}|L{5.1cm}|L{1.6cm}|L{2.4cm}|}
+\hline
+\textbf{Extractor} & \textbf{Red base} & \textbf{Cómo reduce el cálculo} & \textbf{Pérdida} &
+\textbf{Dimensión del embedding} \\
+\hline
+MobileFaceNet \cite{chen2018mobilefacenets} & MobileNetV2 & Usa bloques residuales de MobileNetV2 y
+reemplaza el promedio global de la última capa por una convolución global en profundidad, que
+aprende un peso distinto para cada posición del rostro & ArcFace & 128 en el artículo original,
+512 en InsightFace \\
+\hline
+EdgeFace-XS \cite{george2024edgeface} & EdgeNeXt & Combina convoluciones, que miran píxeles
+vecinos, con bloques de atención, que dan una visión global del rostro, y reemplaza cada capa
+lineal por dos matrices más pequeñas, llamadas LoRaLin & CosFace & 512 \\
+\hline
+GhostFaceNet V1 \cite{alansari2023ghostfacenets} & GhostNet & Calcula con convoluciones normales
+solo una parte de los mapas de características y obtiene el resto con transformaciones lineales
+baratas & ArcFace & 512 \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsubsection{Decisión de identidad}
+\label{sec:decision}
+
+La última etapa decide a quién pertenece un rostro, y para eso no se usa la clasificación con que
+se entrenó el extractor. Durante el entrenamiento, el extractor aprende a clasificar entre miles de
+identidades fijas, pero las personas que un usuario registre después no forman parte de esos datos
+y la capa de clasificación no tiene una clase para ellas. Por eso, al terminar el entrenamiento,
+esa capa se descarta y se conserva el extractor \cite{li2024handbook}.
+
+Con ese extractor, el reconocimiento ocurre en dos momentos. En el registro se toman una o varias
+capturas de la persona, se convierten en embeddings y se guardan en la galería junto con su
+nombre. En la consulta, cada rostro nuevo pasa por detección, alineación y extracción, y su
+embedding se compara contra los de la galería, casi siempre con la distancia coseno o la
+euclidiana. Sobre esa distancia se decide de varias formas \cite{wang2021deepsurvey}.
+
+\begin{itemize}
+  \item \textbf{Umbral sobre la distancia.} Si la distancia entre dos embeddings no supera un
+    umbral, se consideran de la misma persona. Es el método habitual en verificación.
+  \item \textbf{Vecino más cercano.} La consulta toma la identidad del embedding más parecido de la
+    galería, o la que más se repite entre los $k$ más parecidos en su variante k-NN
+    \cite{li2024handbook}. Es el método habitual en identificación.
+  \item \textbf{Clasificadores entrenados sobre los embeddings.} Un clasificador, como una máquina
+    de soporte vectorial (SVM), aprende a separar las identidades de la galería. Como su conjunto
+    de clases es fijo, hay que volver a entrenarlo cada vez que se agrega una persona, algo que no
+    ocurre al decidir por distancia.
+\end{itemize}
+
+Cuando cada persona tiene varias capturas, hay dos formas de compararla con la consulta
+\cite{wang2021deepsurvey}. La primera compara contra cada captura y combina los puntajes, por
+ejemplo con el máximo o el promedio. La segunda promedia primero los embeddings de la persona en
+uno solo, llamado prototipo, y compara solo contra él.
+
+Si la persona frente a la cámara no está registrada, el vecino más cercano igual devuelve a
+alguien. Scheirer et al. \cite{scheirer2013toward} formalizaron este problema, el de un sistema de
+conjunto abierto, en el sentido de la Tabla~\ref{tab:tareas}, que debe separar bien a las
+identidades que conoce y además rechazar lo que cae fuera de ellas. Para lograrlo se combinan los
+dos primeros métodos. El sistema busca el embedding más cercano en la galería y, si su distancia
+supera el umbral, declara al rostro desconocido en lugar de asignarlo a alguien. Con un umbral de
+distancia alto el sistema acepta a más desconocidos como si fueran alguien registrado, y con uno
+bajo deja sin reconocer a más personas registradas.
+
+% Sin cita a pedido del autor. Si un jurado pregunta, es la prueba de razón de Lowe (SIFT, IJCV 2004):
+% exigir (d2 - d1)/d2 >= m equivale a d1/d2 <= 1 - m.
+El umbral no resuelve un caso, el de dos personas registradas que se parecen. Una consulta puede
+quedar por debajo del umbral frente a las dos, y entonces el vecino más cercano gana por una
+diferencia pequeña.
+Para no dar un nombre en esa situación, se puede exigir además un margen, es decir, que la distancia
+a la persona más cercana sea claramente menor que la distancia a la segunda.
+
+\subsubsection{Métricas y bases de datos de evaluación}
+\label{sec:bases-datos}
+
+La Tabla~\ref{tab:antecedentes} reporta la exactitud de cada trabajo en una sola cifra, pero esa
+cifra no siempre mide lo mismo de un trabajo a otro. En verificación, la exactitud es la proporción
+de pares bien clasificados como de la misma persona o de personas distintas. En reconocimiento facial se usan métricas que
+separan los dos resultados posibles de un sistema, acertar con quien sí es y equivocarse con quien
+no es. La Tabla~\ref{tab:metricas} las resume para las dos tareas que importan en este trabajo
+\cite{wang2021deepsurvey,grother2019frvtidentification}.
+
+\begin{table}[htbp]
+\centering
+\estilotabla
+\caption[Métricas de verificación e identificación en conjunto abierto]{Métricas de verificación
+e identificación en conjunto abierto.}
+\label{tab:metricas}
+\begin{tabular}{|L{3.0cm}|L{5.5cm}|L{5.5cm}|}
+\hline
+\textbf{Tarea} & \textbf{Acierto} & \textbf{Error} \\
+\hline
+Verificación & \textbf{TAR}, tasa de aceptación verdadera. De cada cien comparaciones de la misma
+persona, cuántas acepta. & \textbf{FAR}, tasa de falsa aceptación. De cada cien comparaciones entre
+personas distintas, cuántas acepta por error. \\
+\hline
+Identificación en conjunto abierto & \textbf{TPIR}, tasa de identificación verdadera positiva. De
+cada cien búsquedas de personas registradas, cuántas encuentran a la persona correcta. &
+\textbf{FPIR}, tasa de identificación falsamente positiva. De cada cien búsquedas de personas no
+registradas, cuántas asigna por error a alguien de la galería. \\
+\hline
+\end{tabular}
+\end{table}
+
+Como el umbral reparte el error entre los dos lados, una sola de las dos tasas no basta, y lo
+habitual es fijar cuánto error se tolera y medir el acierto en ese punto. Por ejemplo, se ajusta el
+umbral hasta que el sistema acepte por error una de cada mil comparaciones entre personas
+distintas, un FAR de 0,1\,\%, y se reporta la TAR que logra con ese umbral
+\cite{wang2021deepsurvey}. Así dos sistemas quedan comparados con el mismo nivel de error.
+En identificación se reporta, del mismo modo, la TPIR a una FPIR fija
+\cite{grother2019frvtidentification,li2024handbook}. A la TPIR la acompaña la FNIR, que cuenta, de
+cada cien búsquedas de personas registradas, cuántas quedan como desconocidas.
+
+Estas tasas se calculan sobre bases de datos públicas, para que los resultados de distintos
+trabajos se puedan comparar. La Tabla~\ref{tab:bases-datos} resume las de uso más común. La
+Figura~\ref{fig:bases-ejemplos} muestra ejemplos de cuatro de ellas, con una fotografía de cada
+grupo de FairFace en la fila de abajo.
+
+\begin{table}[htbp]
+\centering
+\estilotabla
+\caption[Bases de datos para evaluar reconocimiento facial]{Bases de datos para evaluar
+reconocimiento facial.}
+\label{tab:bases-datos}
+\begin{tabular}{|L{3.0cm}|L{5.2cm}|L{5.8cm}|}
+\hline
+\textbf{Base de datos} & \textbf{Qué contiene} & \textbf{Para qué se usa} \\
+\hline
+WIDER FACE \cite{yang2016widerface} & Unas 32 mil imágenes de escenas con casi 400 mil rostros
+anotados, de muchos tamaños, poses y oclusiones & Detección. \\
+\hline
+LFW \cite{huang2007lfw} & Más de trece mil fotografías de rostros tomadas de noticias en
+INTERNET & Verificación. Es la cifra que reportan casi todos los modelos ligeros. \\
+\hline
+CFP-FP \cite{sengupta2016cfpfp} & Pares de un mismo rostro de frente y de perfil & Verificación
+con cambios de pose, que LFW casi no tiene. \\
+\hline
+FairFace \cite{karkkainen2021fairface} & Más de cien mil rostros sin etiqueta de identidad,
+balanceados entre siete grupos, entre ellos el latino o hispano & Comparar el desempeño entre
+grupos. \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{lab-bases-ejemplos.pdf}
+\caption[Ejemplos de las bases de datos]{Ejemplos de las bases de datos. Imágenes tomadas de WIDER
+FACE \cite{yang2016widerface}, LFW \cite{huang2007lfw}, CFP-FP \cite{sengupta2016cfpfp} y
+FairFace \cite{karkkainen2021fairface}.}
+\label{fig:bases-ejemplos}
+\end{figure}
+
+LFW es la base más citada, pero sus rostros son sobre todo de figuras públicas, cerca del 70\,\% de
+personas caucásicas \cite{wang2019rfw}, y los modelos actuales ya superan en ella el 99\,\%. Por eso
+una cifra alta en LFW no garantiza el mismo desempeño con capturas reales.
+
+El desempeño tampoco es parejo entre grupos de personas. En RFW, por Racial Faces in the Wild, los
+errores con rostros africanos son cerca del doble que con rostros caucásicos \cite{wang2019rfw}.
+RFW tiene cuatro grupos y ninguno latino, mientras que FairFace sí lo incluye entre sus siete
+grupos \cite{karkkainen2021fairface}.
+
+\subsection{Reconocimiento sobre video}
+\label{sec:video}
+
+Una aplicación que avisa quién está presente no trabaja con fotografías aisladas, sino con el video
+de la cámara. Frente a una fotografía, el video trae más datos por procesar y más variaciones entre
+cuadros, como el desenfoque por movimiento, la baja calidad de imagen, la oclusión o los cambios
+de escena. Además exige dos tareas adicionales, reconocer que los rostros de varios cuadros pertenecen a
+la misma persona y combinar la información de esos cuadros en una sola decisión
+\cite{nanduri2024video}.
+
+\subsubsection{Calidad de la captura}
+\label{sec:calidad-captura}
+
+En un entorno sin control, la imagen de un rostro cambia con la iluminación, el ángulo, la
+distancia y el movimiento, y los rostros aparecen con poca luz, desenfocados, ocluidos o en poses
+difíciles \cite{li2024handbook}.
+
+Esas condiciones afectan también al extractor. Shi y Jain \cite{shi2024uncertainty} degradaron
+imágenes de LFW con desenfoque gaussiano, oclusión y ruido, y midieron la similitud coseno a medida
+que aumentaba la degradación. La similitud entre una imagen y su versión degradada cayó hacia cero,
+mientras que la de imágenes degradadas de personas distintas subió hacia uno. En otras palabras, el
+modelo se equivocaba con más seguridad cuanto peor era la imagen. De esto se derivan los errores
+típicos de una captura mala, aceptar como la misma persona a dos fotografías malas de personas distintas y
+rechazar a la misma persona cuando una fotografía es buena y la otra mala. Por eso conviene
+descartar las capturas de baja calidad antes de reconocer.
+
+El propio puntaje del detector es un indicador útil de la calidad de un rostro
+\cite{nanduri2024video}. Algunos detectores móviles entregan además los ángulos de la cabeza y la
+probabilidad de que cada ojo esté abierto \cite{mlkitface}, datos que informan sobre la postura y el
+parpadeo. La nitidez se estima con operadores basados en el laplaciano, que miden cuántos bordes
+tiene la imagen, como la varianza del laplaciano \cite{pertuz2013focus}. Una imagen borrosa tiene
+pocos bordes y esa varianza es baja.
+
+\subsubsection{Seguimiento entre cuadros}
+
+Para decidir con varios cuadros, primero hay que saber cuáles rostros pertenecen a la misma
+persona. Esa tarea se llama asociación, y si agrupa rostros de identidades distintas, el
+reconocimiento empeora. Cuando la cámara no cambia de escena, lo habitual es un seguidor que enlaza
+las detecciones de cuadros consecutivos en trayectorias \cite{nanduri2024video}. Algunos detectores
+móviles ya entregan un identificador que sigue al mismo rostro entre cuadros \cite{mlkitface}.
+
+\subsubsection{Estabilidad de la decisión}
+
+Con los rostros de una persona agrupados, la decisión puede apoyarse en varios cuadros en vez de
+uno. La forma más directa es decidir en cada cuadro y combinar los resultados, casi siempre por
+mayoría de votos \cite{nanduri2024video}.
+
+La otra forma es combinar primero los embeddings en una sola representación. La más simple es su
+promedio, la misma idea del prototipo de la Sección~\ref{sec:decision}. Pero el promedio trata
+igual a todos los cuadros, y los de mala calidad arrastran el resultado. Por eso se pondera cada
+cuadro según su calidad, por ejemplo con el puntaje del detector \cite{nanduri2024video}. Otra
+opción es descartar antes los cuadros atípicos, los que quedan lejos del resto. Para
+encontrarlos conviene medir la dispersión con la mediana y la desviación absoluta respecto a ella, y
+no con la media y la desviación estándar, que los mismos valores atípicos distorsionan
+\cite{leys2013outliers}.
+
+\subsection{Normativa y consentimiento de datos biométricos}
+\label{sec:datos-biometricos}
+
+A diferencia de una contraseña, un rostro filtrado no se puede reemplazar. Por eso la Ley 1581 de
+2012 \cite{colombia2012ley1581} clasifica los datos biométricos como sensibles en su artículo 5 y,
+en su artículo 6, exige para su tratamiento una autorización explícita del titular. El Decreto 1377
+de 2013 \cite{colombia2013decreto1377}, hoy compilado en el Decreto Único Reglamentario 1074 de
+2015, añade que el titular no está obligado a darla y que ninguna actividad puede condicionarse a
+que la entregue.
+
+La ley tiene un límite de alcance, porque su artículo 2 excluye las bases de datos
+mantenidas en un ámbito exclusivamente personal o doméstico. Una persona con discapacidad visual que guarda en su propio teléfono los rostros
+de sus conocidos, sin que esos datos salgan del dispositivo, podría quedar cubierta por esa
+excepción. Aun así, si se pide el consentimiento de cada persona registrada, el sistema ya cumple
+el requisito de autorización en caso de que su uso deje de ser doméstico.
+
+En una aplicación de reconocimiento asistivo, el consentimiento se da en el registro, cuando la
+persona con discapacidad visual, sola o con su acompañante, agrega a un conocido a la galería. Si se adopta la norma como
+referencia, ese consentimiento debe cumplir con lo siguiente.
+
+\begin{itemize}
+  \item \textbf{Previo, expreso e informado.} Es la definición de autorización de la Ley 1581, en su
+    artículo 3. Antes de la captura, la persona que se registra debe saber para qué se usará su
+    rostro y aceptarlo de forma explícita.
+  \item \textbf{Escrito, oral o por una conducta inequívoca.} El Decreto 1377, en su artículo 7,
+    admite esas tres formas y aclara que el silencio nunca equivale a una autorización. La forma
+    oral encaja con un registro guiado por voz.
+  \item \textbf{Revocable.} La Ley 1581, en su artículo 8, permite al titular revocar la
+    autorización y pedir que se supriman sus datos, es decir, que lo borren de la galería.
+\end{itemize}
+
+El consentimiento cubre a quien se registra, pero la cámara también capta a otras personas. A los
+propios usuarios de aplicaciones asistivas con cámara les preocupa revelar, sin darse cuenta,
+información de otras personas que queda en sus imágenes \cite{akter2020uncomfortable}. La
+Tabla~\ref{tab:datos-biometricos} resume qué datos aparecen en una aplicación de reconocimiento
+asistivo y cómo tratarlos.
+
+\begin{table}[htbp]
+\centering
+\estilotabla
+\caption[Qué datos biométricos se guardan y cuáles no en una aplicación asistiva]{Qué datos biométricos se guardan y cuáles no en una aplicación asistiva.}
+\label{tab:datos-biometricos}
+\begin{tabular}{|L{3.2cm}|L{3.8cm}|L{6.6cm}|}
+\hline
+\textbf{Dato} & \textbf{Tratamiento} & \textbf{Razón} \\
+\hline
+Embeddings de las personas registradas & Se guardan, con la autorización de cada persona & Siguen
+siendo datos biométricos, porque a partir de ellos se pueden reconstruir rostros reconocibles
+\cite{mai2019reconstruction}. \\
+\hline
+Fotografías tomadas en el registro & Se pueden descartar después de extraer el embedding & El
+reconocimiento solo necesita el embedding, y la fotografía aumenta la exposición si el teléfono se
+pierde o se comparte. \\
+\hline
+Rostros de terceros no registrados & Se procesan al vuelo y no se guardan & La Ley 1581 llama
+tratamiento también al uso de un dato, así que no guardarlos reduce la exposición, pero no los saca
+de la norma. \\
+\hline
+\end{tabular}
+\end{table}
+
+Procesar y guardar todo en el teléfono reduce la exposición, porque ningún rostro viaja a un
+servidor externo. Aun así, ninguno de los antecedentes describe cómo obtiene el consentimiento de
+las personas que registra, ni siquiera los que procesan los rostros en el dispositivo.
+
+\subsection{Discapacidad visual e interacción no visual}
+\label{sec:discapacidad}
+
+El aplicativo está pensado sobre todo para personas con ceguera o con deficiencia visual grave
+\cite{oms2020informe}, que usan el teléfono empleando herramientas de asistencia como TalkBack y a
+menudo cuentan con el apoyo de un acompañante. La Convención sobre los Derechos de las Personas con
+Discapacidad, aprobada en Colombia por la Ley 1346 de 2009 \cite{colombia2009ley1346}, reconoce que
+la discapacidad resulta de la interacción entre las personas con deficiencias y las barreras del
+entorno que evitan su participación plena en la sociedad. La Ley Estatutaria 1618 de 2013
+\cite{colombia2013ley1618} establece las disposiciones para garantizar en el país el pleno
+ejercicio de esos derechos. Desde esa definición, no saber quién está presente es una barrera de
+información, porque el entorno comunica por la vista quién se acerca o quién habla.
+
+% La subsubsección "Ceguera y baja visión" salió el 2026-11-04. Su título prometía las categorías
+% de la OMS (tabla oculta abajo) y la idea de Klauke sobre las señales sociales ya está en el Cap. 1.
+
+% Tabla de categorías de la OMS oculta el 2026-11-02: las categorías no se usan en el resto del libro.
+% Cambiar \iffalse por \iftrue para volver a mostrarla (y citarla en el párrafo anterior).
+\iffalse
+\begin{table}[htbp]
+\centering
+\estilotabla
+\caption[Categorías de deficiencia visual según la OMS]{Categorías de deficiencia visual según la OMS \cite{oms2020informe}.}
+\label{tab:oms-vision}
+\begin{tabular}{|L{4.0cm}|L{3.4cm}|L{3.4cm}|}
+\hline
+\textbf{Categoría} & \textbf{Agudeza peor que} & \textbf{Agudeza igual o mejor que} \\
+\hline
+Deficiencia visual leve & 6/12 & 6/18 \\
+\hline
+Deficiencia visual moderada & 6/18 & 6/60 \\
+\hline
+Deficiencia visual grave & 6/60 & 3/60 \\
+\hline
+Ceguera & 3/60 & -- \\
+\hline
+\end{tabular}
+\end{table}
+\fi
+
+\subsubsection{El acompañante como asistente}
+
+El apoyo de familiares, cuidadores y acompañantes es parte de cómo muchas personas con discapacidad
+visual acceden a la tecnología. En Colombia, el Instituto Nacional para Ciegos formó entre 2015 y
+2016 a 4.393 docentes, cuidadores y familiares como multiplicadores para ayudar a personas con
+discapacidad visual con la tecnología \cite{inci2016brecha}.
+
+En el reconocimiento facial asistivo, ese apoyo tiene un lugar natural en el registro. En
+VisioFace, son familiares o amigos quienes escanean los rostros \cite{uppin2023visioface}. Be My
+Eyes \cite{bemyeyes} lleva la misma idea a distancia, al conectar al usuario con una persona vidente
+por videollamada.
+
+En una aplicación de reconocimiento asistivo, el acompañante cumple el papel de asistente guía, no
+de usuario principal.
+
+\begin{itemize}
+  \item \textbf{Configurar.} Ayuda a instalar la aplicación y a dejarla lista para usarse.
+  \item \textbf{Registrar.} Puede encuadrar y tomar las capturas de las personas conocidas. La
+    decisión de a quién registrar es del usuario y el consentimiento lo da la persona registrada
+    (Sección~\ref{sec:datos-biometricos}).
+  \item \textbf{Acompañar el uso.} Está pendiente de cómo funciona la aplicación en el día a día y
+    ayuda a resolver los problemas que aparezcan.
+\end{itemize}
+
+DimeQuién se diferencia de los dos en el papel que le da al acompañante. En VisioFace el registro
+depende de que familiares o amigos escaneen los rostros, y el sistema opera en conjunto cerrado,
+sin avisar cuando la persona frente a la cámara no está registrada \cite{uppin2023visioface}. Be My
+Eyes depende de que un voluntario esté disponible y de una conexión a INTERNET. En DimeQuién el
+registro ocurre en el propio teléfono, sin conexión y guiado por audio, así que el usuario puede
+hacerlo con su acompañante o por su cuenta, y el aplicativo avisa cuando la persona es
+desconocida.
+
+\subsubsection{Interacción por voz y lector de pantalla}
+\label{sec:interaccion}
+
+Una persona con discapacidad visual usa el teléfono a través del lector de pantalla. En Android es TalkBack, que
+describe en voz alta lo que el usuario toca y le permite navegar la interfaz con gestos
+\cite{talkback}. Además del lector, una aplicación asistiva puede escuchar y hablar por sí misma.
+
+Para escuchar, necesita convertir el habla en texto, lo que se conoce como reconocimiento de voz o
+STT, por sus siglas en inglés. En Android lo ofrece la clase SpeechRecognizer. Desde Android 12, una
+aplicación puede pedir un reconocedor que funcione dentro del dispositivo, sin conexión, si el
+teléfono tiene un motor local disponible \cite{androidspeech}. Otra opción son las bibliotecas que
+traen su propio modelo de reconocimiento dentro de la aplicación, como Vosk \cite{vosk}, que
+funcionan sin conexión aunque el teléfono no tenga ese motor.
+
+Ese reconocimiento se usa de dos maneras. Con comandos, el usuario dice palabras cortas de un
+vocabulario conocido, como sí, no o cancelar, para confirmar o iniciar una acción sin buscar un
+botón, y como las opciones son pocas se distinguen con facilidad. Con dictado, en cambio, dice texto
+libre, como el nombre de la persona que se registra. Ese texto puede ser cualquier palabra, incluso
+un nombre poco común, así que conviene repetir en voz alta lo que se entendió para que el usuario
+lo confirme.
+
+Para hablar, la aplicación usa el motor de síntesis de voz, o TTS, que convierte un texto en habla
+\cite{androidtts}. El motor permite ajustar la velocidad del habla y decidir si un mensaje nuevo
+espera a que termine el anterior o lo reemplaza de inmediato, algo útil cuando una noticia deja sin
+valor a la anterior, por ejemplo si la persona anunciada ya se fue. Además, cada voz
+indica si necesita conexión, y una aplicación que funciona sin INTERNET debe escoger una que no la
+necesite.
+
+Si la aplicación habla por su cuenta mientras TalkBack lee la pantalla, el usuario escucha dos
+voces superpuestas y no entiende ninguna. Las pautas WCAG 2.2 \cite{wcag22} piden que, si un audio
+suena de forma automática por más de tres segundos, exista un mecanismo para pausarlo o detenerlo,
+o para controlar su volumen aparte del volumen del sistema.
+
+Android evita ese choque con las regiones vivas \cite{androidliveregion}. La aplicación marca el
+elemento de la interfaz que cambia, y TalkBack lo anuncia dentro de su propia lectura, esperando a
+que termine o interrumpiéndola según se configure. Para avisos que no necesitan palabras, la
+vibración es una alternativa que no interfiere con el lector.
+
+\subsection{Herramientas para el desarrollo del aplicativo}
+\label{sec:desarrollo}
+
+El aplicativo se construye para Android y el trabajo se organiza con Scrum.
+
+\subsubsection{Android}
+
+Cada versión de Android expone un nivel de API, un número que identifica qué funciones ofrece a las
+aplicaciones. El nivel mínimo que declara una aplicación define el teléfono más antiguo donde puede
+instalarse. Subirlo da acceso a funciones nuevas, como el reconocimiento de voz dentro del
+dispositivo desde Android 12 \cite{androidspeech}, a cambio de dejar por fuera a los teléfonos más
+viejos.
+
+El acceso a recursos sensibles está controlado. Los permisos más delicados, como la cámara o el
+micrófono, se piden al usuario en tiempo de ejecución, y el usuario puede negarlos
+\cite{androidpermisos}. Si una aplicación ni siquiera declara el permiso de INTERNET, el sistema no
+le deja abrir conexiones de red, aunque esa restricción no cubre todos los casos.
+
+\begin{itemize}
+  \item \textbf{Bibliotecas.} Algunas agregan ese permiso al fusionar su manifiesto con el de la
+    aplicación, así que hay que revisar el manifiesto final \cite{androidmanifestmerge}.
+  \item \textbf{Otras aplicaciones.} La aplicación todavía puede entregar datos a otra que sí tenga
+    red, por ejemplo al compartir un archivo.
+  \item \textbf{Servicios de Google.} Un modelo descargado a través de Google Play Services llega por
+    la conexión de ese servicio, no por la de la aplicación.
+\end{itemize}
+
+Sobre esa base, una aplicación de visión por computador se apoya en las bibliotecas que resume la
+Tabla~\ref{tab:bibliotecas-android}.
+
+\begin{table}[htbp]
+\centering
+\estilotabla
+\caption[Bibliotecas Android para una aplicación de visión por computador]{Bibliotecas Android para una aplicación de visión por computador.}
+\label{tab:bibliotecas-android}
+\begin{tabular}{|L{2.4cm}|L{11.8cm}|}
+\hline
+\textbf{Biblioteca} & \textbf{Qué resuelve} \\
+\hline
+CameraX \cite{androidcamerax} & Simplifica el acceso a la cámara y entrega los cuadros de video
+listos para analizarlos en tiempo real. \\
+\hline
+Room \cite{androidroom} & Capa sobre SQLite, la base de datos local de Android, que verifica las
+consultas al compilar. \\
+\hline
+ML Kit \cite{mlkitface} & Modelos de Google que se ejecutan en el dispositivo. Su detector facial
+entrega la caja del rostro, puntos de referencia, ángulos de la cabeza, probabilidad de ojos
+abiertos y un identificador que sigue al mismo rostro entre cuadros. \\
+\hline
+TensorFlow Lite (LiteRT) \cite{litert2024} & Ejecuta modelos \texttt{.tflite} en el teléfono y
+puede delegar parte del cálculo en la GPU. En 2024 Google lo renombró LiteRT, con el mismo formato
+de modelos. \\
+\hline
+OpenCV \cite{bradski2000opencv} & Biblioteca de visión por computador de código abierto. Incluye la
+estimación de la transformación de similitud que requiere la alineación facial. \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsubsection{Metodología Scrum}
+
+Scrum es un marco de trabajo ágil para desarrollar productos en ciclos cortos
+\cite{schwaber2020scrum}. A diferencia de las metodologías tradicionales, como la de cascada, que
+fijan los requerimientos al inicio, Scrum divide el proyecto en sprints de un mes o menos. Al final
+de cada uno se obtiene una versión utilizable del producto, se revisa y se ajusta el plan del
+siguiente. La Figura~\ref{fig:scrum} muestra ese ciclo.
+
+% La tabla de roles, artefactos y eventos se cambió por prosa que narra un sprint (como Chávez y
+% Laboratorio remoto). La versión con tabla está en
+% respaldos/respaldo_2026-10-29_proceso_requerimientos/2.2.5.2_scrum_con_tabla.tex.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\linewidth]{scrum-proceso.jpg}
+\caption[Proceso de Scrum]{Proceso de Scrum. Tomada de \cite{ausum2026scrum}.}
+\label{fig:scrum}
+\end{figure}
+
+Todo lo que necesita el producto se reúne en el Product Backlog, una lista ordenada que mantiene el
+Product Owner, el rol que decide qué se construye y en qué orden. Cada sprint empieza con una
+planificación, en la que se escogen los elementos de esa lista que se harán y se arma con ellos el
+Sprint Backlog. Durante el sprint, los Developers construyen esos elementos y revisan su avance en
+una reunión diaria corta. Al final, una revisión muestra el incremento, es decir, la versión
+utilizable del producto, y una retrospectiva evalúa la forma de trabajar para mejorar el siguiente
+sprint. El Scrum Master vela por que el equipo siga ese ciclo \cite{schwaber2020scrum}.
+
+Los elementos del Product Backlog suelen escribirse como historias de usuario. Una historia
+describe una función desde el punto de vista de quien la usa, con la forma ``Como [tipo de usuario]
+quiero [una acción] para [un beneficio]'', y se acompaña de criterios de aceptación que indican
+cuándo está terminada \cite{cohn2004user}. Una historia demasiado grande para caber en un sprint se
+llama épica y se divide en historias más pequeñas \cite{cohn2004user}. El avance se sigue en un
+tablero, donde cada historia pasa por columnas como pendiente, en curso y terminada.
+
+\section{Observaciones finales}
+\label{sec:cap2-observaciones}
+
+Al leer juntas las secciones del marco teórico aparecen consecuencias concretas para el diseño.
+
+Con un extractor ya entrenado, el umbral no elimina los errores, los reparte entre las personas
+registradas que quedan sin reconocer y los nombres equivocados. Para una persona con discapacidad visual los dos errores no se perciben igual. Si el aplicativo anuncia como
+desconocido a un conocido, la persona puede preguntarle quién es. Si anuncia a alguien con un
+nombre que no es el suyo, sea un desconocido o un conocido confundido con otro, no tiene ninguna
+señal para sospechar del error. En consecuencia, el umbral debe ser exigente. Esa exigencia tiene un límite,
+porque un aplicativo que con frecuencia deja sin reconocer a personas registradas también pierde la
+confianza del usuario.
+
+En cambio, mejorar las capturas reduce los dos errores a la vez, y la fotografía a ciegas hace
+frecuentes las imágenes borrosas, mal encuadradas u ocluidas. En la consulta, conviene decidir con
+varios cuadros de la misma persona y no con uno aislado. En el registro la exigencia es mayor,
+porque una captura mala queda guardada y participa en todas las consultas posteriores de esa
+persona. Por eso conviene validar la postura,
+el parpadeo y la nitidez de cada captura antes de guardarla.
+
+El registro es también el punto donde más secciones del capítulo se cruzan. En él se obtiene el consentimiento, que puede darse de forma oral. También se dicta el
+nombre de la persona y se repite para confirmarlo, el acompañante puede encuadrar las capturas y
+los avisos de voz deben convivir con TalkBack. Así, el registro debe diseñarse como un protocolo
+guiado por audio que conduzca cada uno de esos pasos.

@@ -1,0 +1,6 @@
+   tabla_busquedas.tex
+   tabla_detectores.tex
+   tabla_extractores.tex
+   tabla_integracion.tex
+   tabla_origen.tex
+Tablas del libro en C:\Users\diego\Documents\trabajo de grado\Laboratorio reconocimiento facial\final\tablas\libro y en C:\Users\diego\Documents\trabajo de grado\libro\tablas

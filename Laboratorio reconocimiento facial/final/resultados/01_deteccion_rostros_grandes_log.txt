@@ -1,0 +1,4 @@
+{'detector': 'SCRFD-500M', 'ap_rostros_>=10%': 0.9282886355822817, 'n_rostros_>=10%': 1724, 'ap_rostros_>=20%': 0.9166723726630421, 'n_rostros_>=20%': 524}
+{'detector': 'BlazeFace short-range', 'ap_rostros_>=10%': 0.6432703507761358, 'n_rostros_>=10%': 1724, 'ap_rostros_>=20%': 0.8842984657535556, 'n_rostros_>=20%': 524}
+{'detector': 'BlazeFace full-range', 'ap_rostros_>=10%': 0.7085318511143611, 'n_rostros_>=10%': 1724, 'ap_rostros_>=20%': 0.7073366507409863, 'n_rostros_>=20%': 524}
+{'detector': 'Haar Cascade', 'ap_rostros_>=10%': 0.45227861047686685, 'n_rostros_>=10%': 1724, 'ap_rostros_>=20%': 0.4072313107256561, 'n_rostros_>=20%': 524}

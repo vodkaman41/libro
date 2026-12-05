@@ -1,0 +1,25 @@
+\begin{table}[htbp]
+\centering
+\estilotabla
+\caption[Modelos candidatos]{Modelos candidatos.}
+\label{tab:lab-modelos}
+\begin{tabular}{|L{3.2cm}|L{1.6cm}|L{1.8cm}|L{1.4cm}|L{5.3cm}|}
+\hline
+\textbf{Modelo} & \textbf{Etapa} & \textbf{Parámetros} & \textbf{Tamaño} & \textbf{Datos de entrenamiento} \\
+\hline
+SCRFD \cite{guo2022scrfd} & Detección & 0,63\,M & 2,4 MB & WIDER FACE \cite{yang2016widerface} \\
+\hline
+BlazeFace, corto alcance \cite{bazarevsky2019blazeface} & Detección & 0,10\,M & 0,2 MB & No publicados \\
+\hline
+BlazeFace, largo alcance & Detección & 0,51\,M & 1,0 MB & No publicados \\
+\hline
+Haar Cascade \cite{viola2001rapid} & Detección & No aplica, cascada de clasificadores & 0,9 MB & No publicados, rostros frontales \\
+\hline
+MobileFaceNet \cite{chen2018mobilefacenets} & Extracción & 3,40\,M & 13,0 MB & WebFace600K, tomado de WebFace260M \cite{zhu2021webface260m} \\
+\hline
+EdgeFace-XS \cite{george2024edgeface} & Extracción & 1,77\,M & 7,0 MB & WebFace4M y WebFace12M, tomados de WebFace260M \\
+\hline
+GhostFaceNet V1 \cite{alansari2023ghostfacenets} & Extracción & 4,09\,M & 8,1 MB & MS1MV3, derivado de MS-Celeb-1M \cite{guo2016msceleb1m} \\
+\hline
+\end{tabular}
+\end{table}

@@ -1,0 +1,6 @@
+2026-11-25T00:29:19-05:00 APK de depuración instalado (du -k del directorio del paquete, incluye oat): 83563 KB
+Datos de la app: 61053 KB = base de datos 2008 KB + modelo Vosk 59005 KB + otros
+Base con: 29 personas, 3931 filas de log, 3243 rechazos
+Archivo APK compilado: 85464810 bytes
+Referencia 4.2 con 0 personas: APK 81,5 MB, datos 58,2 MB (otra compilación)
+Cada persona ocupa ~2 KB en la base (embedding de 2048 B + nombre + fecha).

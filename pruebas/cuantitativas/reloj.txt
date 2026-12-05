@@ -1,0 +1,8 @@
+2026-11-24T22:20:59-05:00 desfase_tel_menos_pc_ms=-790 ida_vuelta_ms=137
+2026-11-24T22:20:59-05:00 desfase_tel_menos_pc_ms=-791 ida_vuelta_ms=136
+2026-11-24T22:20:59-05:00 desfase_tel_menos_pc_ms=-790 ida_vuelta_ms=137
+2026-11-24T22:28:10-05:00 desfase_tel_menos_pc_ms=-785 ida_vuelta_ms=198
+2026-11-24T22:30:08-05:00 desfase_tel_menos_pc_ms=-819 ida_vuelta_ms=129
+2026-11-24T23:10:13-05:00 desfase_tel_menos_pc_ms=-943 ida_vuelta_ms=162
+2026-11-24T23:46:46-05:00 desfase_tel_menos_pc_ms=-1058 ida_vuelta_ms=176
+2026-11-25T00:19:55-05:00 desfase_tel_menos_pc_ms=-1148 ida_vuelta_ms=196

@@ -1,0 +1,114 @@
+[
+  {
+    "protocolo": "LFW",
+    "detector": "landmarker_punta",
+    "extractor": "TFLite fp16 RGB",
+    "pares": 6000,
+    "imagenes": 7701,
+    "imagenes_sin_rostro": 4,
+    "pares_con_fallo_deteccion": 4,
+    "exactitud_10f": 0.9878333333333333,
+    "exactitud_10f_std": 0.0037305048809332334,
+    "umbral_10f": 0.7777799963951111,
+    "eer": 0.017499999999999988,
+    "umbral_eer": 0.8503113389015198,
+    "auc": 0.9920581111111111,
+    "tar@far=0.001": 0.978,
+    "umbral@far=0.001": 0.7599416375160217,
+    "tar@far=0.001_ic95": [
+      0.9681926271457164,
+      0.9830240023510662
+    ],
+    "tar@far=0.01": 0.9803333333333333,
+    "umbral@far=0.01": 0.8243429064750671,
+    "tar@far=0.01_ic95": [
+      0.9754527746237918,
+      0.9859265064255581
+    ],
+    "nariz": "punta"
+  },
+  {
+    "protocolo": "CFP-FP",
+    "detector": "landmarker_punta",
+    "extractor": "TFLite fp16 RGB",
+    "pares": 7000,
+    "imagenes": 5901,
+    "imagenes_sin_rostro": 413,
+    "pares_con_fallo_deteccion": 1485,
+    "exactitud_10f": 0.8801428571428571,
+    "exactitud_10f_std": 0.01865311704542178,
+    "umbral_10f": 0.8242000341415405,
+    "eer": 0.17214285714285713,
+    "umbral_eer": 0.9296641945838928,
+    "auc": 0.9056280408163266,
+    "tar@far=0.001": 0.74,
+    "umbral@far=0.001": 0.7673394680023193,
+    "tar@far=0.001_ic95": [
+      0.7131040403332867,
+      0.7608629911848199
+    ],
+    "tar@far=0.01": 0.7714285714285715,
+    "umbral@far=0.01": 0.8308370113372803,
+    "tar@far=0.01_ic95": [
+      0.7570687538711187,
+      0.784309708525676
+    ],
+    "nariz": "punta"
+  },
+  {
+    "protocolo": "LFW",
+    "detector": "landmarker_base",
+    "extractor": "TFLite fp16 RGB",
+    "pares": 6000,
+    "imagenes": 7701,
+    "imagenes_sin_rostro": 4,
+    "pares_con_fallo_deteccion": 4,
+    "exactitud_10f": 0.9878333333333333,
+    "exactitud_10f_std": 0.0037305048809332334,
+    "umbral_10f": 0.785260021686554,
+    "eer": 0.01766666666666669,
+    "umbral_eer": 0.854004442691803,
+    "auc": 0.9920845555555555,
+    "tar@far=0.001": 0.977,
+    "umbral@far=0.001": 0.7477047443389893,
+    "tar@far=0.001_ic95": [
+      0.9697407192575406,
+      0.9825531060944386
+    ],
+    "tar@far=0.01": 0.981,
+    "umbral@far=0.01": 0.8378846049308777,
+    "tar@far=0.01_ic95": [
+      0.9756939873201125,
+      0.9859750867010638
+    ],
+    "nariz": "base"
+  },
+  {
+    "protocolo": "CFP-FP",
+    "detector": "landmarker_base",
+    "extractor": "TFLite fp16 RGB",
+    "pares": 7000,
+    "imagenes": 5901,
+    "imagenes_sin_rostro": 413,
+    "pares_con_fallo_deteccion": 1485,
+    "exactitud_10f": 0.8784285714285716,
+    "exactitud_10f_std": 0.019042916086073162,
+    "umbral_10f": 0.8250800371170044,
+    "eer": 0.17128571428571426,
+    "umbral_eer": 0.9298449754714966,
+    "auc": 0.9035203265306123,
+    "tar@far=0.001": 0.7385714285714285,
+    "umbral@far=0.001": 0.7764071822166443,
+    "tar@far=0.001_ic95": [
+      0.7207493100177658,
+      0.7531651691207174
+    ],
+    "tar@far=0.01": 0.7668571428571429,
+    "umbral@far=0.01": 0.8302699327468872,
+    "tar@far=0.01_ic95": [
+      0.751898819295529,
+      0.7802589916395947
+    ],
+    "nariz": "base"
+  }
+]

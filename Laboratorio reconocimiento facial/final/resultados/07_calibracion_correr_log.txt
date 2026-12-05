@@ -1,0 +1,14 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+W0000 00:00:1793000336.020230   22724 face_landmarker_graph.cc:174] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+W0000 00:00:1793000336.050698    7164 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1793000336.060614    7964 inference_feedback_manager.cc:114] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+A. App tal cual: recomendado umbral=0.65 margen=0.15 (TPIR calibración 0.9854)
+   Recomendada                      TPIR=0.9824 FPIR=0.0001 peor grupo=0.0074 error_nombre=0.00000
+   Actual Equilibrada (0,84; 10 %)  TPIR=0.9924 FPIR=0.0737 peor grupo=0.1436 error_nombre=0.00020
+   Actual Estricta (0,70; 10 %)     TPIR=0.9869 FPIR=0.0007 peor grupo=0.0267 error_nombre=0.00000
+B. App con RGB: recomendado umbral=0.66 margen=0.1 (TPIR calibración 0.9891)
+   Recomendada                      TPIR=0.9866 FPIR=0.0000 peor grupo=0.0065 error_nombre=0.00000
+   Actual Equilibrada (0,84; 10 %)  TPIR=0.9924 FPIR=0.0635 peor grupo=0.1383 error_nombre=0.00025
+   Actual Estricta (0,70; 10 %)     TPIR=0.9887 FPIR=0.0008 peor grupo=0.0219 error_nombre=0.00000

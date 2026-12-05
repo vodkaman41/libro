@@ -1,0 +1,22 @@
+% Editada a mano el 2026-11-19 (correcciones V4): vuelve al libro en Selección de los modelos, con
+% "datasets", sin las fotografías de registro y con la prueba por grupo demográfico como fila propia.
+% Si se regenera con tablas_libro.py, repetir este cambio.
+\begin{table}[htbp]
+\centering
+\estilotabla
+\caption[Pruebas para seleccionar los modelos y los valores de decisión]{Pruebas para seleccionar los modelos y los valores de decisión.}
+\label{tab:lab-procedimiento}
+\begin{tabular}{|L{2.1cm}|L{3.0cm}|L{2.0cm}|L{2.6cm}|L{3.7cm}|}
+\hline
+\textbf{Prueba} & \textbf{Qué se compara} & \textbf{Datasets} & \textbf{Métricas} & \textbf{Criterio de elección} \\
+\hline
+Detectores & SCRFD, BlazeFace, Haar Cascade y ML Kit & WIDER FACE & Precisión, recall y F1 con rostros cercanos & Entregar las salidas que usa el algoritmo y, entre los que las entregan, el de mayor F1 \\
+\hline
+Extractores & MobileFaceNet, EdgeFace-XS y GhostFaceNet V1 & LFW y CFP-FP & Exactitud, y TAR con FAR de 0,1\,\% & Poder ejecutarse en el teléfono inteligente y, entre los que pueden, el de mayor TAR en CFP-FP \\
+\hline
+Calibración & 61 umbrales y seis márgenes & LFW y FairFace & TPIR y FPIR & La mayor TPIR con una FPIR de 1\,\% o menos en LFW y en cada grupo de FairFace \\
+\hline
+Grupos demográficos & Los siete grupos de FairFace & FairFace & FAR y FPIR por grupo, y rostros detectados & Comprobar que ningún grupo pasa el límite de 1\,\% de FPIR \\
+\hline
+\end{tabular}
+\end{table}

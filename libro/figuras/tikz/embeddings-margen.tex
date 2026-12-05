@@ -1,0 +1,23 @@
+% Embeddings de cuatro identidades sobre la circunferencia unitaria (esfera reducida a 2D).
+% Izquierda con softmax (grupos anchos que se tocan), derecha con margen angular (compactos).
+% Los puntos usan una semilla fija para que la figura sea siempre la misma.
+% Nota: la variable de color se llama \col porque \color es un comando de LaTeX.
+\begin{tikzpicture}[font=\small]
+  \pgfmathsetseed{7}
+  \foreach \dx/\ancho/\titulo in {0/44/Softmax, 7.2/11/Pérdida con margen angular} {
+    \begin{scope}[shift={(\dx,0)}]
+      \draw[gray!60] (0,0) circle (2.2cm);
+      \draw[gray!40, -{Stealth}] (-2.6,0) -- (2.6,0);
+      \draw[gray!40, -{Stealth}] (0,-2.6) -- (0,2.6);
+      \node[font=\small\bfseries] at (0,-3.0) {\titulo};
+      \foreach \centro/\col in {20/blue!75!black, 110/red!75!black, 200/green!55!black,
+                                290/orange!85!black} {
+        \foreach \k in {1,...,14} {
+          \pgfmathsetmacro{\ang}{\centro + \ancho*rand}
+          \pgfmathsetmacro{\rad}{2.2 + 0.08*rand}
+          \fill[\col] (\ang:\rad) circle (1.6pt);
+        }
+      }
+    \end{scope}
+  }
+\end{tikzpicture}

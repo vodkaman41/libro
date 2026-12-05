@@ -1,0 +1,213 @@
+\chapter{Introducción}
+
+En Colombia, más de 1,9 millones de personas viven con discapacidad visual, según el Censo Nacional
+de Población y Vivienda de 2018 \cite{inci2020censo}. De ellas, 62\,559 no pueden realizar
+actividades visuales y las demás las realizan con alguna o mucha dificultad. Para estas personas,
+la tecnología es un medio para ganar autonomía
+\cite{munoz2012tic}, y el teléfono inteligente, que usan solas o con el apoyo de familiares,
+cuidadores y acompañantes, es una de esas herramientas.
+
+Entre las señales sociales que se pierden con la discapacidad visual está la identidad del
+interlocutor, que las demás personas reconocen al ver su rostro \cite{klauke2023impact}. Sin esa
+señal, la persona no sabe a quién tiene enfrente hasta que el otro se presenta, y eso afecta la
+forma en que saluda e inicia una conversación en el hogar, el trabajo o los espacios públicos. El
+reconocimiento facial identifica a una persona a partir de su rostro, y en el teléfono inteligente
+puede anunciar esa identidad por audio.
+
+El reconocimiento debe funcionar sin conexión a INTERNET, por latencia y por seguridad de los
+datos. Si cada imagen se enviara a un servidor, el anuncio llegaría con retraso a la conversación,
+o no llegaría donde no hay señal, y los rostros saldrían del teléfono. Ejecutado en el propio
+teléfono, el anuncio no espera la respuesta de un servidor y los rostros no salen del dispositivo.
+
+Aun así, reconocer a otras personas exige guardar en el teléfono información de sus rostros. En
+Colombia, la Ley 1581 de 2012 considera los datos biométricos como datos sensibles, que solo pueden
+tratarse con la autorización previa y expresa de su titular \cite{colombia2012ley1581}. Por eso, un
+aplicativo de este tipo debe pedir el permiso de cada persona antes de registrarla, guardar solo lo
+necesario para reconocerla y borrar sus datos cuando la persona registrada lo solicite.
+
+Ya existen aplicaciones móviles de asistencia para personas con discapacidad visual que responden
+por audio (Figura~\ref{fig:apps-existentes}). Seeing AI \cite{seeingai} describe el entorno con
+inteligencia artificial, y entre sus funciones reconoce a personas registradas. El usuario primero
+registra a cada persona tomándole tres fotografías, y después la aplicación anuncia su nombre
+cuando aparece frente a la cámara \cite{fala2026seeingai}. Be My Eyes \cite{bemyeyes} conecta al
+usuario con un voluntario por videollamada y Lazarillo \cite{lazarillo} lo orienta en la
+navegación. Ninguna de estas aplicaciones móviles está dedicada a reconocer personas sin conexión
+a INTERNET, con un registro guiado por audio.
+
+\begin{figure}[h]
+\centering
+\begin{subfigure}[b]{0.31\linewidth}
+\centering
+\includegraphics[height=6cm]{app-seeingai.jpg}
+\caption{Seeing AI}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.31\linewidth}
+\centering
+\includegraphics[height=6cm]{app-bemyeyes.png}
+\caption{Be My Eyes}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.31\linewidth}
+\centering
+\includegraphics[height=6cm]{app-lazarillo.jpg}
+\caption{Lazarillo}
+\end{subfigure}
+\caption[Aplicaciones de asistencia existentes]{Aplicaciones de asistencia existentes. Imágenes
+tomadas de sus fichas oficiales en App Store.}
+\label{fig:apps-existentes}
+\end{figure}
+
+Este trabajo se enmarca en la línea de investigación de percepción artificial y visión por
+computador de los grupos PSI (Percepción y Sistemas Inteligentes) y GUIA (Grupo de Univalle en
+Inteligencia Artificial) de la Universidad del Valle.
+
+\section{Planteamiento del problema}
+
+Las relaciones sociales son fundamentales para el sentido de pertenencia y el bienestar emocional
+del ser humano, y consolidan su integración en la familia, el trabajo y la comunidad. Para las
+personas con discapacidad visual, la pérdida de visión se asocia de forma consistente con
+dificultades en la participación social y en la interacción con otras personas, y es un factor de
+riesgo para la exclusión social \cite{oms2020informe}. Esto ocurre porque saber quién se acerca,
+quién habla o qué expresa su rostro depende sobre todo de la vista, y cuando el entorno ofrece esa
+información solo por ese medio, se vuelve una barrera para reconocer a los interlocutores y para
+las interacciones cara a cara, y limita la autonomía y la participación plena en la vida
+diaria \cite{klauke2023impact}. En Colombia, esta problemática afecta a más de 1,9 millones de
+personas \cite{inci2020censo}.
+
+Frente a ese problema, el avance de la tecnología y la accesibilidad digital han permitido que
+las personas con discapacidad visual participen de manera más plena en la sociedad, aunque con
+límites. En Colombia, marcos como la Ley 1680 de 2013
+\cite{colombia2013ley1680} y programas como CONVERTIC \cite{convertic} han impulsado la adopción de
+lectores de pantalla y magnificadores, herramientas pensadas principalmente para la navegación de
+interfaces y textos, no para la
+interacción social directa. Aplicaciones móviles como Seeing AI, Be My Eyes y Lazarillo amplían
+estas opciones, aunque cada una resuelve una parte del problema, como resume la
+Tabla~\ref{tab:apps-asistencia}.
+
+Las soluciones actuales no cubren adecuadamente las necesidades de interacción directa de las
+personas con discapacidad visual. La falta de información sobre el entorno inmediato, como quiénes
+están presentes y si son conocidos o desconocidos, limita la participación autónoma en situaciones
+sociales. En la práctica, esto se traduce en fallos de comunicación. Se dificulta saber quién está
+en un espacio al llegar a él o si quien se acerca es un conocido o un desconocido. Estas limitaciones restringen la
+capacidad de gestionar relaciones sociales con seguridad y control \cite{klauke2023impact}.
+
+\begin{table}[htbp]
+\centering
+\estilotabla
+\caption[Aplicaciones de asistencia y lo que no resuelven]{Aplicaciones de asistencia y lo que no resuelven.}
+\label{tab:apps-asistencia}
+\begin{tabular}{|L{3.0cm}|L{5.1cm}|L{6.0cm}|}
+\hline
+\textbf{Herramienta} & \textbf{Qué resuelve} & \textbf{Limitación frente a este trabajo} \\
+\hline
+Seeing AI \cite{seeingai} & Describe el entorno mediante inteligencia artificial &
+Reconoce a personas registradas como una función más, con un registro de tres fotografías que no
+incluye un paso de autorización de la persona \\
+\hline
+Be My Eyes \cite{bemyeyes} & Asistencia remota por videollamada con un voluntario humano &
+Depende de la disponibilidad de un tercero y de conectividad \\
+\hline
+Lazarillo \cite{lazarillo} & Orientación espacial y navegación &
+No identifica personas presentes en el entorno inmediato \\
+\hline
+\end{tabular}
+\end{table}
+
+La visión por computador ofrece una forma de llevar esa información al usuario. La transición desde
+métodos clásicos como Eigenfaces \cite{turk1991eigenfaces} o los
+histogramas de patrones binarios locales (LBPH) \cite{ahonen2006face}, hacia modelos basados en
+aprendizaje profundo,
+especialmente redes neuronales convolucionales (CNN), ha mejorado el
+rendimiento en la detección e identificación de rostros \cite{kumar2023visual}. De forma paralela,
+se ha viabilizado su ejecución en dispositivos móviles mediante arquitecturas ligeras optimizadas
+para entornos con recursos limitados.
+
+No obstante, la implementación presenta retos. Por un lado, la capacidad limitada de procesamiento
+y memoria de los teléfonos móviles obliga al uso de modelos más ligeros, que pueden tener menor
+exactitud. Por otro, está la denominada fotografía a ciegas, en la que la
+captura se realiza sin referencia visual y produce encuadres erróneos, desenfoques y oclusiones
+que degradan el desempeño del reconocimiento facial \cite{ahmetovic2020recog}.
+
+Al no contar con el sentido de la vista, el oído se convierte en el principal punto de referencia del
+usuario. No puede confirmar por sí mismo si hay alguien frente a la cámara, ni quién es, así que
+depende de que el aplicativo se lo diga. La retroalimentación de audio deja de ser un
+complemento. Se convierte en el único canal por el que el usuario sabe quién está presente y quién
+no.
+
+A partir de lo expuesto, se plantea la siguiente pregunta de ingeniería.
+
+\noindent\itshape
+¿Cómo desarrollar un aplicativo móvil que funcione sin conexión a INTERNET y permita a personas
+con discapacidad visual identificar personas mediante reconocimiento facial y actualización de su
+banco de datos con retroalimentación de audio?
+\normalfont
+
+\section{Objetivos}
+
+\subsection{Objetivo general}
+
+Desarrollar un aplicativo móvil basado en reconocimiento facial con retroalimentación de
+audio, que permita a personas con discapacidad visual identificar a individuos en su entorno
+inmediato, diferenciando entre individuos previamente registrados y no registrados.
+
+\subsection{Objetivos específicos}
+
+Se plantean los siguientes objetivos específicos que buscan cumplir con el objetivo principal.
+
+\begin{enumerate}
+  \item Definir los requerimientos funcionales y no funcionales del aplicativo móvil a partir de
+        la síntesis de referencias bibliográficas sobre reconocimiento facial con retroalimentación
+        de audio para personas con discapacidad visual.
+  \item Diseñar un aplicativo móvil para personas con discapacidad visual que permita identificar
+        a individuos en su entorno inmediato, diferenciando entre individuos registrados y no
+        registrados usando reconocimiento facial y retroalimentación de audio.
+  \item Implementar un aplicativo móvil para personas con discapacidad visual que permita
+        identificar a individuos en su entorno inmediato, diferenciando entre personas registradas
+        y no registradas e integrando funcionalidad para el registro de nuevos rostros en el banco
+        de datos, mediante el uso de reconocimiento facial y retroalimentación de audio.
+  \item Realizar pruebas funcionales y no funcionales para validar el desempeño, la precisión del
+        reconocimiento facial y la usabilidad del aplicativo móvil.
+\end{enumerate}
+
+\section{Solución propuesta}
+
+Cumplir estos cuatro objetivos se traduce en el desarrollo de la aplicación móvil DimeQuién. Esta
+solución asiste a personas con discapacidad visual en la identificación de
+quienes están presentes en su entorno inmediato. El reconocimiento facial se ejecuta íntegramente
+en el teléfono y los avisos de audio llegan sin depender de una conexión a INTERNET ni de servicios
+en la nube.
+
+\begin{figure}[htbp]
+\centering
+% Rehecha el 2026-11-10 con figuras/capturas/armar_figuras.py (figura_resumen), misma distribución
+% que la versión del autor, que sigue en figuras/figura1.png.
+\includegraphics[width=0.8\linewidth]{capturas/fig-resumen.png}
+\caption[Resumen visual de la solución propuesta, DimeQuién]{Resumen visual de la solución propuesta, DimeQuién.}
+\label{fig:resumen-solucion}
+\end{figure}
+
+Como resume la Figura~\ref{fig:resumen-solucion}, DimeQuién usa la cámara del teléfono y un banco
+de datos local para reconocer a quien ya está registrado, advertir la presencia de personas no
+registradas e incorporarlas al banco de datos con su autorización. El usuario recorre el lugar con la cámara y el
+aplicativo anuncia a quien aparece frente a ella, también cuando hay varias personas, sin repetir
+el anuncio mientras nada cambie.
+
+Para registrar a una persona nueva, el aplicativo pide su autorización y guía la captura por audio,
+validando la calidad y la postura del rostro antes de registrarla. Los avisos de reconocimiento y
+de registro llegan al usuario por la voz del aplicativo o, si está activo, por TalkBack, el lector de
+pantalla de Android \cite{talkback}.
+
+\section{Estructura del documento}
+
+El resto del documento se organiza así.
+
+\begin{itemize}
+  \item \textbf{Capítulo 2.} Revisa los antecedentes y presenta el marco teórico.
+  \item \textbf{Capítulo 3.} Presenta el diseño del aplicativo, con sus requerimientos, diagramas e
+    historias de usuario, y su implementación por módulos, incluida la elección de los componentes
+    del proceso de reconocimiento facial.
+  \item \textbf{Capítulo 4.} Presenta las pruebas de integración, cuantitativas y con usuarios con
+    que se valida el aplicativo, y sus conclusiones.
+  \item \textbf{Capítulo 5.} Recoge las conclusiones del trabajo y los trabajos futuros.
+\end{itemize}

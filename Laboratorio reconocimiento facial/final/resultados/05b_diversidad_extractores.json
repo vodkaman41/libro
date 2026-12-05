@@ -1,0 +1,80 @@
+{
+  "far_global": 0.001,
+  "deteccion_scrfd_por_grupo": {
+    "Black": 0.9865038560411311,
+    "East Asian": 0.987741935483871,
+    "Indian": 0.9887862796833773,
+    "Latino_Hispanic": 0.9932224276032039,
+    "Middle Eastern": 0.9884201819685691,
+    "Southeast Asian": 0.992226148409894,
+    "White": 0.9817745803357314
+  },
+  "extractores": {
+    "MobileFaceNet": {
+      "umbral": 0.6867028108239174,
+      "far_por_grupo": {
+        "Black": 0.0012488039053503948,
+        "East Asian": 0.0010800305849369186,
+        "Indian": 0.0017112994240726018,
+        "Latino_Hispanic": 0.0007040081438112982,
+        "Middle Eastern": 0.0007882464611448145,
+        "Southeast Asian": 0.0020407742148487473,
+        "White": 0.000399624367813385
+      },
+      "pares_por_grupo": {
+        "Black": 554931,
+        "East Asian": 627760,
+        "Indian": 618828,
+        "Latino_Hispanic": 723003,
+        "Middle Eastern": 484620,
+        "Southeast Asian": 484620,
+        "White": 1358776
+      },
+      "razon_max_min": 5.106731168610168
+    },
+    "EdgeFace-XS": {
+      "umbral": 0.6035001638531685,
+      "far_por_grupo": {
+        "Black": 0.0013226869646856996,
+        "East Asian": 0.0010083471390340258,
+        "Indian": 0.0016191898233434815,
+        "Latino_Hispanic": 0.0008257227148435069,
+        "Middle Eastern": 0.0007407865956832158,
+        "Southeast Asian": 0.0021583921422970577,
+        "White": 0.000354731022626246
+      },
+      "pares_por_grupo": {
+        "Black": 554931,
+        "East Asian": 627760,
+        "Indian": 618828,
+        "Latino_Hispanic": 723003,
+        "Middle Eastern": 484620,
+        "Southeast Asian": 484620,
+        "White": 1358776
+      },
+      "razon_max_min": 6.084588052991342
+    },
+    "GhostFaceNet V1": {
+      "umbral": 0.6471482049226761,
+      "far_por_grupo": {
+        "Black": 0.001012738520644909,
+        "East Asian": 0.0010848094813304448,
+        "Indian": 0.001317005694635666,
+        "Latino_Hispanic": 0.0007717810299542326,
+        "Middle Eastern": 0.0007118979819239816,
+        "Southeast Asian": 0.0029548924930873676,
+        "White": 0.00033853998009973684
+      },
+      "pares_por_grupo": {
+        "Black": 554931,
+        "East Asian": 627760,
+        "Indian": 618828,
+        "Latino_Hispanic": 723003,
+        "Middle Eastern": 484620,
+        "Southeast Asian": 484620,
+        "White": 1358776
+      },
+      "razon_max_min": 8.728341309102785
+    }
+  }
+}

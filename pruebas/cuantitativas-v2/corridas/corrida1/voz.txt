@@ -1,0 +1,923 @@
+--------- beginning of main
+         1795662745.002  8241  9129 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795662747.131  8241  8940 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795662748.417  8241  9129 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795662750.668  8241  9173 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795662752.024  8241  9150 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795662754.200  8241  9155 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795662755.525  8241  9129 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795662757.680  8241  8257 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795662759.028  8241  9160 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795662761.220  8241  8940 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795662762.721  8241  9129 I AndroidMotorVoz: Empieza a decir: Beatriz
+         1795662765.433  8241  9177 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795662766.131  8241  9180 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795662768.250  8241  9155 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795662769.553  8241  8933 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795662771.749  8241  8259 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795662773.208  8241  9162 I AndroidMotorVoz: Empieza a decir: Pedro
+         1795662775.917  8241  8259 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795662776.627  8241  9168 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795662778.832  8241  8259 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795662780.167  8241  9173 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795662782.337  8241  9129 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795662783.613  8241  9155 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795662785.834  8241  9162 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795662787.344  8241  9162 I AndroidMotorVoz: Empieza a decir: Bruno
+         1795662790.013  8241  9173 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795662790.767  8241  9155 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795662792.876  8241  8940 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795662794.263  8241  8293 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795662796.399  8241  9162 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795662798.004  8241  8258 I AndroidMotorVoz: Empieza a decir: Mauricio
+         1795662800.699  8241  8942 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795662801.234  8241  9168 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795662803.434  8241  8259 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795662804.762  8241  9168 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795662806.969  8241  9168 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795662808.429  8241  9155 I AndroidMotorVoz: Empieza a decir: Beatriz
+         1795662811.202  8241  8259 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795662811.946  8241  9150 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795662814.011  8241  9150 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795662815.306  8241  8257 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795662817.543  8241  8257 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795662818.956  8241  8259 I AndroidMotorVoz: Empieza a decir: Julia
+         1795662821.828  8241  9162 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795662822.454  8241  9150 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795662824.599  8241  8258 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795662825.960  8241  8940 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795662828.144  8241  9155 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795662829.514  8241  8933 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795662831.639  8241  8933 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795662833.069  8241  9177 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795662835.163  8241  9155 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795662836.615  8241  8258 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795662838.712  8241  8258 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795662840.118  8241  8942 I AndroidMotorVoz: Empieza a decir: Patricia
+         1795662842.840  8241  8293 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795662843.539  8241  8259 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795662845.720  8241  9173 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795662847.133  8241  8293 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795662849.251  8241  9150 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795662850.543  8241  9150 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795662852.808  8241  9177 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795662854.109  8241  8933 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795662856.302  8241  8940 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795662857.727  8241  9177 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795662859.835  8241  9129 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795662861.102  8241  9162 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795662863.381  8241  9173 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795662864.783  8241  8259 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795662866.890  8241  8257 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795662868.155  8241  9180 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795662870.421  8241  8257 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795662871.791  8241  9160 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795662873.928  8241  8258 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795662875.312  8241  9180 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795662877.492  8241  8940 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795662878.898  8241  8259 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795662881.014  8241  9162 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795662882.544  8241  8258 I AndroidMotorVoz: Empieza a decir: Daniel
+         1795662885.236  8241  9129 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795662885.944  8241  9150 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795662888.081  8241  9162 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795662889.380  8241  9168 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795662891.526  8241  8933 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795662892.879  8241  8258 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795662895.091  8241  9173 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795662896.499  8241  9180 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795662898.580  8241  8259 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795662899.905  8241  9162 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795662902.123  8241  8942 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795662903.440  8241  9180 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795662905.653  8241  9129 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795662906.925  8241  9129 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795662909.165  8241  8933 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795662910.557  8241  9129 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795662912.679  8241  9173 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795662913.962  8241  9173 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795662916.124  8241  9155 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795662917.497  8241  9168 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795662919.671  8241  9173 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795662921.099  8241  8940 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795662923.195  8241  8259 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795662924.621  8241  8940 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795662926.723  8241  8942 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795662928.015  8241  9173 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795662930.293  8241  9160 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795662931.695  8241  9150 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795662933.799  8241  9180 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795662935.204  8241  9129 I AndroidMotorVoz: Empieza a decir: Julia
+         1795662938.001  8241  9162 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795662938.669  8241  9160 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795662940.825  8241  9180 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795662942.139  8241  9155 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795662944.385  8241  9160 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795662945.711  8241  8258 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795662947.911  8241  9180 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795662949.254  8241  9155 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795662951.370  8241  8257 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795662952.935  8241  9162 I AndroidMotorVoz: Empieza a decir: Patricia
+         1795662955.619  8241  9177 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795662956.241  8241  9173 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795662958.383  8241  9162 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795662959.800  8241  9155 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795662961.904  8241  8940 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795662963.335  8241  9129 I AndroidMotorVoz: Empieza a decir: Mauricio
+         1795662966.121  8241  8933 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795662966.913  8241  8293 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795662968.973  8241  8257 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795662970.302  8241  9155 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795662972.556  8241  9180 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795662973.981  8241  8293 I AndroidMotorVoz: Empieza a decir: Bruno
+         1795662976.756  8241  9129 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795662977.469  8241  8942 I AndroidMotorVoz: Empieza a decir: Gonzalo
+         1795662980.254  8241  8258 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795662980.894  8241  8942 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795662983.142  8241  9180 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795662984.496  8241  9150 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795662986.643  8241  9173 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795662988.002  8241  8293 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795662988.825  8241  9177 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795662988.935  8241  8940 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795662989.907  8241  8293 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795662991.572  8241  8940 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795662993.630  8241  8293 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795662995.057  8241  9177 I AndroidMotorVoz: Empieza a decir: Daniel
+         1795662997.894  8241  9180 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795662998.644  8241  9168 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663000.720  8241  8258 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663002.263  8241  9129 I AndroidMotorVoz: Empieza a decir: Beatriz
+         1795663004.934  8241  8933 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663005.667  8241  8933 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663007.793  8241  8933 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663012.722  8241  9180 I AndroidMotorVoz: Empieza a decir: Patricia
+         1795663015.569  8241  8933 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663016.256  8241  8940 I AndroidMotorVoz: Empieza a decir: Beatriz
+         1795663019.029  8241  9160 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663019.690  8241  9177 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663021.890  8241  8933 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663023.261  8241  8258 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663025.438  8241  8933 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663026.860  8241  9155 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663028.951  8241  9168 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663030.396  8241  9168 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663032.496  8241  8942 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663034.148  8241  8933 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663034.696  8241  8293 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663037.428  8241  8293 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663039.522  8241  9177 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663040.786  8241  9129 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663042.977  8241  8933 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663044.317  8241  9155 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663046.547  8241  8257 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663047.995  8241  8940 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663050.057  8241  9168 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663051.396  8241  8933 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663053.590  8241  9177 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663054.927  8241  8940 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663056.227  8241  9129 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663056.311  8241  9129 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663057.096  8241  9155 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663058.531  8241  9160 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663060.573  8241  9162 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663061.883  8241  9155 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663062.289  8241  9177 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663062.466  8241  9160 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663063.431  8241  9173 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663063.521  8241  8257 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663064.110  8241  8942 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663065.522  8241  9155 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663067.696  8241  9162 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663069.108  8241  9180 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663071.223  8241  8259 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663072.553  8241  8293 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663074.739  8241  8259 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663076.287  8241  9173 I AndroidMotorVoz: Empieza a decir: Sergio
+         1795663078.854  8241  9177 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663079.701  8241  8258 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663081.815  8241  8259 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663083.270  8241  9155 I AndroidMotorVoz: Empieza a decir: Pablo
+         1795663085.974  8241  8259 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663086.717  8241  8933 I AndroidMotorVoz: Empieza a decir: Gonzalo
+         1795663089.467  8241  8942 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663090.266  8241  8258 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663092.342  8241  9129 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663093.648  8241  8257 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663095.891  8241  9180 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663097.167  8241  9160 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663099.426  8241  8293 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663100.840  8241  9180 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663102.921  8241  8933 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663104.423  8241  8940 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663104.930  8241  9162 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663107.930  8241  9162 I AndroidMotorVoz: Empieza a decir: Mauricio
+         1795663110.723  8241  8259 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663111.360  8241  8258 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663113.524  8241  9177 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663114.965  8241  8259 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663116.962  8241  8259 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663118.480  8241  9129 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663120.522  8241  9129 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663121.984  8241  8933 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663124.084  8241  8942 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663125.438  8241  9168 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663127.579  8241  8259 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663128.977  8241  8942 I AndroidMotorVoz: Empieza a decir: Patricia
+         1795663131.860  8241  9173 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663132.537  8241  8259 I AndroidMotorVoz: Empieza a decir: Beatriz
+         1795663135.370  8241  9180 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663136.044  8241  9129 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663138.143  8241  9180 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663139.477  8241  8293 I AndroidMotorVoz: Empieza a decir: Bruno
+         1795663142.334  8241  8259 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663143.062  8241  9129 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663145.192  8241  8293 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663146.654  8241  9150 I AndroidMotorVoz: Empieza a decir: Julia
+         1795663149.382  8241  8940 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663150.084  8241  9162 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663152.264  8241  9162 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663153.530  8241  9160 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663155.756  8241  8259 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663157.290  8241  9155 I AndroidMotorVoz: Empieza a decir: Daniel
+         1795663159.984  8241  9177 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663160.598  8241  8258 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663162.848  8241  8293 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663164.136  8241  8940 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663166.306  8241  9168 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663167.753  8241  9129 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663169.824  8241  9160 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663171.316  8241  8940 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663173.374  8241  9168 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663174.724  8241  9129 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663176.861  8241  8259 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663178.412  8241  8258 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663180.392  8241  9129 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663181.875  8241  9168 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663183.939  8241  9160 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663185.278  8241  9168 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663187.536  8241  8942 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663188.914  8241  8942 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663189.533  8241  9173 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663190.131  8241  9173 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663190.441  8241  8258 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663190.664  8241  9129 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663190.972  8241  9168 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663192.386  8241  8933 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663194.587  8241  9168 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663195.976  8241  9160 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663198.074  8241  9155 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663199.394  8241  8942 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663201.543  8241  8293 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663203.000  8241  8933 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663205.109  8241  9155 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663206.422  8241  9129 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663208.665  8241  9177 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663209.997  8241  8258 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663212.218  8241  9150 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663213.567  8241  9162 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663215.711  8241  9173 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663217.001  8241  9155 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663219.237  8241  8257 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663220.558  8241  9162 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663222.685  8241  8293 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663224.036  8241  9150 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663226.212  8241  9168 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663227.604  8241  8257 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663229.738  8241  8257 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663231.101  8241  9129 I AndroidMotorVoz: Empieza a decir: Daniel
+         1795663233.989  8241  9160 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663234.678  8241  9160 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663236.819  8241  9155 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663238.189  8241  9162 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663240.292  8241  9180 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663241.735  8241  8942 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663243.832  8241  8257 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663245.121  8241  8259 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663247.367  8241  9177 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663248.740  8241  9155 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663250.874  8241  9150 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663252.227  8241  8257 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663254.130  8241  9129 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663255.667  8241  9162 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663257.893  8241  9173 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663259.288  8241  9168 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663261.415  8241  9162 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663262.829  8241  9168 I AndroidMotorVoz: Empieza a decir: Pablo
+         1795663265.663  8241  8257 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663266.273  8241  9155 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663268.501  8241  9129 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663269.888  8241  9155 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663272.015  8241  8257 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663273.427  8241  9160 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663275.561  8241  8258 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663276.879  8241  9155 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663279.073  8241  9180 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663280.394  8241  9160 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663282.640  8241  8942 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663283.921  8241  9150 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663286.166  8241  9150 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663287.475  8241  9129 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663289.652  8241  9180 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663291.033  8241  9155 I AndroidMotorVoz: Empieza a decir: Pablo
+         1795663293.850  8241  8258 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663294.679  8241  9129 I AndroidMotorVoz: Empieza a decir: Sergio
+         1795663297.371  8241  9168 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663298.030  8241  8258 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663300.192  8241  9173 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663301.608  8241  8258 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663303.751  8241  8293 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663305.058  8241  9180 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663307.248  8241  9180 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663308.750  8241  9160 I AndroidMotorVoz: Empieza a decir: Patricia
+         1795663311.428  8241  8940 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663312.053  8241  8933 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663314.288  8241  9177 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663315.611  8241  9129 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663317.783  8241  9160 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663319.188  8241  8293 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663321.304  8241  9168 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663322.679  8241  9129 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663324.890  8241  9155 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663326.350  8241  8259 I AndroidMotorVoz: Empieza a decir: Patricia
+         1795663329.017  8241  8257 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663329.680  8241  9162 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663331.853  8241  9180 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663333.250  8241  8293 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663335.327  8241  8259 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663336.725  8241  8293 I AndroidMotorVoz: Empieza a decir: Bruno
+         1795663339.625  8241  9180 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663340.252  8241  8259 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663342.483  8241  9155 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663343.864  8241  9155 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663346.011  8241  9155 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663347.384  8241  9177 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663349.513  8241  9177 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663350.800  8241  8259 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663353.047  8241  9150 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663354.322  8241  8942 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663356.605  8241  8293 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663357.927  8241  8257 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663360.125  8241  8257 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663361.453  8241  9162 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663363.652  8241  8942 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663365.116  8241  9129 I AndroidMotorVoz: Empieza a decir: Beatriz
+         1795663367.816  8241  8258 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663368.489  8241  9162 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663370.631  8241  9168 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663372.062  8241  9173 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663374.178  8241  9173 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663375.553  8241  9173 I AndroidMotorVoz: Empieza a decir: Julia
+         1795663378.405  8241  9177 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663379.144  8241  8933 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663381.233  8241  9162 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663382.612  8241  8293 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663384.742  8241  9155 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663386.085  8241  8259 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663388.269  8241  9177 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663389.604  8241  9150 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663391.781  8241  9168 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663393.171  8241  9155 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663395.299  8241  8940 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663396.713  8241  9180 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663398.834  8241  9180 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663400.087  8241  8942 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663402.324  8241  9168 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663403.809  8241  8940 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663405.815  8241  9160 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663407.371  8241  9162 I AndroidMotorVoz: Empieza a decir: Beatriz
+         1795663410.007  8241  9162 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663410.709  8241  9160 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663412.870  8241  8259 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663414.264  8241  8933 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663416.397  8241  8258 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663417.836  8241  9155 I AndroidMotorVoz: Empieza a decir: Gonzalo
+         1795663420.667  8241  9173 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663421.223  8241  9162 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663423.503  8241  9168 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663424.968  8241  8258 I AndroidMotorVoz: Empieza a decir: Bruno
+         1795663427.687  8241  9180 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663428.374  8241  9155 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663430.501  8241  8933 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663431.950  8241  9150 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663434.034  8241  9129 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663435.401  8241  8940 I AndroidMotorVoz: Empieza a decir: Julia
+         1795663438.220  8241  9168 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663438.984  8241  8942 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663441.115  8241  8293 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663442.442  8241  9129 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663444.658  8241  8940 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663446.012  8241  9162 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663448.185  8241  9180 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663449.629  8241  9162 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663451.700  8241  9162 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663453.081  8241  9162 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663455.208  8241  9160 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663456.533  8241  8940 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663458.715  8241  9180 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663460.279  8241  9150 I AndroidMotorVoz: Empieza a decir: Patricia
+         1795663462.902  8241  9173 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663463.821  8241  9173 I AndroidMotorVoz: Empieza a decir: Mauricio
+         1795663466.420  8241  8257 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663467.237  8241  9155 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663469.309  8241  9162 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663470.758  8241  8257 I AndroidMotorVoz: Empieza a decir: Julia
+         1795663473.505  8241  8293 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663474.309  8241  8259 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663476.366  8241  9173 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663477.687  8241  9129 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663479.895  8241  8258 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663481.403  8241  8940 I AndroidMotorVoz: Empieza a decir: Sergio
+         1795663484.076  8241  9150 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663484.732  8241  9160 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663486.871  8241  9155 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663488.331  8241  8259 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663490.427  8241  8258 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663491.857  8241  9177 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663493.961  8241  9168 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663495.375  8241  9180 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663497.484  8241  8293 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663498.746  8241  9160 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663500.978  8241  9129 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663502.297  8241  9155 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663504.547  8241  9180 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663505.868  8241  9160 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663508.036  8241  9150 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663509.452  8241  8293 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663511.596  8241  8293 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663513.002  8241  8942 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663515.114  8241  9180 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663516.439  8241  8257 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663518.576  8241  9168 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663520.001  8241  9155 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663522.152  8241  9180 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663523.476  8241  9162 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663525.713  8241  8940 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663527.111  8241  8933 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663529.224  8241  8258 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663530.604  8241  9155 I AndroidMotorVoz: Empieza a decir: Pedro
+         1795663533.470  8241  9173 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663534.155  8241  8942 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663536.238  8241  8942 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663537.793  8241  8942 I AndroidMotorVoz: Empieza a decir: Julia
+         1795663540.446  8241  8257 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663541.040  8241  9173 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663543.303  8241  9160 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663544.752  8241  8933 I AndroidMotorVoz: Empieza a decir: Julia
+         1795663547.450  8241  9150 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663548.240  8241  9160 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663550.340  8241  9162 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663551.776  8241  8293 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663553.887  8241  9180 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663555.257  8241  8933 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663557.388  8241  8942 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663558.828  8241  8259 I AndroidMotorVoz: Empieza a decir: Julia
+         1795663561.665  8241  8933 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663562.304  8241  8940 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663564.457  8241  8259 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663565.907  8241  8940 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663567.980  8241  8257 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663569.385  8241  8942 I AndroidMotorVoz: Empieza a decir: Pablo
+         1795663572.115  8241  9168 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663572.793  8241  9150 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663575.003  8241  9173 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663576.421  8241  8940 I AndroidMotorVoz: Empieza a decir: Beatriz
+         1795663579.255  8241  8293 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663579.884  8241  9177 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663582.071  8241  9129 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663583.495  8241  8257 I AndroidMotorVoz: Empieza a decir: Pedro
+         1795663586.247  8241  8259 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663587.008  8241  8293 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663589.142  8241  8293 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663590.483  8241  8259 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663592.656  8241  8293 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663593.905  8241  8933 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663596.102  8241  8940 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663597.561  8241  9177 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663599.678  8241  9160 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663601.023  8241  9180 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663603.269  8241  9160 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663604.527  8241  9162 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663606.735  8241  9150 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663608.069  8241  9173 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663610.284  8241  9160 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663611.618  8241  8259 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663613.830  8241  9173 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663615.127  8241  9129 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663617.355  8241  8293 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663618.634  8241  8942 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663620.842  8241  8257 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663622.247  8241  9177 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663624.376  8241  9168 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663625.761  8241  9168 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663627.822  8241  8293 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663629.186  8241  8257 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663631.433  8241  8257 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663632.862  8241  9155 I AndroidMotorVoz: Empieza a decir: 2 personas que no conozco
+         1795663633.064  8241  9155 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663634.174  8241  9162 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663634.399  8241  8942 I AndroidMotorVoz: Empieza a decir: 2 personas que no conozco
+         1795663634.634  8241  8933 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663634.859  8241  8942 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663636.190  8241  9168 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663638.454  8241  9150 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663639.852  8241  9150 I AndroidMotorVoz: Empieza a decir: Bruno
+         1795663642.635  8241  8293 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663643.322  8241  9160 I AndroidMotorVoz: Empieza a decir: Patricia
+         1795663646.129  8241  8293 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663646.866  8241  9168 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663647.983  8241  8942 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663648.123  8241  9168 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663648.424  8241  9160 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663650.366  8241  9180 I AndroidMotorVoz: Empieza a decir: Gonzalo
+         1795663653.255  8241  8259 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663653.996  8241  9180 I AndroidMotorVoz: Empieza a decir: Patricia
+         1795663656.698  8241  9162 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663657.458  8241  8293 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663659.563  8241  8940 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663660.897  8241  8258 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663663.025  8241  9168 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663664.518  8241  9162 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663666.587  8241  9150 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663667.914  8241  9180 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663670.048  8241  9180 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663671.464  8241  8293 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663673.604  8241  8940 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663674.996  8241  9150 I AndroidMotorVoz: Empieza a decir: Sergio
+         1795663677.821  8241  9177 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663678.615  8241  9150 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663680.642  8241  8257 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663682.026  8241  9155 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663684.179  8241  9155 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663685.517  8241  8933 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663687.657  8241  9150 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663689.107  8241  9180 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663691.232  8241  9160 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663692.531  8241  9162 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663694.698  8241  8258 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663696.092  8241  9162 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663698.250  8241  9168 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663699.605  8241  8259 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663701.789  8241  9168 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663703.239  8241  9168 I AndroidMotorVoz: Empieza a decir: Mauricio
+         1795663705.947  8241  8258 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663706.738  8241  8257 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663708.845  8241  9168 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663710.138  8241  9177 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663712.395  8241  9180 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663713.754  8241  9155 I AndroidMotorVoz: Empieza a decir: Pedro
+         1795663716.540  8241  9160 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663717.283  8241  9150 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663719.411  8241  8940 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663720.933  8241  8259 I AndroidMotorVoz: Empieza a decir: Bruno
+         1795663723.592  8241  8259 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663724.344  8241  9180 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663725.106  8241  9168 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663725.227  8241  9173 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663726.195  8241  8942 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663727.878  8241  9162 I AndroidMotorVoz: Empieza a decir: Pedro
+         1795663730.614  8241  8942 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663731.522  8241  9155 I AndroidMotorVoz: Empieza a decir: Pablo
+         1795663734.169  8241  9173 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663734.871  8241  8942 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663737.090  8241  8257 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663738.439  8241  8257 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663740.584  8241  9129 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663741.971  8241  9162 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663744.094  8241  9160 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663745.558  8241  9177 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663747.649  8241  8933 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663749.041  8241  8257 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663751.136  8241  9150 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663752.553  8241  8258 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663754.697  8241  9177 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663756.157  8241  8293 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663758.161  8241  8293 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663759.582  8241  9150 I AndroidMotorVoz: Empieza a decir: Beatriz
+         1795663762.373  8241  9173 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663763.189  8241  9177 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663764.012  8241  8940 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663764.141  8241  8940 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663765.108  8241  9168 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663766.713  8241  9160 I AndroidMotorVoz: Empieza a decir: Sergio
+         1795663769.425  8241  8942 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663770.079  8241  8940 I AndroidMotorVoz: Empieza a decir: Patricia
+         1795663773.046  8241  9150 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663773.648  8241  9162 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663775.866  8241  8258 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663777.218  8241  9160 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663779.360  8241  9160 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663780.656  8241  9180 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663782.917  8241  9177 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663784.227  8241  8259 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663786.470  8241  8293 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663787.783  8241  9129 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663789.867  8241  9150 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663791.232  8241  8942 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663793.414  8241  9160 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663794.764  8241  8942 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663796.907  8241  9177 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663798.372  8241  8293 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663800.465  8241  9168 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663801.809  8241  8942 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663803.997  8241  9150 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663805.289  8241  8258 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663807.544  8241  8940 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663808.910  8241  8933 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663811.084  8241  9177 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663812.506  8241  9129 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663814.580  8241  9160 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663815.899  8241  9160 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663818.114  8241  9150 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663819.488  8241  9155 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663821.557  8241  9168 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663822.967  8241  9129 I AndroidMotorVoz: Empieza a decir: Daniel
+         1795663825.801  8241  8942 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663826.446  8241  9162 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663828.654  8241  8940 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663830.078  8241  8942 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663832.140  8241  9162 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663833.561  8241  9173 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663835.703  8241  9150 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663836.982  8241  9180 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663839.229  8241  8257 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663840.565  8241  9173 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663842.776  8241  9168 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663844.192  8241  9177 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663846.290  8241  9129 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663847.598  8241  8257 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663849.798  8241  9173 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663851.252  8241  8293 I AndroidMotorVoz: Empieza a decir: Bruno
+         1795663853.977  8241  9160 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663854.587  8241  8258 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663856.857  8241  9177 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663858.083  8241  9160 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663860.285  8241  9162 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663861.667  8241  8257 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663863.830  8241  9129 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663865.248  8241  9155 I AndroidMotorVoz: Empieza a decir: Pedro
+         1795663868.024  8241  9160 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663868.664  8241  9129 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663870.902  8241  9173 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663872.260  8241  8258 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663874.432  8241  8933 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663875.836  8241  8257 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663877.941  8241  9180 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663879.307  8241  9155 I AndroidMotorVoz: Empieza a decir: Gonzalo
+         1795663882.137  8241  9160 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663882.811  8241  8942 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663884.982  8241  9160 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663886.447  8241  8258 I AndroidMotorVoz: Empieza a decir: Gonzalo
+         1795663889.175  8241  9150 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663889.775  8241  9160 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663891.994  8241  8933 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663893.351  8241  9162 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663895.583  8241  9162 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663900.444  8241  8259 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663902.540  8241  8933 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663903.868  8241  8933 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663906.155  8241  8258 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663907.573  8241  9177 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663909.670  8241  8257 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663910.980  8241  9177 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663913.234  8241  9180 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663914.672  8241  9160 I AndroidMotorVoz: Empieza a decir: Gonzalo
+         1795663917.353  8241  8940 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663918.245  8241  9168 I AndroidMotorVoz: Empieza a decir: Beatriz
+         1795663920.921  8241  9168 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663921.742  8241  8258 I AndroidMotorVoz: Empieza a decir: Bruno
+         1795663924.412  8241  8940 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663925.093  8241  9180 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663927.227  8241  8258 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663928.774  8241  9180 I AndroidMotorVoz: Empieza a decir: Gonzalo
+         1795663931.439  8241  8257 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663932.091  8241  8259 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663934.345  8241  9160 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663935.647  8241  9173 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663937.896  8241  9168 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663939.243  8241  9155 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663941.404  8241  9168 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663942.683  8241  8257 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663944.922  8241  8940 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663946.268  8241  9168 I AndroidMotorVoz: Empieza a decir: Mauricio
+         1795663949.101  8241  9160 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663949.877  8241  9177 I AndroidMotorVoz: Empieza a decir: Mauricio
+         1795663952.622  8241  9180 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663953.354  8241  9180 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663954.543  8241  9180 I AndroidMotorVoz: Empieza a decir: Julia
+         1795663956.150  8241  8259 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663956.781  8241  8933 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663958.951  8241  8257 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663960.425  8241  9177 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663962.524  8241  8293 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663963.879  8241  9150 I AndroidMotorVoz: Empieza a decir: Daniel
+         1795663966.751  8241  8257 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663967.444  8241  8933 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663969.563  8241  8293 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663970.949  8241  9155 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663973.117  8241  8940 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663974.392  8241  9162 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663976.605  8241  9162 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663978.059  8241  9150 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663980.123  8241  9129 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663981.419  8241  8259 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663983.678  8241  9168 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663985.032  8241  9129 I AndroidMotorVoz: Empieza a decir: Mauricio
+         1795663987.825  8241  9173 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663988.504  8241  9129 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663990.682  8241  9150 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663991.935  8241  9168 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795663994.204  8241  9160 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663995.655  8241  8259 I AndroidMotorVoz: Empieza a decir: Pablo
+         1795663998.436  8241  8940 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795663999.244  8241  8258 I AndroidMotorVoz: Empieza a decir: Julia
+         1795664001.883  8241  8257 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664002.585  8241  8293 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795664004.786  8241  8942 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664006.064  8241  9162 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795664008.326  8241  9160 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664009.679  8241  9160 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795664011.848  8241  9173 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664013.300  8241  8942 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795664015.370  8241  9177 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664016.736  8241  9160 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795664018.896  8241  9173 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664020.244  8241  8258 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795664022.444  8241  9180 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664023.693  8241  9129 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795664025.873  8241  8259 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664027.337  8241  8940 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795664029.431  8241  9173 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664030.825  8241  9173 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795664032.924  8241  9150 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664034.427  8241  9168 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795664036.549  8241  9160 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664037.973  8241  9162 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795664039.970  8241  8933 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664041.397  8241  9173 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795664043.529  8241  9162 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664045.053  8241  9173 I AndroidMotorVoz: Empieza a decir: Sergio
+         1795664047.823  8241  8940 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664048.567  8241  9155 I AndroidMotorVoz: Empieza a decir: Bruno
+         1795664051.404  8241  8933 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664052.022  8241  9168 I AndroidMotorVoz: Empieza a decir: Pablo
+         1795664054.732  8241  8940 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664055.545  8241  8258 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795664057.614  8241  9168 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664058.991  8241  8933 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795664061.139  8241  9160 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664062.464  8241  9129 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795664064.699  8241  9155 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664066.141  8241  9160 I AndroidMotorVoz: Empieza a decir: Pablo
+         1795664068.951  8241  8258 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664069.667  8241  9168 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795664071.727  8241  8258 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664073.086  8241  9180 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795664075.267  8241  9162 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664076.620  8241  9150 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795664078.756  8241  8942 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664080.257  8241  9155 I AndroidMotorVoz: Empieza a decir: Pablo
+         1795664082.975  8241  9160 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664083.636  8241  8940 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795664085.771  8241  9177 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664087.074  8241  9180 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795664089.301  8241  8293 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664090.755  8241  8259 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795664092.841  8241  9150 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664094.321  8241  8940 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795664096.389  8241  8258 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664097.875  8241  8257 I AndroidMotorVoz: Empieza a decir: Mauricio
+         1795664100.620  8241  8940 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664101.213  8241  8942 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795664103.447  8241  8259 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664104.876  8241  8258 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795664107.041  8241  9162 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664108.311  8241  9168 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795664109.557  8241  9180 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664109.706  8241  9180 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795664110.489  8241  8940 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664111.824  8241  9155 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795664114.016  8241  8257 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664115.406  8241  9160 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795664117.537  8241  9150 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664119.020  8241  8940 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795664121.022  8241  9177 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664122.548  8241  8258 I AndroidMotorVoz: Empieza a decir: Pedro
+         1795664125.207  8241  8293 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664125.879  8241  9129 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795664128.135  8241  9160 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664129.507  8241  8259 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795664131.659  8241  8942 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664133.053  8241  9155 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795664135.152  8241  9129 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664136.544  8241  8942 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795664138.674  8241  8257 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664140.226  8241  8259 I AndroidMotorVoz: Empieza a decir: Pedro
+         1795664142.895  8241  9150 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664143.558  8241  8257 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795664145.676  8241  8933 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664147.126  8241  9173 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795664149.249  8241  9180 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664150.679  8241  8293 I AndroidMotorVoz: Empieza a decir: Daniel
+         1795664153.431  8241  8942 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664154.141  8241  8293 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795664156.290  8241  9162 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664157.752  8241  8293 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795664159.822  8241  8259 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664161.256  8241  8940 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795664163.345  8241  8942 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664164.614  8241  9160 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795664166.861  8241  9162 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664168.244  8241  9129 I AndroidMotorVoz: Empieza a decir: Sergio
+         1795664171.053  8241  9173 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664171.778  8241  9160 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795664173.907  8241  8259 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664175.173  8241  9160 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795664177.438  8241  8942 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664178.717  8241  9180 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795664180.891  8241  9160 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664182.312  8241  9168 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795664184.419  8241  8293 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664185.736  8241  8940 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795664187.978  8241  8942 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664189.308  8241  8942 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795664191.475  8241  9177 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664192.928  8241  8258 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795664195.018  8241  8293 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664196.358  8241  8258 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795664198.550  8241  9129 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664199.922  8241  8259 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795664202.046  8241  9180 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664203.442  8241  8940 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795664205.589  8241  8940 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664206.907  8241  9177 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795664209.053  8241  9150 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664210.448  8241  9129 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795664212.596  8241  9129 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664214.051  8241  9168 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795664216.157  8241  9168 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664217.582  8241  9168 I AndroidMotorVoz: Empieza a decir: Gonzalo
+         1795664220.380  8241  9155 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664221.147  8241  8257 I AndroidMotorVoz: Empieza a decir: Sergio
+         1795664223.866  8241  9155 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664224.586  8241  9162 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795664226.712  8241  8259 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664227.999  8241  8257 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795664230.252  8241  8933 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664231.549  8241  8259 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795664233.748  8241  8942 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664235.138  8241  8293 I AndroidMotorVoz: Empieza a decir: Pedro
+         1795664237.963  8241  8942 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664238.693  8241  9162 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795664240.821  8241  9180 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664242.206  8241  8259 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795664244.340  8241  9160 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664245.754  8241  8257 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795664247.843  8241  8293 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664249.192  8241  9177 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795664251.328  8241  9155 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664252.887  8241  8293 I AndroidMotorVoz: Empieza a decir: Gonzalo
+         1795664255.586  8241  8257 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664256.149  8241  9160 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795664258.399  8241  8293 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664259.732  8241  8257 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795664261.946  8241  8933 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664263.413  8241  9173 I AndroidMotorVoz: Empieza a decir: Daniel
+         1795664266.165  8241  9177 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664266.841  8241  9180 I AndroidMotorVoz: Empieza a decir: Sergio
+         1795664269.682  8241  9162 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664270.269  8241  8258 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795664272.502  8241  9160 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664273.916  8241  8940 I AndroidMotorVoz: Empieza a decir: Daniel
+         1795664276.710  8241  9150 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664277.367  8241  9155 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795664279.569  8241  9160 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664280.999  8241  9160 I AndroidMotorVoz: Empieza a decir: Pablo
+         1795664283.847  8241  8258 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664284.433  8241  8293 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795664286.546  8241  9180 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664288.012  8241  9150 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795664290.174  8241  9155 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664291.569  8241  8942 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795664293.701  8241  9168 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664294.994  8241  9155 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795664297.141  8241  8933 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664298.705  8241  9180 I AndroidMotorVoz: Empieza a decir: Daniel
+         1795664301.333  8241  8293 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664302.278  8241  9162 I AndroidMotorVoz: Empieza a decir: Pedro
+         1795664304.857  8241  9168 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664305.542  8241  8258 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795664307.783  8241  9162 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664309.265  8241  8257 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795664311.246  8241  9155 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795664311.310  8241  8259 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664312.530  8241  8942 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795664314.795  8241  8933 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664316.173  8241  9160 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795664318.334  8241  8258 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664319.783  8241  9160 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795664321.869  8241  8293 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664323.409  8241  9180 I AndroidMotorVoz: Empieza a decir: Una persona que no conozco
+         1795664325.395  8241  8933 I AndroidMotorVoz: Empieza a decir: No veo a nadie
+         1795664326.888  8241  9150 I AndroidMotorVoz: Empieza a decir: Sergio
+         1795664329.526  8241  9155 I AndroidMotorVoz: Empieza a decir: No veo a nadie

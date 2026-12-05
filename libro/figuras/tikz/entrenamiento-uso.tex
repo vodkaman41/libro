@@ -1,0 +1,36 @@
+% El extractor durante el entrenamiento y durante el uso (adaptado de Handbook Fig. 8.1).
+\begin{tikzpicture}[
+    font=\small,
+    bloque/.style={draw, thick, rounded corners=3pt, text width=2.2cm, align=center,
+                   minimum height=1.1cm},
+    dato/.style={font=\footnotesize, text width=2.0cm, align=center},
+    flecha/.style={-{Stealth[length=2.5mm]}, thick}
+  ]
+  % ---- Entrenamiento ----
+  \node[font=\small\bfseries, anchor=west] at (-1.2,1.3) {Entrenamiento};
+  \node[dato] (in1) at (0,0) {Rostros de miles de identidades};
+  \node[bloque, fill=blue!10, right=0.6cm of in1] (ext1) {Extractor};
+  \node[dato, right=0.5cm of ext1] (emb1) {Embedding};
+  \node[bloque, fill=gray!15, right=0.5cm of emb1] (cls) {Capa de clasificación\\{\footnotesize un vector por identidad}};
+  \node[dato, right=0.5cm of cls] (loss) {Pérdida\\(ArcFace)};
+  \draw[flecha] (in1) -- (ext1);
+  \draw[flecha] (ext1) -- (emb1);
+  \draw[flecha] (emb1) -- (cls);
+  \draw[flecha] (cls) -- (loss);
+
+  % ---- Uso ----
+  \node[font=\small\bfseries, anchor=west] at (-1.2,-1.7) {Uso};
+  \node[dato] (in2) at (0,-3.0) {Rostro de una persona nueva};
+  \node[bloque, fill=blue!10, right=0.6cm of in2] (ext2) {Extractor\\{\footnotesize pesos fijos}};
+  \node[dato, right=0.5cm of ext2] (emb2) {Embedding};
+  \node[bloque, fill=green!10, right=0.5cm of emb2] (cmp) {Comparación con la galería};
+  \draw[flecha] (in2) -- (ext2);
+  \draw[flecha] (ext2) -- (emb2);
+  \draw[flecha] (emb2) -- (cmp);
+
+  % ---- Relación entre ambos ----
+  \draw[flecha, dashed, blue!60!black] (ext1) -- node[right, font=\footnotesize] {se conserva} (ext2);
+  \draw[red!70!black, thick] (cls.north west) -- (cls.south east);
+  \draw[red!70!black, thick] (cls.south west) -- (cls.north east);
+  \node[font=\footnotesize, text=red!70!black, below=0.1cm of cls] {se descarta};
+\end{tikzpicture}

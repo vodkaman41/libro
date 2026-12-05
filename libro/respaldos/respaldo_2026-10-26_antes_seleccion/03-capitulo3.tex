@@ -1,0 +1,169 @@
+\chapter{Diseño e implementación}
+\label{cap:diseno}
+
+% Esqueleto. Cada sección lleva en comentario qué debe contener y de dónde sale el material.
+% Fuente principal del código: recursos/alineacion_libro_vs_codigo.md §3 y §7 (fechado 2026-09-06,
+% anterior a Vosk; verificar contra el código actual antes de redactar).
+% Preferencia del autor: en la prosa, pocas remisiones a capítulos anteriores ("como se vio en el
+% Capítulo 2"). El capítulo debe leerse por sí solo. Las menciones al Cap. 2 en estos comentarios
+% son guía de redacción, no texto para el libro.
+% Hilo del capítulo: las Observaciones finales del Cap. 2 prometen que aquí se definen los
+% requerimientos, se fija el umbral, se diseña el protocolo de registro y se construye la lógica
+% de llegada y salida. Cada una de esas promesas tiene su sección abajo.
+
+\section{Introducción}
+\label{sec:cap3-intro}
+
+En este capítulo se presentan el diseño y la implementación de la aplicación móvil DimeQuién.
+
+Primero se describe el proceso de desarrollo, organizado con una adaptación de Scrum. Luego se
+definen los requerimientos funcionales y no funcionales del aplicativo, que corresponden al primer
+objetivo específico. A partir de ellos se presenta el diseño, que cubre la arquitectura general, el
+pipeline de reconocimiento, la estructura de datos y la navegación, y que responde al segundo
+objetivo específico. Después se describe la implementación de cada módulo, que corresponde al
+tercer objetivo específico. El capítulo cierra con unas observaciones sobre lo construido.
+
+\section{Proceso de desarrollo}
+\label{sec:proceso}
+
+% Cómo se aplicó la adaptación de Scrum descrita en el Cap. 2. Roles reales (autor, directores),
+% duración de los ciclos y los hitos del desarrollo agrupados, no sprint por sprint.
+% Material: tabla de hitos de alineacion_libro_vs_codigo.md §4-bis (commits de jun. a sep. 2026).
+% Decir con honestidad que el proceso fue más informal que un Scrum canónico.
+
+\section{Requerimientos}
+\label{sec:requerimientos}
+
+Los requerimientos de DimeQuién se derivan de la revisión de antecedentes y del marco teórico. Cada
+uno indica su origen, para que se pueda rastrear de qué hallazgo proviene.
+
+% Cada requerimiento debe decir de dónde sale (un antecedente, una sección del marco o una
+% implicación de las Observaciones finales del Cap. 2).
+
+\subsection{Requerimientos funcionales}
+\label{sec:req-funcionales}
+
+% Tabla RF-01, RF-02... con columnas Código, Requerimiento y Origen. Candidatos.
+% Identificar personas registradas y avisar por voz. Anunciar a las no registradas como desconocidas.
+% Anunciar llegada y salida (presencia sostenida). Registrar personas con un protocolo guiado por
+% audio y consentimiento verbal. Dictar el nombre por voz con respaldo escrito. Consultar, renombrar
+% y eliminar personas. Ajustar la configuración.
+
+\subsection{Requerimientos no funcionales}
+\label{sec:req-no-funcionales}
+
+% Tabla RNF-01... Candidatos. Funcionar sin INTERNET (sin permiso en el manifiesto final).
+% Guardar solo embeddings en el teléfono. Convivir con TalkBack. Tiempo de respuesta. Ejecutar en
+% teléfonos de gama media. Idioma español.
+
+\section{Diseño del aplicativo}
+\label{sec:diseno}
+
+% Cumple el objetivo específico 2.
+
+\subsection{Arquitectura general}
+\label{sec:arquitectura}
+
+% Diagrama conceptual de los bloques (cámara, pipeline, presencia, voz, base de datos) y capas del
+% código (dominio, infraestructura, interfaz).
+% Material: docs/diagramas/pipeline_reconocimiento.drawio (revisar que incluya la fusión en
+% reconocimiento y el margen entre candidatos).
+
+\subsection{Pipeline de reconocimiento}
+\label{sec:pipeline-diseno}
+
+% Diagrama de las etapas, de la detección a la decisión de presencia, con la clase que implementa
+% cada una. Material: tabla de 11 etapas de alineacion_libro_vs_codigo.md §3.2.
+
+% \subsection{Selección de componentes}
+% \label{sec:seleccion}
+
+% PENDIENTE DE DECIDIR si entra, por eso el título va comentado. Justificación de ML Kit y MobileFaceNet frente a SCRFD, BlazeFace,
+% EdgeFace-XS y GhostFaceNet con los resultados del laboratorio. El texto ya existe en
+% capitulos/borrador-seleccion-componentes.tex. Si no entra, salen del Cap. 2 SCRFD, EdgeFace,
+% GhostFaceNet y CosFace.
+
+\subsection{Estructura de datos y persistencia}
+\label{sec:datos}
+
+% Diagrama relacional de las cuatro tablas de Room (personas, log, log_rechazos, configuraciones)
+% con la decisión de diseño de cada una (borrado lógico, historial que sobrevive al borrado,
+% rechazos separados de errores del modelo). Solo se guardan embeddings, conectar con la tabla de
+% datos biométricos del Cap. 2.
+
+\subsection{Navegación e interacción}
+\label{sec:navegacion}
+
+% Diagrama de navegación de las cuatro pantallas (Reconocimiento, Registro, Gestión, Configuración)
+% y sus pantallas de detalle. Gestos de deslizamiento con uno y dos dedos y cómo cambian cuando
+% TalkBack está activo.
+
+\section{Implementación del aplicativo}
+\label{sec:implementacion}
+
+DimeQuién se implementó en Kotlin para Android. Se apoya en CameraX para la cámara, ML Kit para la
+detección facial, OpenCV para la alineación, TensorFlow Lite (LiteRT) para el extractor y Room
+para la base de datos local.
+
+% Falta agregar Vosk (reconocimiento de voz sin conexión) cuando se cite en el Cap. 2.
+% Patrón por módulo, qué hace, cómo lo hace y qué se sacrificó.
+
+\subsection{Captura y detección}
+\label{sec:impl-deteccion}
+
+% CameraX entrega los cuadros, ML Kit detecta y entrega puntos, ángulos, ojos abiertos e
+% identificador de seguimiento. Descarte de detecciones sin los cinco puntos.
+
+\subsection{Control de calidad y alineación}
+\label{sec:impl-calidad}
+
+% Filtro de pose, estabilidad entre cuadros (solo registro), brillo, contraste y nitidez
+% (varianza del laplaciano). Alineación con OpenCV a 112 por 112. Aplica lo del Cap. 2 sobre
+% calidad de la captura.
+
+\subsection{Extracción y decisión de identidad}
+\label{sec:impl-decision}
+
+% MobileFaceNet en TensorFlow Lite (LiteRT), normalización, embedding de 512 dimensiones.
+% Vecino más cercano con umbral de distancia coseno y margen mínimo frente al segundo candidato.
+% Fusión de las últimas lecturas del mismo rostro. Aquí se fija el umbral (promesa del Cap. 2).
+% OJO, el umbral actual (0,84) no está calibrado en hardware real.
+
+\subsection{Presencia sostenida}
+\label{sec:impl-presencia}
+
+% Confirmación por varias lecturas, identidad que se mantiene por identificador de seguimiento,
+% ventana antes de declarar la salida. Cómo se anuncian llegada y salida con varias personas.
+
+\subsection{Registro guiado por audio}
+\label{sec:impl-registro}
+
+% Protocolo de registro paso a paso. Consentimiento verbal (no se guarda), un solo rostro en
+% pantalla, capturas requeridas, fusión de embeddings con descarte de capturas atípicas, dictado
+% del nombre con Vosk y confirmación repitiéndolo, respaldo escrito. Papel del acompañante.
+
+\subsection{Retroalimentación auditiva}
+\label{sec:impl-audio}
+
+% Qué se anuncia y cuándo. Síntesis de voz con TextToSpeech, deduplicación de anuncios, espera
+% antes de anunciar un cambio de estado y regla de convivencia con TalkBack. Contar la
+% simplificación del sistema de voz como decisión con su costo (commits 626cf8c y 33f0824).
+
+\subsection{Gestión de personas}
+\label{sec:impl-gestion}
+
+% Listar, ver, renombrar y eliminar personas. Reutiliza el mismo flujo de nombre por voz del
+% registro. Eliminar cumple la revocación de la Ley 1581 (Cap. 2).
+
+\subsection{Configuración}
+\label{sec:impl-configuracion}
+
+% Dos ejes independientes, rendimiento (Ahorro, Equilibrado, Alto) y adaptación al entorno (Leve,
+% Moderada, Estricta), y por qué no se mezclan. Tabla de parámetros con valor y justificación
+% (alineacion_libro_vs_codigo.md §7).
+
+\section{Observaciones finales}
+\label{sec:cap3-observaciones}
+
+% Qué quedó construido frente a los requerimientos, qué limitaciones se conocen y qué se mide en
+% el Cap. 4.

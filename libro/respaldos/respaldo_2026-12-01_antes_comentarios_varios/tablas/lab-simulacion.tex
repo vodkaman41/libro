@@ -1,0 +1,27 @@
+% 2026-11-23: diseño de la simulación de la prueba de calibración, antes en tres párrafos.
+% Fuente: src/identificacion.py (simular, fpir_extranos) y experimentos/07_calibracion/correr.py.
+\begin{table}[htbp]
+\centering
+\estilotabla
+\caption[Simulación para elegir el umbral y el margen]{Simulación para elegir el umbral y el margen.}
+\label{tab:lab-simulacion}
+\begin{tabular}{|L{3.8cm}|L{4.6cm}|L{4.6cm}|}
+\hline
+ & \textbf{LFW} & \textbf{FairFace} \\
+\hline
+Qué mide & TPIR y FPIR & FPIR dentro de cada grupo demográfico \\
+\hline
+Registrados en cada repetición & Diez personas elegidas al azar entre las que tienen al menos cuatro fotografías & Diez fotografías de un mismo grupo, cada una como una persona distinta \\
+\hline
+Fotografías de registro por persona & Tres, fusionadas en su prototipo & Una \\
+\hline
+Consultas de registrados & Las demás fotografías de cada registrado & No aplica, el dataset no indica qué fotografías son de la misma persona \\
+\hline
+Desconocidos en cada repetición & 50 fotografías de otras personas & 200 fotografías del mismo grupo \\
+\hline
+Repeticiones & 200 & 200 por grupo \\
+\hline
+Fotografías usadas & Las que pasan la detección y el filtro de pose & Las de adultos, de 20 años en adelante, que pasan la detección y el filtro de pose \\
+\hline
+\end{tabular}
+\end{table}

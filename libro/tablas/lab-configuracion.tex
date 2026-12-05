@@ -1,0 +1,31 @@
+\begin{table}[htbp]
+\centering
+\estilotabla
+\caption[Configuración del pipeline en la evaluación y en el aplicativo]{Configuración del pipeline en la evaluación y en el aplicativo.}
+\label{tab:lab-configuracion}
+\begin{tabular}{|L{3.6cm}|L{4.6cm}|L{4.6cm}|}
+\hline
+\textbf{Elemento} & \textbf{En la evaluación con fotografías} & \textbf{Por defecto en el aplicativo} \\
+\hline
+Detector & ML Kit, modo preciso & ML Kit, modo rápido \\
+\hline
+Tamaño mínimo del rostro & 20\,\% del ancho de la imagen & 15\,\% del ancho de la imagen \\
+\hline
+Filtro de pose & Giro, inclinación y ladeado menores de 30, 20 y 25 grados, ojos abiertos con probabilidad de al menos 0,4 & Igual \\
+\hline
+Filtro de calidad de imagen & No se aplicó & Brillo, variación de intensidad y nitidez mínimos de 20, 15 y 40 \\
+\hline
+Alineación & Similitud por mínimos cuadrados con cinco puntos & Igual \\
+\hline
+Extractor & MobileFaceNet en TensorFlow Lite & Igual \\
+\hline
+Registro & Prototipo de tres fotografías & Prototipo de las capturas del registro \\
+\hline
+Consulta & Una fotografía & Fusión de los últimos cuatro embeddings del rostro \\
+\hline
+Umbral de distancia coseno & 0,67 & 0,67 \\
+\hline
+Margen frente al segundo candidato & 20\,\% & 20\,\% \\
+\hline
+\end{tabular}
+\end{table}

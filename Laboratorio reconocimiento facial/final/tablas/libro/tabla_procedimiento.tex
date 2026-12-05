@@ -1,0 +1,17 @@
+\begin{table}[htbp]
+\centering
+\estilotabla
+\caption[Procedimiento de selección del pipeline]{Procedimiento de selección del pipeline.}
+\label{tab:lab-procedimiento}
+\begin{tabular}{|L{2.0cm}|L{3.0cm}|L{2.0cm}|L{2.6cm}|L{3.8cm}|}
+\hline
+\textbf{Qué se decide} & \textbf{Se compara} & \textbf{Bases de datos} & \textbf{Métricas} & \textbf{Criterio de elección} \\
+\hline
+Detector facial & SCRFD, BlazeFace, Haar Cascade, ML Kit & WIDER FACE & Precisión, recall y F1 con rostros cercanos & Encontrar casi todos los rostros cercanos con un modelo ligero y entregar puntos, ángulos, ojos y seguimiento \\
+\hline
+Extractor de embeddings & MobileFaceNet, EdgeFace-XS, GhostFaceNet V1 & LFW, CFP-FP, FairFace & Exactitud, TAR frente a FAR y FAR por grupo demográfico & Poder ejecutarse en el teléfono y, entre los que pueden, el de menos parámetros \\
+\hline
+Decisión de identidad & Umbral, margen y número de fotografías de registro & LFW, FairFace & TPIR y FPIR, también por grupo demográfico & La mayor TPIR con FPIR de 1\,\% o menos en LFW y en cada grupo de FairFace \\
+\hline
+\end{tabular}
+\end{table}

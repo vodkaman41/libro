@@ -1,0 +1,131 @@
+{
+  "flujo": "Flujo básico",
+  "deteccion": {
+    "por_grupo": {
+      "Black": {
+        "ok": 0.9550128534704371,
+        "filtro": 0.6246786632390745
+      },
+      "East Asian": {
+        "ok": 0.9761290322580645,
+        "filtro": 0.5806451612903226
+      },
+      "Indian": {
+        "ok": 0.962401055408971,
+        "filtro": 0.6312664907651715
+      },
+      "Latino_Hispanic": {
+        "ok": 0.9753542821934689,
+        "filtro": 0.6155268022181146
+      },
+      "Middle Eastern": {
+        "ok": 0.9652605459057072,
+        "filtro": 0.5674110835401158
+      },
+      "Southeast Asian": {
+        "ok": 0.9809187279151943,
+        "filtro": 0.6452296819787986
+      },
+      "White": {
+        "ok": 0.9553956834532374,
+        "filtro": 0.5745803357314149
+      }
+    },
+    "por_genero": {
+      "Female": {
+        "ok": 0.9763657497094149,
+        "filtro": 0.6458736923672995
+      },
+      "Male": {
+        "ok": 0.9578729281767956,
+        "filtro": 0.5681975138121547
+      }
+    },
+    "n_por_grupo": {
+      "Black": 1556,
+      "East Asian": 1550,
+      "Indian": 1516,
+      "Latino_Hispanic": 1623,
+      "Middle Eastern": 1209,
+      "Southeast Asian": 1415,
+      "White": 2085
+    }
+  },
+  "falsas_aceptaciones": {
+    "umbral_far_0.1%_total": 0.6854402440786361,
+    "por_grupo": {
+      "Black": {
+        "pares": 508536,
+        "far_Equilibrada": 0.07657078358267655,
+        "far_Estricta": 0.0018818726697814904,
+        "far_umbral_comun": 0.0012290182012679536
+      },
+      "East Asian": {
+        "pares": 606651,
+        "far_Equilibrada": 0.0672347033137669,
+        "far_Estricta": 0.0016731201300253357,
+        "far_umbral_comun": 0.00112255646162291
+      },
+      "Indian": {
+        "pares": 575128,
+        "far_Equilibrada": 0.09946307604568026,
+        "far_Estricta": 0.002681142284847895,
+        "far_umbral_comun": 0.0016917973042522708
+      },
+      "Latino_Hispanic": {
+        "pares": 694431,
+        "far_Equilibrada": 0.05524234949188616,
+        "far_Estricta": 0.0009763389019211412,
+        "far_umbral_comun": 0.0007329741903803257
+      },
+      "Middle Eastern": {
+        "pares": 460320,
+        "far_Equilibrada": 0.05226581508515815,
+        "far_Estricta": 0.001051442474800139,
+        "far_umbral_comun": 0.0007994438651372958
+      },
+      "Southeast Asian": {
+        "pares": 469965,
+        "far_Equilibrada": 0.09977551519794027,
+        "far_Estricta": 0.00298532869469003,
+        "far_umbral_comun": 0.0019256753162469546
+      },
+      "White": {
+        "pares": 1271215,
+        "far_Equilibrada": 0.03449770495156209,
+        "far_Estricta": 0.0005113218456358681,
+        "far_umbral_comun": 0.0004137773704684101
+      }
+    }
+  },
+  "falsos_rechazos": {
+    "White": {
+      "personas": 1352,
+      "pares": 12161,
+      "tar_Equilibrada": 0.9974508675273415,
+      "tar_Estricta": 0.9917769920236823,
+      "tar_umbral_comun": 0.989803470109366
+    },
+    "Black": {
+      "personas": 89,
+      "pares": 579,
+      "tar_Equilibrada": 1.0,
+      "tar_Estricta": 0.9930915371329879,
+      "tar_umbral_comun": 0.9913644214162349
+    },
+    "Asian": {
+      "personas": 180,
+      "pares": 1423,
+      "tar_Equilibrada": 1.0,
+      "tar_Estricta": 0.9908643710470836,
+      "tar_umbral_comun": 0.9901616303583978
+    },
+    "Indian": {
+      "personas": 59,
+      "pares": 345,
+      "tar_Equilibrada": 1.0,
+      "tar_Estricta": 0.9971014492753624,
+      "tar_umbral_comun": 0.9971014492753624
+    }
+  }
+}

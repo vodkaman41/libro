@@ -1,0 +1,85 @@
+\section{Requerimientos}
+\label{sec:requerimientos}
+
+Los requerimientos de DimeQuién se derivan de la revisión de antecedentes y del marco teórico. Cada
+uno indica la sección de donde proviene.
+
+\subsection{Requerimientos funcionales}
+\label{sec:req-funcionales}
+
+La Tabla~\ref{tab:req-funcionales} presenta lo que el aplicativo hace para el usuario.
+
+% OJO RF-08. Hoy la app hace borrado lógico (PersonaDao.softDelete, activo = 0, el embedding queda en
+% la base). Para cumplir la supresión de la Ley 1581 el embedding debe borrarse. Decidir con el autor
+% si se corrige la app o se reescribe el requerimiento.
+% [H] para que las dos tablas no se pasen a la sección 3.4.
+\begin{table}[H]
+\centering
+\estilotabla
+\caption{Requerimientos funcionales}
+\label{tab:req-funcionales}
+\begin{tabular}{|L{1.3cm}|L{8.4cm}|L{4.0cm}|}
+\hline
+\textbf{Código} & \textbf{Requerimiento} & \textbf{Origen} \\
+\hline
+RF-01 & Identificar a las personas registradas que están frente a la cámara y decir su nombre en voz
+alta. & Antecedentes (\ref{sec:antecedentes}) \\
+\hline
+RF-02 & Anunciar como desconocida a una persona que no está registrada, sin asignarle ningún nombre. &
+Antecedentes (\ref{sec:antecedentes}) \\
+\hline
+RF-03 & Anunciar por voz cuando alguien llega o se va, sin repetir el anuncio mientras nadie cambie.
+& Reconocimiento sobre video (\ref{sec:video}) \\
+\hline
+RF-04 & Pedir la autorización de la persona antes de capturar su rostro. & Normativa de datos
+biométricos (\ref{sec:datos-biometricos}) \\
+\hline
+RF-05 & Capturar el rostro de la persona que se registra con instrucciones por voz, y descartar las
+capturas con mala postura, poca luz o desenfoque. & Calidad de la captura
+(\ref{sec:calidad-captura}) \\
+\hline
+RF-06 & Asignar el nombre de la persona dictándolo por voz, con la opción de escribirlo. &
+Interacción sin pantalla (\ref{sec:interaccion}) \\
+\hline
+RF-07 & Consultar las personas registradas y cambiar su nombre. & Antecedentes
+(\ref{sec:antecedentes}) \\
+\hline
+RF-08 & Eliminar a una persona registrada después de confirmarlo, y borrar sus datos del teléfono. &
+Normativa de datos biométricos (\ref{sec:datos-biometricos}) \\
+\hline
+RF-09 & Ajustar la velocidad de la voz. & Interacción sin pantalla (\ref{sec:interaccion}) \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Requerimientos no funcionales}
+\label{sec:req-no-funcionales}
+
+La Tabla~\ref{tab:req-no-funcionales} presenta las condiciones en que el aplicativo debe operar.
+
+\begin{table}[H]
+\centering
+\estilotabla
+\caption{Requerimientos no funcionales}
+\label{tab:req-no-funcionales}
+\begin{tabular}{|L{1.3cm}|L{8.4cm}|L{4.0cm}|}
+\hline
+\textbf{Código} & \textbf{Requerimiento} & \textbf{Origen} \\
+\hline
+RNF-01 & Funcionar en el teléfono sin INTERNET. & Antecedentes (\ref{sec:antecedentes}) \\
+\hline
+RNF-02 & Guardar solo los embeddings de las personas registradas, sin fotografías. & Normativa de
+datos biométricos (\ref{sec:datos-biometricos}) \\
+\hline
+RNF-03 & Poder usarse sin mirar la pantalla, por voz o con TalkBack. & Interacción sin pantalla
+(\ref{sec:interaccion}) \\
+\hline
+RNF-04 & No anunciar un nombre a más de 1 de cada 100 personas desconocidas, también en el grupo
+latino o hispano. & Observaciones finales (\ref{sec:cap2-observaciones}) \\
+\hline
+RNF-05 & Ejecutarse en un teléfono con Android 8.1 o superior, sin hardware adicional. &
+Antecedentes (\ref{sec:antecedentes}) \\
+\hline
+\end{tabular}
+\end{table}
+

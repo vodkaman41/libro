@@ -1,0 +1,30 @@
+% Curvas ilustrativas de FAR y FRR en función del umbral de distancia.
+% FAR sube con el umbral (acepta más) y FRR baja. Se cruzan en la EER.
+\begin{tikzpicture}
+  \begin{axis}[
+      width=11cm, height=6.2cm,
+      xmin=0, xmax=1, ymin=0, ymax=100,
+      xlabel={Umbral de distancia $\tau$},
+      ylabel={Tasa de error (\%)},
+      xtick={0,0.25,0.5,0.75,1}, xticklabels={0,,,,1},
+      ytick={0,25,50,75,100},
+      legend style={at={(0.5,1.03)}, anchor=south, legend columns=2, draw=none,
+                    font=\small},
+      tick label style={font=\small},
+      label style={font=\small},
+      samples=120, domain=0:1, thick
+    ]
+    \addplot[blue!75!black] {100/(1+exp(-(x-0.6)/0.045))};
+    \addlegendentry{FAR}
+    \addplot[red!75!black, dashed] {100/(1+exp((x-0.4)/0.045))};
+    \addlegendentry{FRR}
+    \pgfmathsetmacro{\eer}{100/(1+exp(0.1/0.045))}
+    \addplot[only marks, mark=*, mark size=2.5pt] coordinates {(0.5,\eer)};
+    \node[anchor=south west, font=\small] at (axis cs:0.51,{\eer+3}) {EER};
+    \draw[gray, densely dotted] (axis cs:0.5,0) -- (axis cs:0.5,\eer);
+    \node[font=\footnotesize, align=center, text=black!70] at (axis cs:0.16,55)
+      {Umbral bajo\\más rechazos\\de registrados};
+    \node[font=\footnotesize, align=center, text=black!70] at (axis cs:0.84,55)
+      {Umbral alto\\más aceptación\\de impostores};
+  \end{axis}
+\end{tikzpicture}

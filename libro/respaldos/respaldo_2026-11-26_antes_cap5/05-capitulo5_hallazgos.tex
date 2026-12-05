@@ -1,0 +1,44 @@
+
+\begin{itemize}
+  \item \textbf{El error que hay que medir es el nombre dado a un desconocido.} Quien no ve no tiene
+    cómo notar que el nombre que oye es equivocado, mientras que ante un conocido anunciado como
+    desconocido puede preguntarle quién es. Ninguna de las aplicaciones asistivas revisadas informa
+    cuántos desconocidos reciben un nombre. En DimeQuién esa tasa se fijó como límite antes de
+    elegir el umbral y se midió en el teléfono, donde fue del 0,29\,\%. El único desconocido que
+    recibió un nombre quedó a 0,01 del umbral. Registrados y desconocidos se separan, pero cerca del
+    umbral la separación es estrecha.
+  \item \textbf{El detector se elige por lo que entrega además del recuadro.} SCRFD tuvo el mayor
+    F1, 96,5\,\%, y ML Kit quedó 1,9 puntos por debajo. Se eligió ML Kit porque entrega los cinco
+    puntos del rostro, los ángulos de la cabeza, la apertura de los ojos y el seguimiento entre
+    cuadros, que usan la alineación, el filtro de pose y la presencia. Con SCRFD, cada uno de esos
+    datos habría exigido otro modelo en el teléfono.
+  \item \textbf{Entre extractores ligeros decide llevarlos al teléfono.} MobileFaceNet,
+    EdgeFace-XS y GhostFaceNet V1 dieron resultados equivalentes en LFW y en CFP-FP, con intervalos
+    de confianza que se solapan. La diferencia la hicieron la conversión a TensorFlow Lite, que
+    falló con EdgeFace-XS aunque es el más rápido de los tres en el computador, y el tamaño, porque
+    GhostFaceNet V1 tiene más parámetros y tarda el doble por rostro. En un proyecto parecido
+    conviene comprobar la conversión antes de comparar la exactitud.
+  \item \textbf{La calibración con fotografías anticipó el resultado en el teléfono.} El umbral y el
+    margen se eligieron simulando el aplicativo con LFW y FairFace, con el detector y el extractor
+    convertido del propio aplicativo. La simulación reconoció al 99,7\,\% de los registrados y el
+    teléfono al 99,0\,\%, con una tasa de desconocidos con nombre por debajo del 1\,\% fijado. El
+    registrado que no recibió su nombre lo descartó el filtro de pose, no una confusión con otra
+    persona. Con 350 desconocidos, el intervalo de confianza de esa tasa llega al 1,6\,\%, así que
+    el resultado es coherente con la calibración pero no basta para confirmarla.
+  \item \textbf{El tiempo del aviso lo fija la confirmación y no el cálculo.} Detectar, preparar y
+    extraer un rostro toma unos 60\,ms en mediana, y el nombre empieza a sonar a los 393\,ms. La
+    diferencia es la espera de tres cuadros seguidos y de dos lecturas con el mismo nombre, que
+    evita anunciar un nombre por un cuadro difícil. El aviso de desconocido, que no espera esa
+    confirmación, llega a los 308\,ms. Para avisar antes sirve más ajustar esa espera que buscar un
+    modelo más rápido, a cambio de perder parte de esa protección.
+  \item \textbf{El registro con autorización cabe en un flujo guiado por voz.} Ninguno de los
+    antecedentes describe cómo obtiene el consentimiento de las personas que registra. En DimeQuién
+    la autorización se pide de viva voz antes de encender la cámara, el registro no exige
+    reentrenar ningún modelo y eliminar a una persona borra todos sus datos, como pide la Ley 1581
+    de 2012. Los seis participantes respondieron 5 a que el aplicativo pidió la autorización y a que
+    registraron a una persona en menos de 2\,min.
+  \item \textbf{La interacción por voz es lo que más falta mejorar.} Las dos medias más bajas de la
+    encuesta, de 4,3, fueron las de los comandos por voz y el uso sin depender de la pantalla, y las
+    preguntas del reconocimiento tuvieron medias de 4,5 a 5,0. Los participantes valoraron mejor el
+    reconocimiento que la forma de manejar el aplicativo.
+\end{itemize}

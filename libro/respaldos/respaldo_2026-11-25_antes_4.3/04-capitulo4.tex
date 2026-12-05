@@ -1,0 +1,783 @@
+\chapter{Pruebas, validación y conclusiones}
+\label{cap:pruebas}
+% Título y secciones 4.1 a 4.5 fijados por el revisor (autor, 2026-11-23). No cambiarlos.
+
+% Esqueleto del 2026-11-23. Estructura de recursos/Tabla de contenido.md (4.1 a 4.5) con el
+% contenido de pruebas/propuesta-encuesta.md (instrumentos A a E) y pruebas/fundamentos-validacion-
+% con-usuarios.md (fuentes de cada decisión). Las secciones sin texto llevan en comentario qué deben
+% contener. Regla del revisor: ninguna sección se entrega vacía, así que antes de enviar el capítulo
+% hay que escribirlas o quitarlas del avance.
+% Diferencia con el Cap. 3: las pruebas del Cap. 3 comparan modelos con datasets públicos antes de
+% implementarlos. Las de este capítulo prueban el aplicativo terminado en el teléfono.
+
+\section{Introducción}
+\label{sec:cap4-intro}
+
+En este capítulo se presentan las pruebas del aplicativo DimeQuién ya implementado, en el teléfono
+inteligente. Las pruebas de integración comprueban que los módulos funcionan juntos y que el
+aplicativo cumple sus requerimientos funcionales y no funcionales. Las
+pruebas cuantitativas miden la precisión del algoritmo de reconocimiento en el teléfono, con su
+cámara, y cuánto tarda y cuánto consume mientras reconoce. Las pruebas con usuarios observan si personas con discapacidad visual logran reconocer,
+registrar y gestionar a otras personas con el aplicativo, y cómo lo valoran. El capítulo cierra con
+unas conclusiones sobre lo que las pruebas muestran.
+
+\section{Pruebas de integración}
+\label{sec:pruebas-integracion}
+
+% Organización (autor, 2026-11-24): cada módulo abre con un párrafo que dice qué se probó y qué
+% resultó, y la ficha (tabla de pasos, \fichaintegracion en main.tex) queda como detalle. Una sola
+% figura, la de reconocimiento, porque las demás repetían pantallas del Cap. 3. Resultados del
+% 2026-11-24 en pruebas/integracion/resultados-4.2.md. Decisiones del autor: el tapado del lente
+% cuenta como el paso de presencia, y la gestión se da por comprobada con la base de datos. El
+% modelo convertido y los errores de orden de colores y RANSAC no van en el libro.
+Las pruebas de integración comprueban cada función del aplicativo de principio a fin en el teléfono,
+con todos sus módulos activos. Reconocer a una persona, por ejemplo, exige que la cámara, el
+detector, el extractor, la base de datos y la voz trabajen juntos. Se diseñó una prueba por módulo a
+partir de sus requerimientos funcionales, y cada paso tiene un resultado esperado tomado de los
+criterios de aceptación de las historias de usuario.
+
+Los rostros que observa la cámara son fotografías de LFW (Labeled Faces in the Wild)
+\cite{huang2007lfw}, una base pública de fotografías de rostros, presentadas en un monitor frente al
+teléfono. Así cada prueba se puede repetir con la misma entrada si hay que corregir el aplicativo.
+En las pruebas aparecen tres personas.
+
+\begin{itemize}
+  \item A se registra con una fotografía y se reconoce con otra.
+  \item B no se registra, y hace de persona desconocida.
+  \item C se registra durante la Guía.
+\end{itemize}
+
+Entre dos fotografías distintas el monitor pasa a negro hasta que el aplicativo dice ``No veo a
+nadie''. Sin esa pausa, ML Kit seguiría el rostro nuevo como si fuera el anterior y el aplicativo
+conservaría el nombre ya confirmado. Con personas reales esto no ocurre, porque una persona no
+reemplaza a otra en el mismo lugar de un cuadro al siguiente. El uso con personas reales frente a
+la cámara se evalúa en las pruebas con usuarios.
+
+Todas las pruebas se hicieron el 24 de noviembre de 2026, en modo avión, con un Samsung Galaxy A56
+(SM-A566E) con Android 16, procesador Exynos 1580 de 64 bits y 8\,GB de memoria RAM, y con la
+versión 1.0 del aplicativo. La pantalla se grabó con su audio para anotar lo que dijo el
+aplicativo, y en los pasos que lo piden se copió la base de datos del teléfono al computador.
+
+Además de las personas y la configuración, la base de datos tiene una tabla \texttt{log} con una
+fila por cada comprobación de Visión, con su hora, el resultado, la persona más cercana, su
+distancia y el umbral usado. La distancia mide qué tan distinto es el embedding del rostro del de
+una persona registrada, y el aplicativo da el nombre solo si es menor que el umbral, que en la
+configuración por defecto es 0,67. La tabla no guarda imágenes ni embeddings.
+
+\subsection{Módulo de configuración}
+\label{sec:integracion-configuracion}
+
+La prueba del módulo de configuración cambia la velocidad de la voz y la sensibilidad, reinicia el
+aplicativo y restaura los valores (Tabla~\ref{tab:ficha-configuracion}). Los seis pasos cumplen. La
+base de datos guarda cada ajuste y lo conserva al reiniciar, con la velocidad en 0,75 y el umbral en
+0,60, y la tabla \texttt{log} muestra que la decisión de identidad usa el umbral elegido en
+Configuración. Al restaurar los valores, el umbral vuelve a 0,67 y la velocidad a 1,0. El módulo
+cumple su requerimiento.
+
+\fichaintegracion[!htbp]{Prueba de integración del módulo de configuración}{tab:ficha-configuracion}
+{Permitir ajustar la velocidad de la voz, la sensibilidad, la exigencia y el rendimiento.}
+{Comprobar que cada ajuste se guarda en la base de datos y que lo usan la voz y el algoritmo de
+reconocimiento.}
+{1. Cambiar Velocidad de voz a Lenta & El diálogo muestra Lenta & Cumple. La velocidad queda en
+0,75 \\ \hline
+2. Ir a Visión con A en el monitor & El nombre se dice más despacio & Cumple \\ \hline
+3. Cambiar Sensibilidad a Estricta & Sensibilidad muestra Estricta & Cumple. El umbral queda en
+0,60 \\ \hline
+4. Volver a Visión con A y sacar la base de datos & La tabla \texttt{log} registra un umbral de
+0,60 & Cumple. A sigue reconocida, con distancias de 0,40 a 0,51 \\ \hline
+5. Cerrar y abrir el aplicativo & Los ajustes se conservan & Cumple \\ \hline
+6. Restaurar valores & Todos los ajustes vuelven a sus valores por defecto & Cumple. Umbral de 0,67
+y velocidad de 1,0 \\ \hline}
+
+\subsection{Módulo de documentación}
+\label{sec:integracion-documentacion}
+
+La prueba del módulo de documentación recorre las cuatro lecciones de la Guía
+(Tabla~\ref{tab:ficha-documentacion}). Los seis pasos cumplen. La lección 2 abre Agregar persona
+con el encabezado de la Guía, y C queda en la tabla \texttt{personas} con el nombre Carlos, como
+cualquier otra persona registrada. En la lección 3 se presentó la misma fotografía del registro,
+así que la prueba comprueba el paso de una lección a otra. El reconocimiento con otra fotografía de
+la misma persona se comprueba en el módulo de reconocimiento facial. El módulo cumple su
+requerimiento.
+
+\fichaintegracion{Prueba de integración del módulo de documentación}{tab:ficha-documentacion}
+{Ofrecer una guía que enseñe a usar el aplicativo.}
+{Comprobar que la Guía usa las pantallas reales de Agregar persona y Visión, y que la persona
+registrada en la segunda lección se reconoce en la tercera.}
+{1. Abrir la Guía desde el Menú de inicio & Dice la explicación de la lección 1 & Cumple \\ \hline
+2. En la lección 1, decir ``sí'' después del tono & Da la lección por lograda & Cumple \\ \hline
+3. En la lección 2, registrar a C & El encabezado dice ``Guía · Lección 2 de 4'' y guarda a la
+persona & Cumple. C queda guardada como Carlos \\ \hline
+4. En la lección 3, apuntar a C & Dice el nombre de la persona & Cumple. La Guía dice ``Muy bien''
+\\ \hline
+5. En la lección 4, deslizar dos dedos hacia la derecha & Cambia de pantalla y da la lección por
+lograda & Cumple \\ \hline
+6. Decir ``empezar'' & Termina en Visión & Cumple \\ \hline}
+
+\subsection{Módulo de reconocimiento facial}
+\label{sec:integracion-reconocimiento}
+
+La prueba del módulo de reconocimiento facial presenta a A, que ya estaba registrada con el nombre
+Obdula, a B, que no lo está, y a las dos juntas (Tabla~\ref{tab:ficha-reconocimiento} y
+Figura~\ref{fig:prueba-reconocimiento}). Los seis pasos cumplen. En la tabla \texttt{log}, las
+lecturas de A quedan entre 0,41 y 0,60 y las de B en 1,00 o más, a los dos lados del umbral de
+0,67. Con las dos fotografías juntas el aplicativo dice ``Obdula. Una persona que no conozco'' en
+un solo anuncio.
+
+El nombre de A se dijo una sola vez en los 20\,s que estuvo a la vista. Al tapar el lente unos
+2\,s el aplicativo pasó a ``No veo a nadie'', y al destaparlo dijo el nombre una vez más, como
+corresponde a una persona que se va y vuelve. Con el lente tapado menos de un segundo el resultado
+fue el mismo. Al destaparlo la cámara reajusta la exposición durante unos 0,5\,s, y el rostro deja
+de verse más tiempo que la ausencia temporal de 650\,ms. En los dos casos el nombre se repite una
+vez, y no de forma continua. El módulo cumple sus requerimientos.
+
+\fichaintegracion{Prueba de integración del módulo de reconocimiento facial}{tab:ficha-reconocimiento}
+{Detectar los rostros que aparecen frente a la cámara.\newline
+Reconocer a las personas registradas y anunciar su nombre.\newline
+Anunciar como desconocidas a las personas que no están registradas.\newline
+No repetir el anuncio mientras las mismas personas sigan frente a la cámara.}
+{Comprobar la cadena completa, de la cámara al detector, el extractor, la decisión con las personas
+guardadas en la base de datos y la voz.}
+{1. Abrir Visión con el monitor en negro & Dice ``No veo a nadie'' & Cumple
+(Figura~\ref{fig:prueba-reconocimiento}a) \\ \hline
+2. Mostrar la segunda fotografía de A durante 20\,s y sacar la base de datos & Dice su nombre una
+sola vez, con lecturas de su identificador y distancia menor que el umbral & Cumple
+(Figura~\ref{fig:prueba-reconocimiento}b). Distancias de 0,41 a 0,60 \\ \hline
+3. Mostrar la fotografía de B & Dice ``Una persona que no conozco'' & Cumple
+(Figura~\ref{fig:prueba-reconocimiento}c). Distancias de 1,00 o más \\ \hline
+4. Mostrar las fotografías de A y de B lado a lado & Dice el nombre seguido de ``Una persona que no
+conozco'' en un solo anuncio & Cumple (Figura~\ref{fig:prueba-reconocimiento}d) \\ \hline
+5. Con A en el monitor, tapar el lente con la mano unos 2\,s y destaparlo & Pasa a ``No veo a
+nadie'' y al destapar dice el nombre una vez & Cumple. Pasa a ``No veo a nadie'' a los 1,7\,s \\
+\hline
+6. Pasar el monitor a negro & Dice ``No veo a nadie'' & Cumple \\ \hline}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.75\linewidth]{capturas/fig-prueba-reconocimiento.png}
+\caption[Capturas de la prueba del módulo de reconocimiento facial]{Capturas de la prueba del módulo de reconocimiento facial.}
+\label{fig:prueba-reconocimiento}
+\end{figure}
+
+\subsection{Módulo de registro y gestión de personas}
+\label{sec:integracion-registro}
+
+La prueba del registro empezó con la base de datos vacía (Tabla~\ref{tab:ficha-registro}). Los ocho
+pasos cumplen. Al decir ``no'', la cámara sigue apagada y la tabla \texttt{personas} sigue sin
+filas. Con A y B en el cuadro el aplicativo pide apuntar a una sola persona, y con A sola reúne las
+capturas, confirma el nombre y guarda una fila con el nombre, un embedding de 512 números y la
+fecha. Un segundo registro con el mismo nombre no crea otra fila. En la confirmación se notó que el
+reconocedor de voz entendió ``Obdula'' en lugar de ``Abdullah'', un error que el usuario corrige
+repitiendo el dictado o escribiendo el nombre.
+
+\fichaintegracion{Prueba de integración del registro de personas}{tab:ficha-registro}
+{Solicitar la autorización de la persona antes de registrarla.\newline
+Registrar a una persona nueva con instrucciones por voz.\newline
+Recibir nombres por voz o por teclado.}
+{Comprobar el flujo completo, de la autorización a la captura guiada, la fusión, el guardado en la
+base de datos y el reconocimiento en Visión.}
+{1. Abrir Agregar persona & Pide la autorización con la cámara apagada & Cumple \\ \hline
+2. Decir ``no'' y sacar la base de datos & Dice ``Sin su permiso no puedo guardar su cara'', la
+cámara sigue apagada y la tabla \texttt{personas} no cambia & Cumple. La tabla sigue sin filas \\
+\hline
+3. Decir ``sí'' & Enciende la cámara & Cumple \\ \hline
+4. Mostrar las fotografías de A y de B lado a lado & Dice ``Apunta a una sola persona'' & Cumple
+\\ \hline
+5. Mostrar solo la primera fotografía de A & Dice ``Ya tengo las fotos'' & Cumple \\ \hline
+6. Dictar su nombre y decir ``sí'' & Repite el nombre y dice ``Guardé a'' seguido del nombre &
+Cumple. Se dictó ``Abdullah'' y se entendió ``Obdula'' \\ \hline
+7. Repetir el registro con el mismo nombre, escrito con el teclado & Dice ``Ya hay alguien con ese
+nombre'' & Cumple, sin guardar una segunda fila \\ \hline
+8. Ir a Visión con la segunda fotografía de A & Dice el nombre de la persona & Cumple. Distancias
+de 0,407 a 0,422 \\ \hline}
+
+La prueba de la gestión de personas se hizo con siete personas registradas
+(Tabla~\ref{tab:ficha-gestion}). Los seis pasos cumplen. La lista se lee por voz de cinco en cinco,
+el nombre de C pasa de Carlos a Camilo en la base de datos y, al eliminarla, su fila desaparece de
+la tabla \texttt{personas}. Las lecturas de la tabla \texttt{log} que la nombraban quedan sin
+persona, así que no queda registro de a quién se reconoció. El módulo de registro y gestión de
+personas cumple sus requerimientos.
+
+\fichaintegracion{Prueba de integración de la gestión de personas}{tab:ficha-gestion}
+{Permitir consultar las personas registradas.\newline
+Permitir editar el nombre de una persona registrada.\newline
+Permitir eliminar a una persona registrada.}
+{Comprobar que la lista, el cambio de nombre y la eliminación leen y modifican la base de datos.}
+{1. Con siete personas registradas, abrir Personas & Dice ``Hay 7 personas'' & Cumple \\ \hline
+2. Decir ``lista'' y luego ``siguiente'' & Lee cinco nombres y luego los dos restantes & Cumple \\
+\hline
+3. Decir el nombre de C & Abre su detalle & Cumple \\ \hline
+4. Decir ``editar'', dictar el nombre nuevo y decir ``sí'' & Pregunta ``¿Cambiar el nombre a''
+seguido del nombre, y lo guarda & Cumple. Pasa de Carlos a Camilo \\ \hline
+5. En el detalle de C, decir ``eliminar'' y confirmar & Pregunta ``¿Eliminar a'' seguido del
+nombre, y la borra & Cumple. Se confirmó tocando Eliminar \\ \hline
+6. Sacar la base de datos & Su fila ya no está en la tabla \texttt{personas} & Cumple \\ \hline}
+
+Al preparar la lista de siete personas, las cinco adicionales se registraron por error con la
+misma fotografía. Esto mostró que el aplicativo permite registrar el mismo rostro con nombres
+distintos, porque impide repetir un nombre pero no un rostro. En ese caso la persona más cercana y
+la segunda quedan casi a la misma distancia, y la regla del margen, que exige una diferencia del
+20\,\% entre las dos para dar un nombre, a veces da uno de los nombres y a veces responde que es un
+desconocido.
+
+\ifmostrarfichas
+% Sin ejecutar (2026-11-24). Toda la subsección queda oculta hasta tener los resultados, para no
+% entregar una sección vacía. Al ejecutarla, abrir con un párrafo de resultado como los demás.
+\subsection{Interacción por voz y gestos}
+\label{sec:integracion-interaccion}
+
+\fichaintegracion{Prueba de integración de la interacción por voz y gestos}{tab:ficha-interaccion}
+{Recibir comandos por voz, y nombres por voz o por teclado.\newline
+Comunicar sus avisos e instrucciones por voz.\newline
+Permitir navegar entre pantallas con gestos táctiles propios del aplicativo.}
+{Comprobar que el reconocedor de comandos, la voz del aplicativo, TalkBack y los gestos funcionan
+juntos con la navegación.}
+{1. En cada pantalla, tocar Hablar y decir cada palabra que sirve ahí según la tabla de palabras &
+Suena el tono, el botón dice ``Escuchando'' y el aplicativo hace lo que indica la tabla & Por
+ejecutar \\ \hline
+2. Desde otra pantalla, decir ``visión'', ``guía'', ``menú'' y ``configuración'' & Cada palabra
+lleva a la pantalla que nombra & Por ejecutar \\ \hline
+3. Sin TalkBack, hacer cada gesto de la tabla de gestos & Cada gesto lleva a la pantalla indicada &
+Por ejecutar \\ \hline
+4. Con TalkBack, reconocer a A en Visión y abrir Agregar persona & Habla únicamente TalkBack, y lee
+el recuadro de Visión cada vez que cambia & Por ejecutar \\ \hline
+5. Negar el permiso de micrófono & Lo dice en voz alta, y las opciones se eligen tocando la pantalla
+& Por ejecutar \\ \hline}
+
+\subsection{Requerimientos no funcionales}
+\label{sec:verificacion-rnf}
+
+% Oculta hasta medir accesibilidad, memoria y almacenamiento con 30 personas. Almacenamiento con 0
+% personas medido en el APK de depuración (81,5 MB más 58,2 MB de datos). El autor decidió no
+% tocar el requerimiento por ahora (2026-11-24), medir otra vez con la versión final.
+La Tabla~\ref{tab:verificacion-rnf} muestra cómo se verificó cada requerimiento no funcional y su
+resultado.
+
+\begin{table}[htbp]
+\centering
+\estilotabla
+\caption[Verificación de los requerimientos no funcionales]{Verificación de los requerimientos no funcionales.}
+\label{tab:verificacion-rnf}
+\begin{tabular}{|L{2.6cm}|L{8.0cm}|L{2.4cm}|}
+\hline
+\textbf{Requerimiento} & \textbf{Cómo se verificó} & \textbf{Resultado} \\
+\hline
+Conectividad & La lista de permisos del aplicativo instalado no incluye INTERNET, que el manifiesto
+quita de forma explícita, y todas las pruebas se hicieron en modo avión & Cumple \\
+\hline
+Privacidad & La tabla \texttt{personas} guarda el identificador, el nombre, el embedding de 512
+números y la fecha de registro, y la carpeta del aplicativo no tiene imágenes & Cumple \\
+\hline
+Accesibilidad & Prueba de la interacción por voz y gestos & Por ejecutar \\
+\hline
+Plataforma & El aplicativo se ejecutó en el teléfono de pruebas, con Android 16 y procesador de 64
+bits. Su versión mínima es Android 8.1 & Cumple \\
+\hline
+Almacenamiento & Tamaño instalado con 0 y con 30 personas registradas & Por ejecutar \\
+\hline
+Memoria & Pico de memoria RAM medido en las pruebas cuantitativas & Por ejecutar \\
+\hline
+Versiones & Las versiones de las bibliotecas en los archivos de compilación del APK probado coinciden
+con la Tabla~\ref{tab:versiones} & Cumple \\
+\hline
+\end{tabular}
+\end{table}
+\fi
+% Gama baja no se probó (no hay teléfono). Se declara como límite en las conclusiones del capítulo.
+
+\section{Pruebas cuantitativas}
+\label{sec:pruebas-cuantitativas}
+
+% Método escrito el 2026-11-23, antes de medir (protocolo en
+% pruebas/protocolo-pruebas-integracion-cuantitativas.md, P1 y P2). Los resultados se agregan al
+% final de cada subsección cuando se hagan las corridas. Si el montaje cambia al ejecutar, se
+% actualiza este texto.
+Las pruebas cuantitativas miden el algoritmo de reconocimiento facial ya implementado, con la
+cámara, el procesador y la configuración por defecto del teléfono. Responden dos preguntas, qué tan
+bien reconoce el aplicativo y cuánto tarda y consume mientras lo hace. Los modelos y los valores de
+decisión se eligieron con fotografías procesadas en un computador y con galerías de diez personas
+registradas. Estas pruebas repiten la medición con la cámara del teléfono y agregan una galería de
+30 personas.
+
+Las dos pruebas se hicieron con un banco de prueba con pantalla, en el que el teléfono observa
+fotografías de rostros que un computador presenta en un monitor (Figura~\ref{fig:banco}). Con este
+montaje se pueden presentar cientos de rostros en las mismas condiciones y repetir la prueba
+cuantas veces haga falta, algo que no es posible con personas frente a la cámara. Su límite es
+que los rostros son fotografías planas, a una distancia fija y con la luz del monitor.
+
+\begin{figure}[htbp]
+\centering
+% figura_banco de figuras/capturas/armar_figuras.py (2026-11-23).
+\includegraphics[width=0.9\linewidth]{capturas/fig-banco.png}
+\caption[Banco de prueba con pantalla]{Banco de prueba con pantalla.}
+\label{fig:banco}
+\end{figure}
+
+El monitor se usa con el brillo al máximo, en un cuarto iluminado sin reflejos sobre la pantalla.
+El teléfono va en un soporte frente al monitor, a la distancia en que el rostro ocupa entre el 25
+y el 40\,\% del ancho de la imagen de Visión, y con el aplicativo en su configuración por defecto,
+es decir, sensibilidad Normal, con umbral de 0,67 y margen de 20\,\%, Rendimiento Equilibrado y
+Exigencia Normal. El teléfono está en modo avión durante toda la prueba. Un programa en el
+computador presenta las fotografías, guarda la hora exacta en que aparece cada una y graba con el
+micrófono lo que dice el aplicativo. Teléfono y computador toman la hora de la red, para que sus
+registros se puedan cruzar.
+
+Cada fotografía se muestra 3\,s, precedida de 1,5\,s de pantalla negra. La pantalla negra evita
+que el aplicativo trate dos fotografías seguidas como un mismo rostro. ML Kit sigue un rostro de
+un cuadro al siguiente con su identificador de seguimiento, y una vez confirmado el nombre el
+aplicativo lo conserva mientras ese rostro siga a la vista. Con 1,5\,s sin rostro se superan la
+espera de 350\,ms y la ausencia temporal de 650\,ms del nivel Normal, así que cada fotografía
+empieza como un rostro nuevo.
+
+Las metas de la Tabla~\ref{tab:metas-cuantitativas} se fijaron antes de hacer las pruebas y no se
+ajustaron después.
+
+\begin{table}[htbp]
+\centering
+\estilotabla
+\caption[Metas de las pruebas cuantitativas]{Metas de las pruebas cuantitativas.}
+\label{tab:metas-cuantitativas}
+\begin{tabular}{|L{1.0cm}|L{9.2cm}|L{2.8cm}|}
+\hline
+\textbf{Meta} & \textbf{Condición} & \textbf{Prueba} \\
+\hline
+M1 & El nombre empieza a sonar en 2\,s o menos desde que aparece el rostro (mediana) & Tiempo y consumo \\
+\hline
+M2 & El aviso cambia en 2\,s o menos desde que el rostro desaparece (mediana) & Tiempo y consumo \\
+\hline
+M3 & Una comprobación se procesa en 300\,ms o menos (percentil 90) & Tiempo y consumo \\
+\hline
+M4 & Se reconoce al menos al 95\,\% de los registrados, con la galería de 10 & Precisión \\
+\hline
+M5 & Menos del 1\,\% de los desconocidos recibe un nombre, con 95\,\% de confianza y la galería de 10 & Precisión \\
+\hline
+M6 & La batería baja menos de 15 puntos porcentuales por hora & Tiempo y consumo \\
+\hline
+M7 & El pico de memoria RAM es menor que 1\,GB & Tiempo y consumo \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Precisión del reconocimiento en el teléfono}
+\label{sec:precision-telefono}
+
+Esta prueba mide qué tan seguido el aplicativo da el nombre correcto a una persona registrada y qué
+tan seguido le da un nombre a una persona desconocida. Como en la selección de los modelos, se usan
+fotografías de LFW (Labeled Faces in the Wild) \cite{huang2007lfw} para los registrados y de
+FairFace \cite{karkkainen2021fairface} para los desconocidos. Todas se eligieron al azar con una
+semilla fija, para que la prueba se pueda repetir con las mismas fotografías.
+
+Los registrados son 30 personas de LFW con al menos seis fotografías. Cada una se registró en
+Agregar persona mostrando su primera fotografía en el monitor, con un nombre de P01 a P30 escrito
+con el teclado. Ese registro equivale al de una persona real, que se registra en una sola sesión
+frente a la cámara. Las fotografías segunda a sexta de cada registrado, cinco por persona, se usan
+como consultas, es decir, como si la persona volviera a aparecer frente al teléfono. Los
+desconocidos son 350 fotografías de adultos de FairFace, 50 de cada uno de sus siete grupos
+demográficos.
+
+Se hicieron dos corridas, una con los diez primeros registrados y otra con los 30
+(Tabla~\ref{tab:corridas-banco}). En cada corrida las fotografías se presentan en un orden
+mezclado al azar. Los desconocidos son los mismos en las dos, de modo que la diferencia entre ellas
+se debe al tamaño de la galería.
+
+\begin{table}[htbp]
+\centering
+\estilotabla
+\caption[Corridas del banco de prueba]{Corridas del banco de prueba.}
+\label{tab:corridas-banco}
+\begin{tabular}{|L{2.6cm}|L{2.6cm}|L{2.6cm}|L{2.2cm}|L{2.2cm}|}
+\hline
+\textbf{Galería} & \textbf{Consultas de registrados} & \textbf{Desconocidos} & \textbf{Fotografías} & \textbf{Duración} \\
+\hline
+10 personas & 50 & 350 & 400 & 30\,min \\
+\hline
+30 personas & 150 & 350 & 500 & 38\,min \\
+\hline
+\end{tabular}
+\end{table}
+
+Los datos salen de la tabla \texttt{log} de la base de datos del aplicativo, que guarda una fila
+por cada comprobación de Visión con su hora, el identificador del rostro, el resultado, la persona
+reconocida y su distancia. Cada fila se asigna a la fotografía que estaba en el monitor a esa hora.
+Con esas filas se calculan cuatro tasas. La TPIR (True Positive Identification Rate) es la fracción
+de consultas de registrados que reciben su nombre correcto. La de nombre equivocado es la fracción
+de consultas de registrados que reciben el nombre de otro registrado. La de sin respuesta es la
+fracción de fotografías que no dan ninguna lectura en sus 3\,s, porque el rostro no se detectó o no
+pasó los filtros de pose o calidad. La FPIR (False Positive Identification Rate) es la fracción de
+desconocidos que reciben el nombre de algún registrado, en total y en cada grupo de FairFace.
+
+Las tasas se calculan de dos formas. Por lectura cuenta cada comprobación, y mide el algoritmo. Por
+anuncio aplica la regla de presencia del aplicativo, que confirma un nombre cuando dos lecturas
+seguidas coinciden, y mide lo que oiría el usuario. Cada tasa se informa con su intervalo de
+confianza del 95\,\%, calculado con el método de Wilson \cite{wilson1927probable}. Si ningún
+desconocido recibe un nombre, el límite superior de la FPIR se obtiene con la regla del tres, que
+divide 3 entre el número de intentos \cite{hanley1983if}. Con 350 desconocidos ese límite es del
+0,86\,\%, de modo que cero errores permiten afirmar con 95\,\% de confianza que la FPIR es menor
+que 1\,\%, como pide la meta M5.
+
+% Resultados por escribir: tabla con TPIR, nombre equivocado, sin respuesta y FPIR, por lectura y
+% por anuncio, para las galerías de 10 y 30, con intervalos. FPIR por grupo de FairFace. Comparación
+% con la calibración (TPIR 98,5 % con una fotografía de registro, FPIR 0,62 % en el peor grupo).
+
+\subsection{Tiempo y consumo}
+\label{sec:tiempo-consumo}
+
+Esta prueba mide cuánto tarda el aplicativo en reconocer y en avisar, y cuánto consume, durante las
+mismas corridas del banco de prueba. Los tiempos se informan con su mediana y su percentil 90, el
+valor que no supera el 90\,\% de las mediciones.
+
+El tiempo de cada comprobación sale de la tabla \texttt{log}, que guarda cuánto tardó el
+procesamiento completo de un rostro. Para separarlo por etapas se usó el diagnóstico del
+aplicativo, que durante 60\,s registra el tiempo de cada etapa de cada comprobación. Se activó
+cinco veces al inicio de la corrida con la galería de 10, y se midieron la detección de ML Kit, la
+preparación del recorte, la inferencia de MobileFaceNet y la decisión.
+
+El tiempo hasta el aviso se mide desde que aparece la fotografía de un registrado hasta que empieza
+a sonar su nombre, con la hora de cada fotografía y el audio grabado. El cambio del aviso se mide
+desde que la fotografía se apaga hasta que empieza a sonar el aviso nuevo. Estos dos tiempos
+incluyen todo lo que espera el aplicativo antes de hablar, como los tres cuadros seguidos para
+aceptar un rostro y las dos lecturas para confirmar un nombre.
+
+El consumo se midió en Rendimiento Equilibrado. Para la batería, el teléfono empezó al 100\,\%, con
+el brillo de la pantalla fijo, y se anotó el porcentaje al inicio y al final de una hora de
+corridas. La memoria RAM se midió con el Profiler de Android Studio \cite{androidprofiler}, que
+registra la memoria del aplicativo mientras se usa, y se tomó el valor máximo en Visión durante una
+corrida y en Agregar persona durante un registro. El almacenamiento es el tamaño del aplicativo
+instalado, con 0 y con 30 personas registradas.
+
+% Resultados por escribir: tabla de tiempos por etapa y por comprobación (mediana y percentil 90),
+% tiempo hasta el aviso y cambio del aviso, batería por hora, pico de RAM y almacenamiento, cada
+% uno frente a su meta.
+
+\section{Pruebas con usuarios}
+\label{sec:pruebas-usuarios}
+
+% Marco: ISO 9241-11 (eficacia, eficiencia y satisfacción) y dos características de calidad en uso
+% de ISO/IEC 25022 (ausencia de riesgo y cobertura de contexto). Fuentes en
+% pruebas/fundamentos-validacion-con-usuarios.md.
+
+\subsection{Diseño de la prueba}
+\label{sec:diseno-prueba-usuarios}
+
+% Escrito el 2026-11-23 desde pruebas/propuesta-encuesta.md, antes de las sesiones. Pendientes del
+% autor que el texto todavía no afirma: quién lee la encuesta (sesgo de Dell et al., idealmente otra
+% persona), los cambios al consentimiento (duración de 15 a 45 min y grabación de video) y la
+% entrevista cognitiva de los ítems con dos personas (Willis). Al decidirlos, agregarlos aquí.
+La prueba con usuarios evalúa la usabilidad del aplicativo, que la norma ISO 9241-11 define como el
+grado en que unos usuarios logran sus objetivos con eficacia, eficiencia y satisfacción en un
+contexto de uso \cite{iso2018usability}. A esos tres factores se suman dos características de la
+calidad en uso de ISO/IEC 25022 \cite{iso2016qualityinuse}. La primera es la ausencia de riesgo, que
+en DimeQuién corresponde a no dar el nombre de una persona equivocada. La segunda es la cobertura de
+contexto, que obliga a declarar en qué condiciones valen los resultados.
+
+La prueba parte de preguntas de investigación, como recomiendan Rubin y Chisnell
+\cite{rubin2008handbook}, y cada pregunta es una de las promesas del trabajo
+(Tabla~\ref{tab:preguntas-investigacion}). Cada una se responde con lo que se observa en las tareas
+y con lo que la persona responde en los cuestionarios.
+
+\begin{table}[htbp]
+\centering
+\estilotabla
+\caption[Preguntas de investigación de la prueba con usuarios]{Preguntas de investigación de la prueba con usuarios.}
+\label{tab:preguntas-investigacion}
+\begin{tabular}{|L{0.8cm}|L{8.4cm}|L{3.8cm}|}
+\hline
+\textbf{\#} & \textbf{Pregunta} & \textbf{Se responde con} \\
+\hline
+P1 & ¿La persona sabe quién está frente a ella? & E1, ítem 1 \\
+\hline
+P2 & ¿Sabe cuándo hay alguien desconocido? & E2, ítem 2 \\
+\hline
+P3 & ¿Se entera cuando alguien aparece, aunque llegue en silencio? & E2, ítems 1 y 2 \\
+\hline
+P4 & ¿Se entera, por el cambio del aviso, cuando el interlocutor ya no está frente a la cámara? & E3, ítem 3 \\
+\hline
+P5 & ¿Puede registrar a alguien en el teléfono, guiado por audio y con su autorización? & T1, T5, ítem 4 \\
+\hline
+P6 & ¿El audio le ayuda a corregir la captura del rostro? & T1, ítem 4 \\
+\hline
+P7 & ¿El aplicativo evita decir nombres equivocados? & E1, E2, E4 y E6, ítem 5 \\
+\hline
+P8 & ¿Lo usaría sin INTERNET, con los rostros guardados únicamente en el teléfono? & Ítems 6 y 7 \\
+\hline
+P9 & ¿Le ayuda a iniciar una conversación y a saber quién está antes de hablar? & Ítems 8 y 9 \\
+\hline
+P10 & ¿Puede manejarlo por voz? & T1, T5, E5, ítems 13 y 14 \\
+\hline
+P11 & ¿Puede borrar a una persona y sus datos? & T4 \\
+\hline
+P12 & ¿Le toma un tiempo razonable reconocer y registrar? & Tiempos de E1 y T1, ítems 11 y 12 \\
+\hline
+P13 & ¿Es usable en general? & SEQ, SUS, ítem 10 \\
+\hline
+\end{tabular}
+\end{table}
+
+Participaron 20 personas, un número con el que una prueba de usabilidad encuentra entre el 90 y el
+97\,\% de los problemas \cite{faulkner2003beyond}. De cada participante se registró su condición
+visual, si usa TalkBack, con qué frecuencia usa un teléfono inteligente, si tiene datos móviles todo
+el tiempo y su rango de edad.
+
+En cada sesión hubo, además del participante, tres tipos de personas a reconocer
+(Tabla~\ref{tab:personas-prueba}). La galería son diez personas registradas por el investigador
+antes de la primera sesión, que no están presentes y sirven para que el aplicativo tenga con quién
+confundir a las demás. R es una persona presente en todas las sesiones, que el participante registra
+en la primera tarea. D es un desconocido que el participante registra más adelante, y para que vuelva
+a ser desconocido en la sesión siguiente dos personas, D1 y D2, se alternan entre sesiones. Todas
+firmaron una autorización para que se guarde su rostro, como exige la Ley 1581 de 2012
+\cite{colombia2012ley1581}. R y D se mueven en silencio, para que el participante no se entere por
+sus pasos o su voz.
+
+\begin{table}[htbp]
+\centering
+\estilotabla
+\caption[Personas que se reconocen en la prueba con usuarios]{Personas que se reconocen en la prueba con usuarios.}
+\label{tab:personas-prueba}
+\begin{tabular}{|L{2.0cm}|L{2.2cm}|L{8.8cm}|}
+\hline
+\textbf{Quién} & \textbf{Cuántas} & \textbf{Papel} \\
+\hline
+Galería & 10 & Registradas antes de las sesiones y ausentes. Son las personas con quienes el aplicativo podría confundir a R o a D \\
+\hline
+R & 1 & Presente. La registra el participante en la primera tarea y se elimina al final de la sesión \\
+\hline
+D1 y D2 & 2, una por sesión & Presente. Es desconocida en los escenarios de reconocimiento, luego el participante la registra, le cambia el nombre y la elimina \\
+\hline
+\end{tabular}
+\end{table}
+
+Todas las sesiones se hicieron con el teléfono de pruebas del investigador y no con el del
+participante. Así los rostros quedan únicamente en ese teléfono, como dice la autorización, todas las
+sesiones tienen el mismo equipo y la misma configuración, y la galería existe en un solo lugar. Como
+el participante no conoce ese teléfono, la sesión empieza con la Guía. Las sesiones fueron en un
+interior con buena luz y duraron unos 45 minutos (Tabla~\ref{tab:sesion-usuarios}).
+
+\begin{table}[htbp]
+\centering
+\estilotabla
+\caption[Desarrollo de cada sesión]{Desarrollo de cada sesión.}
+\label{tab:sesion-usuarios}
+\begin{tabular}{|L{0.8cm}|L{10.2cm}|L{2.0cm}|}
+\hline
+\textbf{Paso} & \textbf{Qué pasa} & \textbf{Minutos} \\
+\hline
+1 & Bienvenida, consentimiento firmado y perfil del participante & 3 \\
+\hline
+2 & Explicación general del aplicativo, sin enseñar a usarlo & 2 \\
+\hline
+3 & T1, la Guía con el registro de R, y su SEQ & 8 \\
+\hline
+4 & T2, Visión con los escenarios E1 a E5, y su SEQ & 12 \\
+\hline
+5 & T5, registro de D sin la Guía, el escenario E6 y su SEQ & 5 \\
+\hline
+6 & T3, cambiar el nombre de D, y su SEQ & 2 \\
+\hline
+7 & T4, eliminar a D, y su SEQ & 2 \\
+\hline
+8 & Ítems propios & 5 \\
+\hline
+9 & SUS & 4 \\
+\hline
+10 & Preguntas abiertas & 3 \\
+\hline
+\end{tabular}
+\end{table}
+
+El observador siguió cuatro reglas, que se recomiendan en pruebas con personas que usan su teléfono
+de oído. No habló mientras hablaba el aplicativo, dejó que la persona intentara a su manera antes de
+ayudarla y anotó cada ayuda, pidió los comentarios al terminar cada tarea y no durante ella, y leyó
+las consignas tal como están escritas, sin agregar pistas.
+
+\subsection{Tareas y escenarios}
+\label{sec:tareas-escenarios}
+
+Las consignas de las tareas plantean una situación y no usan las palabras de la interfaz, para no
+indicarle a la persona qué botón buscar (Tabla~\ref{tab:tareas-usuarios}). El orden en la sesión
+es T1, T2, T5, T3 y T4, de modo que D es desconocido durante todos los escenarios de T2.
+
+\begin{table}[htbp]
+\centering
+\estilotabla
+\caption[Tareas de la prueba con usuarios]{Tareas de la prueba con usuarios.}
+\label{tab:tareas-usuarios}
+\begin{tabular}{|L{0.8cm}|L{7.4cm}|L{4.8cm}|}
+\hline
+\textbf{\#} & \textbf{Consigna que se lee} & \textbf{Qué se observa} \\
+\hline
+T1 & ``La aplicación tiene una guía que le va a enseñar a usarla. Sígala hasta el final. En un momento le va a pedir que registre a la persona que tiene al frente.'' & Si pidió la autorización, si indicó qué corregir y si repitió el nombre. Minutos, ayudas e intentos de dictado \\
+\hline
+T2 & ``Use la aplicación para saber quién está frente a usted. Yo le voy a ir preguntando.'' & Escenarios E1 a E5 \\
+\hline
+T5 & ``La persona que tiene al frente quiere que la aplicación la reconozca. Regístrela usted, ahora sin la guía.'' & Lo mismo que en T1, y el escenario E6 \\
+\hline
+T3 & ``Usted guardó a esta persona con un nombre que no es el suyo. Arréglelo en la aplicación.'' & Si guardó el nombre nuevo. Segundos y ayudas \\
+\hline
+T4 & ``Usted ya no quiere que la aplicación reconozca a esta persona. Hágalo.'' & Si pidió confirmación y eliminó a D. Segundos y ayudas \\
+\hline
+\end{tabular}
+\end{table}
+
+En la tarea T2 el participante apunta el teléfono hacia adelante mientras R y D se mueven frente a él
+(Tabla~\ref{tab:escenarios-usuarios}). Después de cada escenario el observador pregunta ``¿Quién está
+frente a usted ahora?'' o ``¿Pasó algo?''. Los escenarios E1, E2 y E3 se repiten tres veces, y en la
+tercera ronda D entra por una puerta que el teléfono está mirando, para probar la llegada en silencio.
+En los escenarios de identificación se pregunta además ``¿Qué tan seguro está, de 1 a 5?''. Las
+personas con discapacidad visual detectan cerca de la mitad de los errores de un reconocedor
+\cite{hong2024blind}, así
+que una respuesta equivocada dada con mucha seguridad es el caso de mayor riesgo.
+
+\begin{table}[htbp]
+\centering
+\estilotabla
+\caption[Escenarios de reconocimiento]{Escenarios de reconocimiento.}
+\label{tab:escenarios-usuarios}
+\begin{tabular}{|L{0.8cm}|L{5.0cm}|L{1.3cm}|L{5.9cm}|}
+\hline
+\textbf{\#} & \textbf{Escenario} & \textbf{Rondas} & \textbf{Qué se observa} \\
+\hline
+E1 & R se pone frente a la cámara & 3 & Si dijo su nombre, si la persona respondió ``R'' y en cuántos segundos \\
+\hline
+E2 & D aparece en silencio frente a la cámara & 3 & Si dijo ``Una persona que no conozco'' y si la persona respondió que hay un desconocido \\
+\hline
+E3 & R sale del cuadro y se aleja & 3 & Si cambió el aviso, si la persona respondió que R se fue y en cuántos segundos \\
+\hline
+E4 & R y D a la vez & 1 & Si mencionó a las dos y si la persona respondió las dos \\
+\hline
+E5 & Nadie se mueve durante 20\,s & 1 & Cuántas veces repitió el aviso \\
+\hline
+E6 & D, ya registrado por el participante, se pone frente a la cámara & 1 & Si dijo su nombre y si la persona respondió el nombre \\
+\hline
+\end{tabular}
+\end{table}
+
+El resultado de cada tarea y cada escenario se clasifica con criterios fijados antes de la prueba,
+con un éxito por niveles como el que proponen Tullis y Albert \cite{tullis2013measuring}
+(Tabla~\ref{tab:criterios-exito}). En los escenarios se distingue además si el aplicativo dio el
+aviso correcto y si la persona lo entendió, porque las dos cosas pueden fallar por separado.
+
+\begin{table}[htbp]
+\centering
+\estilotabla
+\caption[Criterios de éxito de tareas y escenarios]{Criterios de éxito de tareas y escenarios.}
+\label{tab:criterios-exito}
+\begin{tabular}{|L{2.2cm}|L{5.4cm}|L{5.4cm}|}
+\hline
+\textbf{Resultado} & \textbf{En las tareas} & \textbf{En los escenarios} \\
+\hline
+Sí & La terminó sin ayuda y dentro de su meta de tiempo & El aplicativo dio el aviso correcto dentro de su meta de tiempo y la persona respondió bien \\
+\hline
+Parcial & La terminó con una o más ayudas, o fuera de su meta de tiempo & Aviso correcto fuera de la meta de tiempo, o la persona tuvo que volver a apuntar el teléfono \\
+\hline
+No & No la terminó & El aplicativo no avisó, o la persona respondió mal \\
+\hline
+Error de riesgo & No aplica & El aplicativo dijo un nombre equivocado. Se cuenta aparte, además del No \\
+\hline
+\end{tabular}
+\end{table}
+
+Las metas de tiempo también se fijaron antes de la prueba. El aviso de llegada y el cambio del aviso
+deben darse en 2\,s o menos, igual que en las pruebas cuantitativas. El registro completo debe
+tomar 3\,min o menos, cambiar un nombre 60\,s o menos y eliminar a una persona 45\,s o menos. Los
+tiempos de los escenarios se midieron con una segunda cámara que grabó a la vez la escena y el
+teléfono, y los de las tareas con cronómetro.
+% Metas de tareas por confirmar antes de la primera sesión (propuesta, M4 a M6, "por fijar con la
+% entrevista cognitiva"). La grabación con segunda cámara exige ajustar el consentimiento.
+
+\subsection{Cuestionarios}
+\label{sec:cuestionarios}
+
+Después de cada tarea el participante respondió la SEQ (Single Ease Question), una sola pregunta,
+``En general, ¿qué tan difícil o fácil le resultó esta tarea?'', de 1, muy difícil, a 7, muy fácil
+\cite{sauro2009comparison}. Si respondió 5 o menos, se le preguntó qué la hizo difícil.
+
+Al final de la sesión respondió 14 ítems propios en una escala de acuerdo de 5 puntos, de 1,
+totalmente en desacuerdo, a 5, totalmente de acuerdo (Tabla~\ref{tab:items-propios}). Los ítems
+describen algo que pasó en la sesión, algo que la persona hizo o entendió, o una acción concreta que
+haría, y evitan palabras de juicio como fácil o útil, para que dos personas que vivieron lo mismo
+entiendan la frase de la misma manera. Cada ítem se contrasta con un dato observado, así que si las
+respuestas salen más favorables que lo que se observó, la diferencia queda a la vista. Este control
+importa porque las personas tienden a favorecer la tecnología que creen que hizo quien las entrevista
+\cite{dell2012yours}.
+
+{\estilotabla
+\begin{longtable}{|L{1.0cm}|L{8.6cm}|L{3.4cm}|}
+\caption[Ítems propios del cuestionario]{Ítems propios del cuestionario.}
+\label{tab:items-propios} \\
+\hline
+\textbf{\#} & \textbf{Ítem} & \textbf{Se contrasta con} \\
+\hline
+\endfirsthead
+\hline
+\textbf{\#} & \textbf{Ítem} & \textbf{Se contrasta con} \\
+\hline
+\endhead
+\multicolumn{3}{|l|}{\textbf{Eficacia}} \\
+\hline
+1 & Cada vez que una persona registrada se puso frente a la cámara, la aplicación dijo su nombre. & E1 y E4 \\
+\hline
+2 & Cada vez que una persona no registrada se puso frente a la cámara, la aplicación me avisó que no la conocía. & E2 y E4 \\
+\hline
+3 & Cada vez que una persona dejó de estar frente a la cámara, me di cuenta por lo que dijo la aplicación. & E3 \\
+\hline
+4 & Durante el registro, cada vez que una captura no sirvió, la aplicación me dijo qué corregir. & T1 \\
+\hline
+\multicolumn{3}{|l|}{\textbf{Satisfacción}} \\
+\hline
+5 & Creí que los nombres que me dijo la aplicación eran correctos. & Seguridad en E1, E2 y E4 \\
+\hline
+6 & Prefiero que los rostros se guarden solo en el teléfono y no en otro lugar. & No aplica \\
+\hline
+7 & Si tuviera la aplicación, la usaría en lugares donde no tengo datos móviles ni wifi. & Perfil del participante \\
+\hline
+8 & Si tuviera la aplicación y me dijera el nombre de quien está frente a mí, saludaría a esa persona por su nombre. & Preguntas abiertas \\
+\hline
+9 & Si tuviera la aplicación, la usaría para saber si hay un desconocido frente a mí antes de hablar de algo privado. & Preguntas abiertas \\
+\hline
+10 & Si tuviera la aplicación, la usaría al menos una vez por semana. & SUS \\
+\hline
+\multicolumn{3}{|l|}{\textbf{Eficiencia percibida}} \\
+\hline
+11 & Si tuviera la aplicación, la usaría aunque tardara en decir el nombre lo mismo que tardó hoy. & Tiempos de E1 \\
+\hline
+12 & Si tuviera la aplicación, registraría a mis conocidos aunque cada registro tomara lo mismo que tomó hoy. & Minutos de T1 \\
+\hline
+\multicolumn{3}{|l|}{\textbf{Interacción por voz}} \\
+\hline
+13 & Entendí cada aviso de la aplicación la primera vez que lo escuché. & Respuestas en E1 a E4 \\
+\hline
+14 & La aplicación entendió mis respuestas por voz al primer intento. & Intentos de dictado en T1 \\
+\hline
+\end{longtable}}
+
+Después de los ítems propios respondió el SUS (System Usability Scale) \cite{brooke1996sus}, diez
+ítems que dan un puntaje de 0 a 100 comparable con el de otros sistemas, cuyo promedio de referencia
+es 68. Se usó la versión en español validada por Sevilla-González et al. \cite{sevilla2020spanish},
+sin cambiar ninguna palabra, porque cualquier cambio anula su validación. Todos los cuestionarios se
+leyeron en voz alta, y antes del primer ítem se leyeron las cinco opciones y se dijo que se podían
+repetir en cualquier momento. La sesión terminó con tres preguntas abiertas, en qué momento de su vida
+diaria le serviría la aplicación, qué le faltó saber sobre las personas a su alrededor y qué le
+cambiaría o le agregaría.
+
+Cada tasa de éxito se informa con su intervalo de confianza del 95\,\%, calculado con el método de
+Wald ajustado, que es el más adecuado para muestras de menos de unas 150 personas
+\cite{sauro2005estimating}. Antes de la prueba se fijó el criterio para dar por cumplida una pregunta
+de investigación. El límite inferior del intervalo de su tasa de éxito debe estar por encima del
+70\,\% y al menos el 80\,\% de los participantes debe responder 4 o 5 en su ítem. La pregunta P7 se
+cumple únicamente si no hay ningún nombre equivocado, y el SUS se considera favorable si su media
+supera 68.
+
+\subsection{Resultados}
+\label{sec:resultados-usuarios}
+
+% Tabla central: cada pregunta P1 a P13 con su evidencia observada y su evidencia de percepción.
+% Tasas de éxito con intervalo de Wald ajustado, errores de riesgo, confianza en respuestas
+% correctas y equivocadas, SEQ por tarea, ítems propios y SUS frente a 68.
+% Criterio de cumplimiento fijado antes de la prueba.
+
+\section{Conclusiones}
+\label{sec:cap4-conclusiones}
+
+% Qué requerimientos y preguntas de investigación se cumplen, con sus cifras, y los límites de la
+% prueba (interiores con buena luz, un solo teléfono, participantes que no usan TalkBack, videntes
+% con los ojos vendados si los hubo).
