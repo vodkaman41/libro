@@ -19,14 +19,16 @@ registrar a alguien nuevo con instrucciones por voz, después de pedir su autori
 
 En el teléfono, con fotografías presentadas en un monitor, DimeQuién dijo el nombre correcto en 99
 de las 100 consultas de personas registradas, nunca confundió a una con otra y le dio un nombre a
-uno de 350 desconocidos. Anunció todas las fotografías en menos de 1\,s. Diez personas vendadas lo
+uno de 350 desconocidos. Dijo cada nombre correcto y cada aviso de desconocido en menos de 1\,s.
+Diez personas vendadas lo
 usaron sin ver la pantalla y ninguna estuvo en desacuerdo con lo que preguntó la encuesta.
 
-Frente a las aplicaciones de asistencia de los antecedentes, la tasa de reconocimiento de DimeQuién
-es comparable a la mejor, el 94,65\,\% de Aza et al.\ \cite{aza2019face}, con más personas y más
-consultas en la prueba. Lo que lo distingue es que avisa cuando una persona no está registrada y
-mide cuántas veces se equivoca en ese caso, el error que más afecta a quien no puede comprobar con
-la vista a quién tiene al frente.
+Frente a las aplicaciones de asistencia de los antecedentes que informan una cifra de reconocimiento
+de personas por su nombre, la tasa de DimeQuién es comparable a la más alta, el 94,65\,\% de Aza et
+al.\ \cite{aza2019face}, con más personas y más consultas en la prueba. Lo que lo distingue es que
+mide cuántas veces le da un nombre a una persona que no está registrada, algo que ninguno de esos
+trabajos mide. Ese es el error que más afecta a quien no puede comprobar con la vista a quién tiene
+al frente.
 
 % Caso de uso (autor, 2026-11-30): vuelve a la situación que motivó el trabajo sin remitir al Cap. 1.
 Cuando una persona con discapacidad visual llega a un lugar, o alguien se le acerca, DimeQuién le
@@ -38,41 +40,52 @@ usuarios con discapacidad visual, que es el primer trabajo futuro.
 
 Así se cumple el objetivo general, identificar a las personas del entorno inmediato
 diferenciando entre las registradas y las no registradas. La Tabla~\ref{tab:objetivos-cumplidos}
-resume cómo se cumplió cada objetivo específico.
+resume cómo se cumplió cada objetivo específico y en qué tablas, figuras, algoritmos y secciones de
+este documento está la evidencia de cada uno.
 
 \begin{table}[htbp]
 \centering
 \estilotabla
 \caption[Cumplimiento de los objetivos específicos]{Cumplimiento de los objetivos específicos.}
 \label{tab:objetivos-cumplidos}
-\begin{tabular}{|L{3.4cm}|L{10.2cm}|}
+% 2026-12-06 (revisor V5, #28): columna de evidencia, con remisiones explícitas a cada tabla,
+% figura, algoritmo o sección que muestra el cumplimiento del objetivo.
+\begin{tabular}{|L{2.6cm}|L{7.9cm}|L{3.1cm}|}
 \hline
-\textbf{Objetivo} & \textbf{Cómo se cumplió} \\
+\textbf{Objetivo} & \textbf{Cómo se cumplió} & \textbf{Evidencia} \\
 \hline
-1. Definir los requerimientos & La revisión de 15 trabajos mostró que ninguna de las ocho
+1. Definir los requerimientos & La comparación de 15 trabajos mostró que ninguna de las ocho
 aplicaciones de asistencia resuelve a la vez el aviso de desconocidos, el registro en el propio
-teléfono, el seguimiento de la presencia y el funcionamiento sin conexión. De esa revisión salieron 14
-requerimientos funcionales, de reconocimiento, registro, gestión de personas, configuración e
-interacción, y siete no funcionales. \\
+teléfono, el seguimiento de la presencia y el funcionamiento sin conexión. De esa síntesis salieron
+14 requerimientos funcionales, de reconocimiento, registro, gestión de personas, configuración e
+interacción, y siete no funcionales. & Tabla~\ref{tab:antecedentes}, Sección~\ref{sec:requerimientos}
+y Tabla~\ref{tab:versiones} \\
 \hline
-2. Diseñar el aplicativo & El diagrama conceptual ubica todo el proceso dentro del teléfono. La base
-de datos guarda de cada persona su nombre, su embedding, el vector de números que resume su
-rostro, y la fecha del registro, sin imágenes. Las
-17 historias de usuario, con sus criterios de aceptación, y el diagrama de navegación organizan
-siete pantallas. \\
+2. Diseñar el aplicativo & El diagrama conceptual ubica todo el proceso dentro del teléfono y muestra
+cómo se distingue a un registrado de un desconocido, comparando su rostro con las personas guardadas
+y anunciando el resultado por voz. La base de datos guarda de cada persona su nombre, su embedding,
+el vector de números que resume su rostro, y la fecha del registro, sin imágenes. Las 17 historias
+de usuario, con sus criterios de aceptación, y el diagrama de navegación organizan siete pantallas. &
+Figura~\ref{fig:conceptual}, Figura~\ref{fig:relacional}, Tabla~\ref{tab:historias} y
+Figura~\ref{fig:navegacion} \\
 \hline
-3. Implementar el aplicativo & DimeQuién se implementó en Kotlin \cite{androidkotlin} con cuatro módulos, configuración,
-documentación, reconocimiento facial y registro y gestión de personas. El detector ML Kit
-\cite{mlkitface}, el extractor MobileFaceNet \cite{chen2018mobilefacenets}, y el umbral de 0,67
-y el margen de 20\,\%, que deciden cuándo un rostro se parece lo bastante a una persona registrada
-para decir su nombre, se eligieron con pruebas sobre datasets públicos. \\
+3. Implementar el aplicativo & DimeQuién se implementó en Kotlin \cite{androidkotlin} con cuatro
+módulos, configuración, documentación, reconocimiento facial y registro y gestión de personas.
+Visión anuncia por voz el nombre de los registrados y avisa de los desconocidos, y Agregar persona
+registra rostros nuevos con autorización. El detector ML Kit \cite{mlkitface}, el extractor
+MobileFaceNet \cite{chen2018mobilefacenets}, y el umbral de 0,67 y el margen de 20\,\%, que deciden
+cuándo un rostro se parece lo bastante a una persona registrada para decir su nombre, se eligieron
+con pruebas sobre datasets públicos. & Sección~\ref{sec:implementacion}, Algoritmos~\ref{alg:vision}
+a \ref{alg:rf}, Tabla~\ref{tab:req-implementacion} y Sección~\ref{sec:seleccion} \\
 \hline
 4. Realizar las pruebas & En las pruebas de integración cada caso dio el resultado esperado en los
 cuatro módulos. Las cuantitativas midieron en el teléfono la precisión, con una tasa de
 reconocimiento del 99,0\,\% y una de desconocidos con nombre del 0,29\,\%, el tiempo hasta el aviso
 y la memoria, con un pico de 433\,MB. En la prueba con diez participantes vendados nadie estuvo en
 desacuerdo con ninguna pregunta de la encuesta, y en cada pregunta al menos ocho participantes
-estuvieron de acuerdo o totalmente de acuerdo. \\
+estuvieron de acuerdo o totalmente de acuerdo. & Sección~\ref{sec:pruebas-integracion},
+Tabla~\ref{tab:precision-banco}, Tabla~\ref{tab:tiempos-banco}, Tabla~\ref{tab:encuesta-usuarios} y
+Tabla~\ref{tab:verificacion-rnf} \\
 \hline
 \end{tabular}
 \end{table}
@@ -96,7 +109,8 @@ el aplicativo.
 \begin{itemize}
   \item \textbf{Validar con personas con discapacidad visual.} Una persona vendada no tiene la
     orientación ni las costumbres de quien usa el teléfono sin ver. Falta una prueba con personas
-    con discapacidad visual, durante semanas de uso en su vida diaria. Ese uso plantea preguntas que
+    con discapacidad visual, durante semanas de uso en su vida diaria. Esa prueba debe incluir el uso
+    con TalkBack, porque las de este trabajo se hicieron sin lector de pantalla. Ese uso plantea preguntas que
     una sesión controlada no responde, como si el usuario prefiere oír los avisos por audífonos o
     cómo combina el aplicativo con sus propias formas de reconocer a alguien, por ejemplo por la
     voz. También falta saber si anunciar en voz alta a un desconocido, delante de esa persona,

@@ -20,7 +20,7 @@ Leer `recursos/criterios_de_escritura.md` y `recursos/correcciones_recurrentes_r
 
 **INTERNET** siempre en mayúsculas en todo el libro, incluidas tablas. No corregirlo a minúsculas aunque la RAE o una auditoría lo sugieran.
 
-**Vocabulario del revisor.** "persona con discapacidad visual" (no "persona ciega"), "dataset" (no "base de datos" para LFW, FairFace…), "proceso de reconocimiento facial" o "algoritmo" (no "pipeline"), "aplicaciones de asistencia" (no "asistenciales" ni "asistivas"). Siglas de métricas en inglés con su forma en español entre paréntesis, definidas y citadas en la primera aparición. En las pruebas, lo hecho y los resultados en pasado; el veredicto y la descripción del aplicativo en presente. Nada de muletillas (apenas, solo enfático, ahí, nada) ni juicios sin sustento.
+**Vocabulario del revisor.** "persona con discapacidad visual" (no "persona ciega"), "dataset" (no "base de datos" para LFW, FairFace…), "proceso de reconocimiento facial" o "algoritmo" (no "pipeline"), "aplicaciones de asistencia" (no "asistenciales" ni "asistivas"). Siglas de métricas en inglés con su forma en español entre paréntesis, definidas y citadas en la primera aparición. En las pruebas, lo hecho y los resultados en pasado; el veredicto y la descripción del aplicativo en presente. El Resumen es la excepción y va todo en presente, incluidos el objetivo ("es") y los resultados. Nada de muletillas (apenas, solo enfático, ahí, nada) ni juicios sin sustento.
 
 **Cifras.**
 - Coma decimal. Las versiones conservan el punto (Android 8.1, WCAG 2.2).

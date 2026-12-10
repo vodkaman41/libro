@@ -196,7 +196,7 @@ embedding y su nombre en Room.
 % desarrollo y no hacen parte de la solución (decisión del autor, 2026-11-10).
 % Eliminar borra la fila y el campo activo salió del diagrama (decisión del autor, 2026-11-10). La
 % copia de android/ todavía hace softDelete, el autor lo cambia en la app.
-La base de datos se construyó con Room y tiene dos tablas (Figura~\ref{fig:relacional}). La tabla
+La base de datos se construyó con Room \cite{androidroom} y tiene dos tablas (Figura~\ref{fig:relacional}). La tabla
 personas guarda, de cada persona registrada, su nombre, su embedding y la fecha del registro. Ese
 embedding es el prototipo de la persona, que combina los embeddings de varias capturas de su rostro
 tomadas al registrarla.
@@ -299,7 +299,9 @@ Gestión de identidades & Como persona con discapacidad visual, quiero eliminar 
 
 % 2026-11-20 (revisor V4): la figura va antes del texto, numerada y con letra más grande, y el
 % texto la explica con esos números.
-\begin{figure}[H]
+% 2026-12-06 (revisor V5, #2, decisión del autor): la figura flota ([!tbp]) para no dejar media
+% página en blanco tras la tabla de historias. El primer párrafo puede quedar antes de la figura.
+\begin{figure}[!tbp]
 \centering
 \includegraphics[width=\linewidth]{capturas/fig-navegacion.png}
 \caption[Diagrama de navegación]{Diagrama de navegación.}
@@ -639,13 +641,25 @@ cuadro al siguiente.
 
 \begin{algorithm}[htbp]
 \begin{algorithmic}[1]
+% 2026-12-06 (revisor V5, #3): pseudocódigo formal, con entradas, salidas, variables y llamados.
+\Require $camara$, la cámara trasera encendida
+\Ensure el texto del recuadro, dicho en voz alta cada vez que cambia
+\State $textoAnterior \gets$ texto vacío
 \Repeat
-  \For{cada rostro frente a la cámara}
-    \State cada cierto tiempo, comprobarlo con el cuadro más reciente
-    \State \textbf{si} la comprobación dio resultado, actualizar su estado con el Algoritmo~\ref{alg:presencia}
+  \State $cuadro \gets$ \Call{CuadroMasReciente}{$camara$}
+  \For{cada rostro $r$ a la vista en $cuadro$}
+    \If{\Call{TocaComprobar}{$r$}} \Comment{según el nivel de Rendimiento}
+      \State $resultado \gets$ \Call{ComprobarRostro}{$cuadro, r$}
+      \If{$resultado$ es un nombre o desconocido}
+        \State \Call{EntregarComprobacion}{$r.id, resultado$} \Comment{Algoritmo~\ref{alg:presencia}}
+      \EndIf
+    \EndIf
   \EndFor
-  \State escribir en el recuadro los nombres confirmados y los desconocidos
-  \State \textbf{si} el recuadro cambió, decirlo en voz alta
+  \State $texto \gets$ \Call{TextoDelRecuadro}{} \Comment{nombres confirmados y desconocidos}
+  \If{$texto \neq textoAnterior$}
+    \State \Call{Decir}{$texto$}
+    \State $textoAnterior \gets texto$
+  \EndIf
 \Until{el usuario salga de Visión}
 \end{algorithmic}
 \caption{Reconocimiento en Visión.}
@@ -666,17 +680,38 @@ ausencia temporal cuando deja de verse por un momento.
 
 \begin{algorithm}[htbp]
 \begin{algorithmic}[1]
-\State empezar con el rostro sin confirmar
+% 2026-12-06 (revisor V5, #4): pseudocódigo formal. Un desconocido reinicia la cuenta de
+% comprobaciones iguales (PresenciaManager.kt). Valores del nivel de Exigencia Normal.
+\Require $id$, el identificador de seguimiento de un rostro
+\Ensure el nombre del rostro en el recuadro mientras está presente
+\State $estado \gets$ sin confirmar
+\State $candidato \gets$ ninguno
 \Repeat
-  \State \textbf{si} la comprobación dice desconocido, mostrarlo como desconocido
-  \State \textbf{si} dos comprobaciones seguidas dan el mismo nombre, confirmar ese nombre
-\Until{haya un nombre confirmado o el rostro deje de verse}
-\State \textbf{si} dejó de verse, terminar sin anunciar su nombre
-\State pasar a presente y mostrar el nombre, que desde ahí ya no cambia
-\While{el nombre siga en el recuadro}
-  \State \textbf{si} el rostro deja de verse 350\,ms, pasar a ausencia temporal sin quitar el nombre
-  \State \textbf{si} reaparece y se reconoce antes de 650\,ms, volver a presente sin anunciarlo
-  \State \textbf{si} no, quitar el nombre del recuadro
+  \State $resultado \gets$ \Call{SiguienteComprobacion}{$id$}
+  \If{$resultado =$ desconocido}
+    \State \Call{MostrarComoDesconocido}{$id$}
+    \State $candidato \gets$ ninguno
+  \ElsIf{$resultado = candidato$}
+    \State $estado \gets$ presente
+  \Else
+    \State $candidato \gets resultado$
+  \EndIf
+\Until{$estado =$ presente \textbf{o} \Call{DejoDeVerse}{$id$}}
+\If{$estado \neq$ presente}
+  \State terminar sin anunciar su nombre
+\EndIf
+\State \Call{MostrarYAnunciar}{$id, candidato$} \Comment{desde aquí el nombre no cambia}
+\While{$estado \neq$ retirado}
+  \If{$estado =$ presente \textbf{y} \Call{TiempoSinVerse}{$id$} $\geq 350$\,ms}
+    \State $estado \gets$ ausencia temporal \Comment{el nombre sigue en el recuadro}
+  \ElsIf{$estado =$ ausencia temporal}
+    \If{\Call{SeReconoceDeNuevo}{$id$}}
+      \State $estado \gets$ presente \Comment{sin volver a anunciarlo}
+    \ElsIf{\Call{TiempoEnAusencia}{$id$} $\geq 650$\,ms}
+      \State \Call{QuitarDelRecuadro}{$id$}
+      \State $estado \gets$ retirado
+    \EndIf
+  \EndIf
 \EndWhile
 \end{algorithmic}
 \caption{Presencia de un rostro.}
@@ -754,20 +789,49 @@ persona queda registrada con su nombre, su prototipo y la fecha.
 
 \begin{algorithm}[htbp]
 \begin{algorithmic}[1]
-% 2026-12-01: la salida pasó a la primera línea como regla de todos los pasos. Antes solo la captura
-% la contemplaba, y la autorización y el nombre parecían ciclos sin salida.
-\State en cualquier paso, \textbf{si} el usuario sale, terminar sin guardar ningún dato
-\State pedir la autorización hasta que el usuario diga sí
-\State encender la cámara
-\Repeat
-  \While{falten capturas y no hayan pasado 15\,s}
-    \State \textbf{si} hay un solo rostro, de frente, claro y quieto, guardar su embedding
-    \State \textbf{si} no, decir qué corregir
+% 2026-12-06 (revisor V5, #5): pseudocódigo formal. Tiempo máximo de captura
+% TIEMPO_MAXIMO_CAPTURA_MS = 15 000 (ConfiguracionProducto.kt).
+\Require $n$, el número de capturas, diez por defecto
+\Ensure la persona guardada con su nombre, su prototipo y la fecha, o ningún dato si el usuario sale
+\Statex \textit{En cualquier paso, si el usuario sale, el algoritmo termina sin guardar ningún dato.}
+\Repeat \Comment{autorización}
+  \State \Call{Decir}{``Primero pregúntale si acepta que guarde su cara''}
+  \State $respuesta \gets$ \Call{EscucharRespuesta}{}
+\Until{$respuesta =$ sí}
+\State \Call{EncenderCamara}{}
+\State $prototipo \gets$ ninguno
+\Repeat \Comment{captura}
+  \State $capturas \gets$ lista vacía
+  \State $inicio \gets$ \Call{HoraActual}{}
+  \While{$|capturas| < n$ \textbf{y} \Call{HoraActual}{} $- inicio < 15$\,s}
+    \State $cuadro \gets$ \Call{CuadroMasReciente}{}
+    \State $problema \gets$ \Call{RevisarCaptura}{$cuadro$} \Comment{un rostro de frente, claro y quieto}
+    \If{$problema =$ ninguno}
+      \State agregar \Call{ExtraerEmbedding}{$cuadro$} a $capturas$
+    \Else
+      \State $instruccion \gets$ \Call{QueCorregir}{$problema$}
+      \State \Call{Decir}{$instruccion$}
+    \EndIf
   \EndWhile
-  \State combinar las capturas en el prototipo
-\Until{haya prototipo}
-\State pedir el nombre hasta que sea nuevo y el usuario lo confirme
-\State guardar el nombre, el prototipo y la fecha
+  \If{$|capturas| = n$}
+    \State $prototipo \gets$ \Call{FusionarEmbeddings}{$capturas$} \Comment{puede dar ninguno}
+  \EndIf
+  \If{$prototipo =$ ninguno}
+    \State \Call{Decir}{``No pude tomar las fotos. Intentémoslo de nuevo''}
+  \EndIf
+\Until{$prototipo \neq$ ninguno}
+\State $confirmado \gets$ falso
+\Repeat \Comment{nombre}
+  \State $nombre \gets$ \Call{PedirNombre}{} \Comment{dictado o escrito}
+  \If{\Call{YaRegistrado}{$nombre$}}
+    \State \Call{Decir}{``Ya hay alguien con ese nombre''}
+  \Else
+    \State $confirmado \gets$ \Call{Confirmar}{``¿Guardar a $nombre$?''}
+  \EndIf
+\Until{$confirmado$}
+\State $fecha \gets$ \Call{FechaActual}{}
+\State \Call{GuardarPersona}{$nombre, prototipo, fecha$}
+\State \Call{Decir}{``Guardé a $nombre$''}
 \end{algorithmic}
 \caption{Registro de una persona.}
 \label{alg:registro}
@@ -797,8 +861,10 @@ Así se atiende el derecho de la persona a revocar su autorización y pedir que 
 \label{sec:pipeline-diseno}
 
 % Reescrita el 2026-11-19 por las correcciones de libro-V4 (recursos/correcciones_V4_inventario.md).
-% Orden pedido por el revisor: primero el algoritmo (procedimental), luego la selección de los modelos
-% y luego una subsección por prueba. Cada prueba sigue la misma plantilla: objetivo, datos,
+% 2026-12-06 (revisor V5, #7 y #20): la selección de los modelos va primero, después una
+% subsección por prueba y el algoritmo al final, para que ninguna cifra se use antes de la prueba
+% que la produce. En la V4 el algoritmo iba primero. Plan en recursos/correcciones_V5_inventario.md.
+% Respaldo en respaldos/respaldo_2026-12-06_antes_correccion_V5/. Cada prueba sigue la misma plantilla: objetivo, datos,
 % procedimiento, métricas, resultados y decisión. Respaldo de la versión anterior en
 % respaldos/respaldo_2026-11-19_antes_correccion_V4/.
 % Fuente de las cifras: Laboratorio reconocimiento facial/final/resultados (01b, 02, 03, 05, 05b, 06
@@ -819,247 +885,16 @@ embedding está lo bastante cerca de una persona registrada para decir su nombre
 % 2026-11-20 (autor): quitado el párrafo que anunciaba las subsecciones 3.3.5.1 a 3.3.5.6, porque
 % repetía sus títulos (regla "no abrir una sección anunciando lo que viene").
 
-\subsubsection{Algoritmo de reconocimiento facial}
-\label{sec:impl-pipeline}
-\label{sec:impl-deteccion}
-
-El Algoritmo~\ref{alg:rf} muestra lo que hace el aplicativo con cada cuadro de la cámara. Cada
-rostro pasa por siete pasos, la detección, el filtro de pose, la alineación, el filtro de calidad,
-la extracción, la fusión y la decisión. Si un rostro no pasa uno de los filtros, se descarta en
-ese cuadro y el aplicativo espera el cuadro siguiente. La Figura~\ref{fig:impl-alineacion} muestra
-el rostro en tres momentos del algoritmo.
-
-\begin{algorithm}[htbp]
-\begin{algorithmic}[1]
-% 2026-12-01 (autor): reescrito en lenguaje llano. "Descartarlo" = no seguir con ese rostro en este
-% cuadro (FaceDetector.kt, CalidadImagen.kt).
-\State detectar los rostros del cuadro con ML Kit
-\For{cada rostro detectado}
-  \State \textbf{si} no ha aparecido en tres cuadros seguidos, descartarlo
-  \State \textbf{si} no se ven sus dos ojos, su nariz y las dos esquinas de su boca, descartarlo
-  \State \textbf{si} la cabeza está muy girada o inclinada, o tiene un ojo cerrado, descartarlo
-  \State enderezar el rostro y recortarlo a 112 por 112 píxeles
-  \State \textbf{si} el recorte está oscuro, sin contraste o borroso, descartarlo
-  \State convertir el recorte en un embedding con MobileFaceNet
-  \State combinarlo con los embeddings anteriores del mismo rostro
-  \State decidir su nombre con el Algoritmo~\ref{alg:decidir}
-\EndFor
-\end{algorithmic}
-\caption{Reconocimiento facial de un cuadro de la cámara.}
-\label{alg:rf}
-\end{algorithm}
-
-\begin{figure}[htbp]
-\centering
-% Armada con figura_alineacion de figuras/capturas/armar_figuras.py. Subfiguras a), b) y c) desde
-% el 2026-11-19 (revisor V4).
-\includegraphics[width=0.9\linewidth]{capturas/fig-alineacion.png}
-\caption[Alineación del rostro y extracción del embedding]{Alineación del rostro y extracción del embedding.}
-\label{fig:impl-alineacion}
-\end{figure}
-
-\paragraph{Detección.} Los cuadros de la cámara trasera llegan por medio de CameraX
-\cite{androidcamerax}, con una resolución de 640 por 480 píxeles. Cada cuadro pasa al detector de
-rostros de ML Kit \cite{mlkitface}, una biblioteca de Google que funciona en el teléfono, sin
-INTERNET. Por cada rostro, ML Kit entrega el recuadro
-que lo contiene y otros datos que usan los pasos siguientes. Los puntos de referencia son cinco, el
-centro de cada ojo, la base de la nariz y las dos comisuras de la boca, y sirven para alinear el
-rostro (Figura~\ref{fig:impl-alineacion}a). Los ángulos de la cabeza y la probabilidad de que cada
-ojo esté abierto sirven para el filtro de pose. Los ángulos son el giro hacia la izquierda o la
-derecha, la inclinación hacia arriba o hacia abajo y el ladeado hacia un hombro. El identificador de
-seguimiento es un número que ML Kit conserva para el mismo rostro de un cuadro al siguiente, y
-permite reunir los cuadros de una misma persona.
-
-ML Kit tiene dos modos de detección. El modo rápido tarda menos por cuadro, y el modo preciso
-encuentra más rostros a cambio de tardar más \cite{mlkitface}. El aplicativo usa por defecto el modo
-rápido e ignora los rostros que ocupan menos del 15\,\% del ancho de la imagen, que corresponden a
-personas lejanas. El nivel Alto rendimiento usa el modo preciso, y el nivel Estricto exige que el
-rostro ocupe al menos el 20\,\% del ancho (Tabla~\ref{tab:impl-niveles}). Los dos modos se midieron
-con las mismas fotografías y el mismo criterio de la prueba de detectores. El modo rápido encuentra
-el 90,3\,\% de los rostros cercanos, que es su recall, y el 93,1\,\% de lo que marca como rostro lo
-es, que es su precisión. El modo preciso llega al 93,3\,\% y al 95,9\,\%.
-
-% 2026-12-01 (autor): el 15 % por defecto se eligió con el teléfono en la mano, para no tener que
-% acercarse tanto a la persona. El rango de 15 a 20 % no está en las cifras de la prueba de detectores.
-La prueba de detectores contó solo los rostros desde el 20\,\% del ancho, que miden al menos 128
-píxeles y no se tienen que ampliar para el extractor. El valor por defecto se bajó al 15\,\%, unos
-96 píxeles, al probar el aplicativo con el teléfono en la mano, para reconocer a una persona sin
-tener que acercarse tanto a ella. Los rostros entre el 15\,\% y el 20\,\% no entraron en las cifras
-de la Tabla~\ref{tab:lab-detectores}, y al alinearlos se amplían hasta los 112 píxeles del recorte.
-
-Con el nivel de Exigencia Normal, un rostro se acepta cuando aparece en tres cuadros seguidos, para
-no reaccionar a una detección
-aislada que puede ser un error del detector. También se descartan las detecciones en las que ML Kit
-no entrega alguno de los cinco puntos, o en las que algún punto queda fuera de la imagen. Esto
-ocurre, por ejemplo, cuando la cabeza gira tanto que un ojo o una comisura deja de verse, o cuando
-el rostro está cortado por el borde de la imagen. Sin los cinco puntos el rostro no se puede alinear. Desde que se acepta, el
-aplicativo reconoce al mismo rostro en los cuadros siguientes por su identificador de seguimiento.
-
-\paragraph{Filtro de pose.}
-\label{sec:impl-calidad}
-El filtro de pose descarta los rostros que no miran a la cámara, porque con ellos el extractor
-comete más errores. En la prueba de extractores, la exactitud de MobileFaceNet baja del 99,5\,\% con rostros
-casi de frente al 97,7\,\% cuando uno de los dos rostros está de perfil.
-Con el nivel de Exigencia Normal, el giro de la cabeza puede
-llegar a 30 grados, la inclinación a 20 grados y el ladeado a 25 grados. Además, la probabilidad de
-que cada ojo esté abierto debe ser de al menos 0,4, para no reconocer con los ojos cerrados.
-
-\paragraph{Alineación.} La alineación lleva el rostro a la misma posición y el mismo tamaño en que
-el extractor vio los rostros durante su entrenamiento. Para eso se busca la transformación de
-similitud que lleva los cinco puntos del rostro a los cinco puntos de una plantilla fija. Una
-transformación de similitud rota, escala y traslada la imagen sin deformarla, de modo que conserva
-las proporciones del rostro. La plantilla es la que usan los extractores de la familia ArcFace en
-recortes de 112 por 112 píxeles \cite{deng2019arcface}, y sus puntos se dan en la
-Tabla~\ref{tab:plantilla}.
-
-\begin{table}[htbp]
-\centering
-\estilotabla
-\caption[Puntos de la plantilla de alineación]{Puntos de la plantilla de alineación.}
-\label{tab:plantilla}
-% FaceAligner.kt (TEMPLATE), plantilla ArcFace de 112 por 112 píxeles.
-\begin{tabular}{|L{1.2cm}|L{4.2cm}|L{2.6cm}|L{2.6cm}|}
-\hline
-\textbf{Punto} & \textbf{Parte del rostro} & \textbf{Coordenada $x$ (píxeles)} & \textbf{Coordenada $y$ (píxeles)} \\
-\hline
-$\mathbf{q}_1$ & Centro del ojo izquierdo & 38,29 & 51,69 \\
-\hline
-$\mathbf{q}_2$ & Centro del ojo derecho & 73,53 & 51,69 \\
-\hline
-$\mathbf{q}_3$ & Punta de la nariz & 56,02 & 71,73 \\
-\hline
-$\mathbf{q}_4$ & Comisura izquierda de la boca & 41,54 & 92,35 \\
-\hline
-$\mathbf{q}_5$ & Comisura derecha de la boca & 70,72 & 92,35 \\
-\hline
-\end{tabular}
-\end{table}
-
-Sean $\mathbf{p}_1,\dots,\mathbf{p}_5$ los cinco puntos que entrega ML Kit. La transformación de
-similitud se escribe como
-\begin{equation}
-T(\mathbf{p}) =
-\begin{pmatrix} a & -b \\ b & a \end{pmatrix} \mathbf{p} +
-\begin{pmatrix} t_x \\ t_y \end{pmatrix},
-\label{eq:similitud}
-\end{equation}
-donde $a = s\cos\theta$ y $b = s\sin\theta$ combinan la escala $s$ y el ángulo de rotación
-$\theta$, y $(t_x, t_y)$ es la traslación. Los cuatro valores se eligen por mínimos cuadrados, es
-decir, para que la suma de las distancias al cuadrado entre los puntos transformados y los de la
-plantilla sea la menor posible.
-% 2026-12-01 (autor): salió la ecuación del mínimo (eq:minimos-cuadrados), que repetía en símbolos
-% la oración anterior y nadie citaba.
-Este problema tiene una solución directa \cite{umeyama1991least}. Si $\bar{\mathbf{p}}$ y
-$\bar{\mathbf{q}}$ son los promedios de los dos grupos de puntos, y
-$\mathbf{p}'_i = \mathbf{p}_i - \bar{\mathbf{p}}$ y $\mathbf{q}'_i = \mathbf{q}_i - \bar{\mathbf{q}}$
-son los puntos centrados, entonces
-\begin{equation}
-a = \frac{\sum_i \left(p'_{i,x}\, q'_{i,x} + p'_{i,y}\, q'_{i,y}\right)}{\sum_i \lVert \mathbf{p}'_i \rVert^2},
-\qquad
-b = \frac{\sum_i \left(p'_{i,x}\, q'_{i,y} - p'_{i,y}\, q'_{i,x}\right)}{\sum_i \lVert \mathbf{p}'_i \rVert^2},
-\label{eq:solucion-similitud}
-\end{equation}
-y la traslación es la que lleva el promedio $\bar{\mathbf{p}}$ al promedio $\bar{\mathbf{q}}$. Con
-esa transformación, las funciones gráficas de Android producen el recorte alineado de 112 por 112 píxeles (Figura~\ref{fig:impl-alineacion}b).
-
-ML Kit entrega la base de la nariz, mientras que la plantilla usa la punta. Por eso el rostro queda
-un poco más arriba que en el entrenamiento del extractor. En las pruebas de calibración y por grupo
-demográfico los rostros se detectaron con ML Kit, así que sus cifras ya incluyen esa diferencia.
-
-\paragraph{Filtro de calidad.} El filtro de calidad revisa tres medidas sobre el recorte alineado,
-calculadas con la intensidad de cada píxel, que es el promedio de sus valores de rojo, verde y azul,
-de 0 a 255. El brillo es el promedio
-de la intensidad y descarta los recortes oscuros. La variación de intensidad es la varianza de
-la intensidad, que baja cuando la imagen tiene poco contraste, por ejemplo a contraluz. La nitidez
-es la varianza del laplaciano, una medida que baja cuando la imagen está borrosa
-\cite{pertuz2013focus}. En Configuración aparecen como Luz mínima, Contraste mínimo y Nitidez
-mínima, y con el nivel de Exigencia Normal valen 20, 15 y 40.
-
-\paragraph{Extracción.}
-\label{sec:impl-extraccion}
-El extractor es MobileFaceNet \cite{chen2018mobilefacenets}, convertido a TensorFlow Lite
-\cite{litert2024}, el formato para ejecutar modelos de aprendizaje profundo en teléfonos
-inteligentes. Usa números en coma flotante de 16 bits y ocupa 6,5\,MB. Se ejecuta en la unidad de procesamiento
-gráfico cuando el teléfono la ofrece y, si no, en el procesador, con el número de núcleos que fija el
-nivel de Rendimiento (Tabla~\ref{tab:impl-niveles}). Su salida es un embedding de 512 números,
-normalizado para que su longitud sea uno (Figura~\ref{fig:impl-alineacion}c).
-
-% 2026-12-01 (autor): solo la forma correcta, sin contar el error. Origen: exp. 3 del laboratorio
-% (03_modelo_app, RGB frente a BGR); el modelo espera RGB (InsightFace swapRB=True).
-El extractor debe recibir los colores de cada píxel en el mismo orden con que se entrenó, primero
-el rojo, luego el verde y al final el azul. Algunas bibliotecas, como OpenCV al leer una imagen, los
-guardan en el orden inverso, por lo que el aplicativo entrega el recorte explícitamente en el orden
-correcto. La importancia del orden se midió con los pares de fotografías de LFW (Labeled Faces in the
-Wild) \cite{huang2007lfw}, un dataset público de rostros. Con el umbral que acepta por error el
-0,1\,\% de los pares de personas distintas, el orden correcto reconoce el 99,3\,\% de los pares de
-la misma persona, y el orden inverso, el 98,9\,\%.
-
-\paragraph{Fusión.} Un solo cuadro puede quedar borroso o con un gesto, y su embedding quedar lejos
-del de la persona aunque haya pasado los filtros. La fusión combina varios embeddings del mismo
-rostro en uno solo, para que la decisión no dependa de un cuadro. Visión fusiona el embedding de
-cada comprobación con los de las tres anteriores del mismo identificador de seguimiento, y Agregar
-persona fusiona todas las capturas del registro para formar el prototipo de la persona.
-
-La fusión descarta primero los embeddings que quedan muy lejos de los demás, porque suelen venir de
-un cuadro malo, y después promedia los que quedan. Para fusionar $n$ embeddings
-$\mathbf{e}_1,\dots,\mathbf{e}_n$ se calcula primero su promedio
-normalizado $\mathbf{c}$ y la distancia de cada uno a ese promedio, $d_k = 1 - \mathbf{e}_k \cdot
-\mathbf{c}$. Se descartan los embeddings con
-\begin{equation}
-d_k > \operatorname{mediana}(d) + 3 \cdot \operatorname{MAD}(d),
-\label{eq:fusion}
-\end{equation}
-donde $\operatorname{MAD}(d)$ es la mediana de las diferencias $\lvert d_k -
-\operatorname{mediana}(d) \rvert$. Este criterio usa la mediana y no el promedio, porque un
-embedding muy alejado mueve el promedio pero casi no mueve la mediana \cite{leys2013outliers}. Los
-embeddings que quedan se promedian y el resultado se normaliza. Si quedan menos de dos, o menos del
-60\,\% de los iniciales redondeado al entero más cercano, la fusión no da resultado. En ese caso
-Agregar persona empieza la captura otra vez, y Visión usa el embedding de la comprobación actual,
-lo que ocurre siempre en la primera comprobación de cada rostro.
-% Verificado el 2026-12-01: ReconocedorRostro.kt usa fusionar(buffer) ?: visto, y RegistroViewModel
-% llama a repetirCaptura() si fusionar devuelve null.
-
-\paragraph{Decisión.}
-\label{sec:regla-decision}
-La decisión compara el embedding fusionado con el prototipo de cada persona registrada mediante la
-distancia coseno,
-\begin{equation}
-d(\mathbf{f}, \mathbf{p}) = 1 - \mathbf{f} \cdot \mathbf{p},
-\label{eq:distancia}
-\end{equation}
-que va de 0, para dos embeddings con la misma dirección, a 2, para dos opuestos. El
-Algoritmo~\ref{alg:decidir} aplica dos condiciones a la persona más cercana. La primera es que su
-distancia $d_1$ no supere el umbral $\tau$. La segunda es el margen $m$, que exige que la persona
-más cercana esté claramente más cerca que la segunda, a distancia $d_2$. El margen evita dar un
-nombre cuando el rostro se parece casi lo mismo a dos personas registradas. Por ejemplo, si un
-rostro queda a 0,50 de Ana y a 0,55 de Luis, la diferencia relativa es $(0{,}55 - 0{,}50)/0{,}55$, es decir, 9,1\,\%. Con un margen de 20\,\% ese rostro se anuncia como desconocido, aunque las dos
-distancias estén por debajo del umbral. Con una sola persona registrada no hay segunda distancia, y
-la decisión depende del umbral.
-
-\begin{algorithm}[htbp]
-\begin{algorithmic}[1]
-\Function{Decidir}{embedding}
-  \State calcular su distancia al prototipo de cada persona registrada
-  \State $d_1 \gets$ distancia a la más cercana, $d_2 \gets$ distancia a la segunda, si la hay
-  \State \textbf{si} $d_1$ es mayor que el umbral, devolver desconocido
-  \State \textbf{si} existe $d_2$ y $(d_2 - d_1)/d_2$ es menor que el margen, devolver desconocido
-  \State devolver el nombre de la más cercana
-\EndFunction
-\end{algorithmic}
-\caption{Decisión de identidad.}
-\label{alg:decidir}
-\end{algorithm}
-
-Por defecto, el aplicativo usa un umbral de 0,67 y un margen de 20\,\%, elegidos en la prueba de
-calibración.
-
 \subsubsection{Selección de los modelos}
 \label{sec:seleccion}
 \label{sec:sel-configuracion}
 
 Antes de implementar el algoritmo se eligieron el detector, el extractor, el umbral y el margen. La
-alineación no se eligió aparte, porque la fija el extractor, que se entrenó con rostros alineados a
-una plantilla determinada. Donde había alternativas, se compararon con datasets públicos de
+alineación no se eligió aparte, porque la fija el extractor. Los extractores se entrenan con rostros
+alineados a una plantilla fija de cinco puntos, los centros de los ojos, la punta de la nariz y las
+comisuras de la boca, en un recorte de 112 por 112 píxeles. Es la plantilla con que ArcFace prepara
+sus rostros de entrenamiento \cite{deng2019arcface}, y la usan también los tres extractores que se
+compararon. Donde había alternativas, se compararon con datasets públicos de
 fotografías, para conocer qué ofrece cada una antes de elegir. Ningún modelo se reentrenó. Todos se
 usaron como los publican sus autores.
 
@@ -1096,8 +931,10 @@ operaciones, y se usó su variante más pequeña, de 500 millones de operaciones
 \cite{bazarevsky2019blazeface} es la red de Google para detectar rostros en teléfonos, en su
 versión de corto alcance, pensada para rostros cercanos a la cámara. Haar Cascade
 \cite{viola2001rapid} es el método clásico, anterior al aprendizaje profundo, y se usó con la
-cascada para rostros de frente que incluye OpenCV \cite{bradski2000opencv}. El cuarto es ML Kit en
-su modo preciso \cite{mlkitface}.
+cascada para rostros de frente que incluye OpenCV \cite{bradski2000opencv}. El cuarto es ML Kit
+\cite{mlkitface}, la biblioteca de Google para detectar rostros en Android, que tiene dos modos. El
+modo rápido tarda menos tiempo por cuadro, y el modo preciso encuentra más rostros a cambio de tardar
+más. Se midieron los dos, y el modo preciso es el que se compara con los otros tres detectores.
 
 Los cuatro procesaron las 3226 fotografías de la parte de validación de WIDER FACE, que tienen
 31\,958 rostros anotados, cada uno con su recuadro. De ellos se contaron únicamente los 524 rostros
@@ -1125,8 +962,9 @@ en el protocolo de WIDER FACE \cite{yang2016widerface}. Con los aciertos se calc
 F_1 = \frac{2 \cdot \text{precisión} \cdot \text{recall}}{\text{precisión} + \text{recall}}.
 \label{eq:f1}
 \end{gather}
-La precisión indica qué parte de lo que el detector marca es realmente un rostro, el recall qué
-parte de los rostros encuentra, y el F1 resume las dos métricas en un solo valor. También se midieron el
+Según la Ecuación~\ref{eq:metricas-deteccion}, la precisión indica qué parte de lo que el detector
+marca es realmente un rostro, y el recall (exhaustividad), qué parte de los rostros encuentra. El F1 de la
+Ecuación~\ref{eq:f1} resume las dos métricas en un solo valor. También se midieron el
 tamaño de cada modelo y su tiempo por imagen en el computador, con un solo núcleo del procesador.
 
 La Figura~\ref{fig:lab-deteccion} muestra por qué la prueba cuenta únicamente los rostros cercanos.
@@ -1149,7 +987,9 @@ aplicativo no necesita reconocer.
 Como se observa en la Tabla~\ref{tab:lab-detectores}, SCRFD obtiene el mayor F1, con 96,5\,\%.
 De sus 498 detecciones, 493 son rostros, y encuentra 493 de los 524 rostros cercanos. ML Kit queda
 segundo, con un F1 del 94,6\,\%. De sus 510 detecciones, 489 son rostros, y encuentra 489 de los
-524. La diferencia entre los dos es de 1,9 puntos de F1.
+524. La diferencia entre los dos es de 1,9 puntos de F1. El modo rápido de ML Kit encuentra 473 de
+los 524 rostros cercanos, un recall del 90,3\,\%, y 473 de sus 508 detecciones son rostros, una
+precisión del 93,1\,\%. Su F1, del 91,7\,\%, queda 2,9 puntos por debajo del modo preciso.
 
 BlazeFace es el modelo más pequeño, con 0,22\,MB, y el más rápido, con 5,1\,ms por imagen.
 Encuentra el 91,0\,\% de los rostros cercanos, pero 393 de sus 870 detecciones no son rostros, por
@@ -1204,7 +1044,7 @@ extractor y no a la preparación del rostro. Los rostros se detectaron con SCRFD
 dos razones. ML Kit funciona únicamente en Android, mientras que los extractores se evaluaron en el
 computador. Además, SCRFD entrega la punta de la nariz, igual que la plantilla con que se entrenaron
 los extractores, y así cada extractor se midió en las condiciones de su entrenamiento. Cada rostro
-se alineó con la transformación de la Ecuación~\ref{eq:similitud}, cada extractor calculó su
+se alineó a la plantilla de cinco puntos con una transformación de similitud, cada extractor calculó su
 embedding y para cada par se calculó la distancia coseno entre los dos embeddings.
 % 2026-12-01 (autor): salió el detalle de las 6 imágenes de CFP-FP sin rostro (27 de 7000 pares, se
 % usó el centro de la imagen). No cambia la comparación.
@@ -1257,17 +1097,84 @@ y tarda el doble por rostro.
 Por eso se eligió MobileFaceNet. Entre los extractores que pueden ejecutarse en el teléfono es el de
 mayor TAR en CFP-FP, 92,3\,\%, aunque esa ventaja cae dentro del intervalo de confianza, y es más
 pequeño y más rápido que GhostFaceNet V1. Convertido a TensorFlow Lite ocupa 6,5\,MB.
+
+% 2026-12-01 (autor): solo la forma correcta, sin contar el error. Origen: exp. 3 del laboratorio
+% (03_modelo_app, RGB frente a BGR); el modelo espera RGB (InsightFace swapRB=True).
+% 2026-12-06 (V5): este párrafo pasó de Extracción a esta prueba, porque es un resultado.
+El modelo convertido debe recibir los colores de cada píxel en el mismo orden con que se entrenó,
+primero el rojo, luego el verde y al final el azul. Algunas bibliotecas, como OpenCV al leer una
+imagen, los guardan en el orden inverso, por lo que el aplicativo entrega el recorte explícitamente
+en el orden correcto. La importancia del orden se midió con los pares de LFW. Con una FAR del
+0,1\,\%, el orden correcto da una TAR del 99,3\,\%, y el orden inverso, del 98,9\,\%.
+
+% 2026-12-06 (V5, #12): el efecto de la pose se presenta aquí, donde está su cifra.
+La prueba también muestra el efecto de la pose. Con MobileFaceNet, la exactitud es del 99,5\,\% en
+LFW, donde casi todos los rostros están de frente, y baja al 97,7\,\% en CFP-FP, donde uno de los
+dos rostros de cada par está de perfil. Por eso el aplicativo descarta los rostros que no miran a la
+cámara antes de extraer su embedding.
 % Licencia, sacada de aquí: los pesos de MobileFaceNet (InsightFace) se publican solo para
 % investigación no comercial \cite{insightfacemodelzoo}. Si se menciona, va en las limitaciones.
 
 \subsubsection{Prueba de calibración del umbral y el margen}
 \label{sec:config-decision}
 
+% 2026-12-06 (V5, #19): la regla de decisión abre esta prueba, porque es lo que se calibra. Antes
+% estaba en el párrafo Decisión del algoritmo.
+Esta prueba eligió el umbral $\tau$ y el margen $m$ de la decisión de identidad, que compara el
+embedding $\mathbf{f}$ de un rostro con el prototipo $\mathbf{p}$ de cada persona registrada
+mediante la distancia coseno,
+\begin{equation}
+d(\mathbf{f}, \mathbf{p}) = 1 - \mathbf{f} \cdot \mathbf{p}.
+\label{eq:distancia}
+\end{equation}
+Según la Ecuación~\ref{eq:distancia}, la distancia va de 0, para dos embeddings con la misma
+dirección, a 2, para dos opuestos. El
+Algoritmo~\ref{alg:decidir} aplica dos condiciones a la persona más cercana. La primera es que su
+distancia $d_1$ no supere el umbral $\tau$. La segunda es el margen $m$, que exige que la persona
+más cercana esté claramente más cerca que la segunda, a distancia $d_2$. El margen evita dar un
+nombre cuando el rostro se parece casi lo mismo a dos personas registradas. Por ejemplo, si un
+rostro queda a 0,50 de Ana y a 0,55 de Luis, la diferencia relativa es $(0{,}55 - 0{,}50)/0{,}55$, es decir, 9,1\,\%. Con un margen de 20\,\% ese rostro se anuncia como desconocido, aunque las dos
+distancias estén por debajo del umbral. Con una sola persona registrada no hay segunda distancia, y
+la decisión depende del umbral.
+
+\begin{algorithm}[htbp]
+\begin{algorithmic}[1]
+% 2026-12-06 (revisor V5, #18): pseudocódigo formal (IdentityMatcher.kt).
+\Require $\mathbf{f}$, el embedding del rostro
+\Require $P$, los prototipos de las personas registradas, cada uno con su nombre
+\Require $\tau$, el umbral, y $m$, el margen
+\Ensure el nombre de una persona registrada o desconocido
+\If{$P$ está vacío}
+  \State \Return desconocido
+\EndIf
+\State $d_1 \gets \infty$, $d_2 \gets \infty$
+\State $elegido \gets$ ninguno
+\For{cada $(nombre, \mathbf{p})$ en $P$}
+  \State $d \gets 1 - \mathbf{f} \cdot \mathbf{p}$ \Comment{Ecuación~\ref{eq:distancia}}
+  \If{$d < d_1$}
+    \State $d_2 \gets d_1$
+    \State $d_1 \gets d$
+    \State $elegido \gets nombre$
+  \ElsIf{$d < d_2$}
+    \State $d_2 \gets d$
+  \EndIf
+\EndFor
+\If{$d_1 > \tau$}
+  \State \Return desconocido
+\EndIf
+\If{$d_2 < \infty$ \textbf{y} $(d_2 - d_1)/d_2 < m$}
+  \State \Return desconocido
+\EndIf
+\State \Return $elegido$
+\end{algorithmic}
+\caption{Decisión de identidad.}
+\label{alg:decidir}
+\end{algorithm}
+
 % 2026-12-01 (legibilidad): definiciones con lo que se busca de cada tasa, regla sin la frase a la
 % defensiva ("se escribió antes de ver los resultados" quedó como "fijada de antemano") y pares de
 % ejemplo agrupados por tipo. Versión anterior en respaldos/respaldo_2026-12-01_antes_legibilidad/.
-Esta prueba eligió el umbral $\tau$ y el margen $m$ del Algoritmo~\ref{alg:decidir}. Frente a la
-cámara puede haber dos tipos de personas. Un registrado es una persona cuyo prototipo está guardado,
+Frente a la cámara puede haber dos tipos de personas. Un registrado es una persona cuyo prototipo está guardado,
 y un desconocido es cualquier otra. Para cada tipo se mide una tasa, como en la evaluación de
 sistemas de identificación \cite{grother2019frvtidentification}. La TPIR (True Positive
 Identification Rate, tasa de identificación verdadera positiva) es la fracción de fotografías de
@@ -1311,16 +1218,17 @@ de a quiénes se registró, y se informa el promedio.
 % 2026-12-01 (autor): el filtro de calidad no se aplicó en la simulación. Antes el texto decía "los
 % pasos que no dependen del video", y daba a entender que sí se había aplicado.
 En la simulación, cada fotografía se detectó con ML Kit en su modo preciso, pasó por el filtro de
-pose del nivel Normal, se alineó y se extrajo su embedding con el MobileFaceNet convertido del
+pose del nivel Normal, que descarta los rostros girados más de 30 grados, inclinados más de 20 o
+ladeados más de 25, y los que tienen un ojo cerrado, se alineó y se extrajo su embedding con el MobileFaceNet convertido del
 aplicativo. Quedaron fuera los pasos que dependen del video, que son los tres cuadros seguidos y la
-fusión, y también el filtro de calidad. Sus mínimos se ajustaron con los cuadros de la cámara del
+fusión de las comprobaciones de cada rostro, y también el filtro de calidad. Sus mínimos se ajustaron con los cuadros de la cámara del
 teléfono, y las fotografías de LFW y de FairFace ya vienen recortadas y comprimidas, con otra
 resolución, así que el filtro podía descartar fotografías con un rostro válido. Además, la prueba
 buscaba calibrar la distancia entre embeddings, y para eso bastaba el filtro de pose. El filtro de pose
 deja fuera el 13,7\,\% de las fotografías de LFW, la mayoría por tener los ojos cerrados. Una
 fotografía descartada no recibe respuesta, como en el aplicativo, que espera otra captura.
 
-El prototipo de cada registrado se formó con tres fotografías, y no con las diez del registro del
+El prototipo de cada registrado se formó fusionando tres fotografías, y no las diez del registro del
 aplicativo, porque pocas personas de LFW tienen más de diez fotografías y cada registrado debe
 conservar al menos una para las consultas. Además, la simulación usó el modo preciso de ML Kit, y la
 configuración por defecto del aplicativo usa el modo rápido, que encuentra algunos rostros menos.
@@ -1336,7 +1244,7 @@ con personas nuevas, y no queda ajustado a las mismas fotografías con que se el
 
 En la mitad de calibración, 196 de las 366 combinaciones cumplen el límite de la regla, y la de
 mayor TPIR es un umbral de 0,67 con un margen de 20\,\%. En la mitad de prueba, esa combinación
-reconoce al 99,7\,\% de los registrados (TPIR). El 0,3\,\% restante quedó como desconocido, porque
+reconoce al 99,7\,\% de los registrados (TPIR). El 0,3\,\% restante quedó como desconocido, y
 ningún registrado recibió el nombre de otro. Entre los desconocidos de LFW recibe un nombre el
 0,02\,\% (FPIR), y en el grupo de FairFace con más errores, el del sudeste asiático, el 0,62\,\%.
 
@@ -1415,8 +1323,10 @@ por grupo. Como FairFace no indica qué fotografías son de la misma persona, ca
 como un par de personas distintas, entre 484\,620 y 1\,358\,776 pares por grupo. Para cada
 extractor se fijó un umbral común a todos los grupos, el que da una FAR del 0,1\,\% con todos los
 pares juntos, y se midió la FAR de cada grupo con ese umbral. Un grupo por encima del 0,1\,\% es uno
-en el que el extractor acepta por error más pares que en promedio. La segunda parte mide el algoritmo completo
-con la configuración elegida, en la mitad de prueba de la calibración. Para cada grupo se midió qué
+en el que el extractor acepta por error más pares que en promedio. La segunda parte mide el algoritmo
+completo, es decir, la detección con ML Kit, el filtro de pose, la alineación, la extracción con
+MobileFaceNet y la decisión con un umbral de 0,67 y un margen de 20\,\%, en la mitad de prueba de la
+calibración. Para cada grupo se midió qué
 parte de las fotografías tienen un rostro detectado por ML Kit y la FPIR de la simulación de la
 prueba de calibración.
 
@@ -1450,6 +1360,243 @@ asiático oriental al 0,62\,\% en el del sudeste asiático, y son el 0,49\,\% en
 La diferencia entre grupos se mantiene, pero ningún grupo pasa el límite de 1\,\% de FPIR. En el
 grupo latino o hispano ML Kit detecta el 97,5\,\% de los rostros y la FPIR es del 0,49\,\%, menos de
 la mitad del límite.
+
+\subsubsection{Algoritmo de reconocimiento facial}
+\label{sec:impl-pipeline}
+\label{sec:impl-deteccion}
+
+El Algoritmo~\ref{alg:rf} muestra lo que hace el aplicativo con cada cuadro de la cámara, con el
+detector, el extractor, el umbral y el margen elegidos en las pruebas anteriores. Cada
+rostro pasa por la detección, el filtro de pose, la alineación, el filtro de calidad,
+la extracción, la fusión y la decisión. Si un rostro no pasa uno de los filtros, se descarta en
+ese cuadro y el aplicativo espera el cuadro siguiente. La Figura~\ref{fig:impl-alineacion} muestra
+el rostro en tres momentos del algoritmo.
+
+\begin{algorithm}[htbp]
+\begin{algorithmic}[1]
+% 2026-12-06 (revisor V5, #6): pseudocódigo formal. Descartar = no seguir con ese rostro en
+% este cuadro (FaceDetector.kt, CalidadImagen.kt). La fusión usa el embedding actual y los tres
+% anteriores del mismo identificador, y si no da resultado se usa el actual (ReconocedorRostro.kt).
+\Require $cuadro$, una imagen de 640 por 480 píxeles de la cámara
+\Require $P$, los prototipos de las personas registradas
+\Require $\tau$, el umbral, y $m$, el margen
+\Require $historial$, los embeddings anteriores de cada rostro, por su identificador
+\Require $c$, los cuadros seguidos que pide el nivel de Exigencia, tres en Normal
+\Ensure $resultados$, el nombre o desconocido de cada rostro que pasó los filtros
+\State $resultados \gets$ lista vacía
+\State $rostros \gets$ \Call{DetectarRostros}{$cuadro$} \Comment{ML Kit}
+\For{cada $r$ en $rostros$}
+  \If{\Call{CuadrosSeguidos}{$r$} $< c$ \textbf{o no} \Call{TieneCincoPuntos}{$r$}}
+    \State pasar al siguiente rostro
+  \EndIf
+  \If{\textbf{no} \Call{EstaDeFrente}{$r$}} \Comment{giro, inclinación, ladeado y ojos}
+    \State pasar al siguiente rostro
+  \EndIf
+  \State $recorte \gets$ \Call{AlinearRostro}{$cuadro, r.puntos$}
+  \If{\textbf{no} \Call{TieneCalidad}{$recorte$}} \Comment{brillo, contraste y nitidez}
+    \State pasar al siguiente rostro
+  \EndIf
+  \State $\mathbf{e} \gets$ \Call{ExtraerEmbedding}{$recorte$} \Comment{MobileFaceNet}
+  \State agregar $\mathbf{e}$ a $historial[r.id]$ y conservar los cuatro últimos
+  \State $\mathbf{f} \gets$ \Call{FusionarEmbeddings}{$historial[r.id]$} \Comment{Ecuación~\ref{eq:fusion}}
+  \If{$\mathbf{f} =$ ninguno}
+    \State $\mathbf{f} \gets \mathbf{e}$
+  \EndIf
+  \State $nombre \gets$ \Call{DecidirIdentidad}{$\mathbf{f}, P, \tau, m$} \Comment{Algoritmo~\ref{alg:decidir}}
+  \State agregar $(r.id, nombre)$ a $resultados$
+\EndFor
+\State \Return $resultados$
+\end{algorithmic}
+\caption{Reconocimiento facial de un cuadro de la cámara.}
+\label{alg:rf}
+\end{algorithm}
+
+\begin{figure}[htbp]
+\centering
+% Armada con figura_alineacion de figuras/capturas/armar_figuras.py. Subfiguras a), b) y c) desde
+% el 2026-11-19 (revisor V4).
+\includegraphics[width=0.9\linewidth]{capturas/fig-alineacion.png}
+\caption[Alineación del rostro y extracción del embedding]{Alineación del rostro y extracción del embedding.}
+\label{fig:impl-alineacion}
+\end{figure}
+
+\paragraph{Detección.} Los cuadros de la cámara trasera llegan por medio de CameraX
+\cite{androidcamerax}, con una resolución de 640 por 480 píxeles. Cada cuadro pasa al detector de
+ML Kit \cite{mlkitface}, que funciona en el teléfono, sin INTERNET. Por cada rostro, ML Kit entrega el recuadro
+que lo contiene y otros datos que usan los pasos siguientes. Los puntos de referencia son cinco, el
+centro de cada ojo, la base de la nariz y las dos comisuras de la boca, y sirven para alinear el
+rostro (Figura~\ref{fig:impl-alineacion}a). Los ángulos de la cabeza y la probabilidad de que cada
+ojo esté abierto sirven para el filtro de pose. Los ángulos son el giro hacia la izquierda o la
+derecha, la inclinación hacia arriba o hacia abajo y el ladeado hacia un hombro. El identificador de
+seguimiento es un número que ML Kit conserva para el mismo rostro de un cuadro al siguiente, y
+permite reunir los cuadros de una misma persona.
+
+El aplicativo usa por defecto el modo rápido de ML Kit, que tarda menos tiempo por cuadro que el
+modo preciso. Como se observa en la Tabla~\ref{tab:lab-detectores}, el modo rápido encuentra el
+90,3\,\% de los rostros cercanos, frente al 93,3\,\% del modo preciso. Además, el aplicativo ignora
+los rostros que ocupan menos del 15\,\% del ancho de la imagen, que corresponden a personas lejanas.
+El nivel de Rendimiento Alto rendimiento usa el modo preciso, y el nivel de Exigencia Estricto exige
+que el rostro ocupe al menos el 20\,\% del ancho.
+
+% 2026-12-01 (autor): el 15 % por defecto se eligió con el teléfono en la mano, para no tener que
+% acercarse tanto a la persona. El rango de 15 a 20 % no está en las cifras de la prueba de detectores.
+La prueba de detectores contó solo los rostros desde el 20\,\% del ancho, que miden al menos 128
+píxeles y no se tienen que ampliar para el extractor. El valor por defecto se bajó al 15\,\%, unos
+96 píxeles, al probar el aplicativo con el teléfono en la mano, para reconocer a una persona sin
+tener que acercarse tanto a ella. Los rostros entre el 15\,\% y el 20\,\% no entraron en las cifras
+de la Tabla~\ref{tab:lab-detectores}, y al alinearlos se amplían hasta los 112 píxeles del recorte.
+
+Con el nivel de Exigencia Normal, un rostro se acepta cuando aparece en tres cuadros seguidos, para
+no reaccionar a una detección
+aislada que puede ser un error del detector. También se descartan las detecciones en las que ML Kit
+no entrega alguno de los cinco puntos, o en las que algún punto queda fuera de la imagen. Esto
+ocurre, por ejemplo, cuando la cabeza gira tanto que un ojo o una comisura deja de verse, o cuando
+el rostro está cortado por el borde de la imagen. Sin los cinco puntos el rostro no se puede alinear. Desde que se acepta, el
+aplicativo reconoce al mismo rostro en los cuadros siguientes por su identificador de seguimiento.
+
+\paragraph{Filtro de pose.}
+\label{sec:impl-calidad}
+El filtro de pose descarta los rostros que no miran a la cámara, porque con ellos el extractor
+comete más errores. Como se observó en la prueba de extractores, la exactitud de MobileFaceNet baja
+del 99,5\,\% en LFW, con rostros casi de frente, al 97,7\,\% en CFP-FP, con uno de los dos rostros
+de perfil (Tabla~\ref{tab:lab-extractores}).
+Con el nivel de Exigencia Normal, el giro de la cabeza puede
+llegar a 30 grados, la inclinación a 20 grados y el ladeado a 25 grados. Además, la probabilidad de
+que cada ojo esté abierto debe ser de al menos 0,4, para no reconocer con los ojos cerrados.
+
+% 2026-12-06 (revisor V5, #13): evidencia gráfica. Armada con figura_filtro_pose de
+% figuras/capturas/armar_figuras.py, con las fotos y ángulos de caso_filtro_pose del laboratorio.
+La Figura~\ref{fig:filtro-pose} muestra el filtro con seis fotografías de LFW. Los ángulos los
+estimó MediaPipe Face Landmarker \cite{mediapipefacelandmarker} en el computador, porque ML Kit
+funciona únicamente en Android, y se aplicaron los límites del nivel Normal. Los rostros a, b y c
+quedan dentro de los límites, y el a llega justo a los 20 grados de inclinación. El d se descarta
+porque su inclinación es de 22 grados, el e porque gira 34 grados y el f porque tiene los ojos
+cerrados.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.75\linewidth]{capturas/fig-filtro-pose.png}
+\caption[Rostros aceptados y descartados por el filtro de pose]{Rostros aceptados y descartados por el filtro de pose.}
+\label{fig:filtro-pose}
+\end{figure}
+
+\paragraph{Alineación.} La alineación lleva el rostro a la misma posición y el mismo tamaño en que
+el extractor vio los rostros durante su entrenamiento. Para eso se busca la transformación de
+similitud que lleva los cinco puntos del rostro a los cinco puntos de una plantilla fija. Una
+transformación de similitud rota, escala y traslada la imagen sin deformarla, de modo que conserva
+las proporciones del rostro. La plantilla es la de ArcFace \cite{deng2019arcface}, con la que se
+entrenó MobileFaceNet, en un recorte de 112 por 112 píxeles, y sus puntos se dan en la
+Tabla~\ref{tab:plantilla}.
+
+\begin{table}[htbp]
+\centering
+\estilotabla
+\caption[Puntos de la plantilla de alineación]{Puntos de la plantilla de alineación.}
+\label{tab:plantilla}
+% FaceAligner.kt (TEMPLATE), plantilla ArcFace de 112 por 112 píxeles.
+\begin{tabular}{|L{1.2cm}|L{4.2cm}|L{2.6cm}|L{2.6cm}|}
+\hline
+\textbf{Punto} & \textbf{Parte del rostro} & \textbf{Coordenada $x$ (píxeles)} & \textbf{Coordenada $y$ (píxeles)} \\
+\hline
+$\mathbf{q}_1$ & Centro del ojo izquierdo & 38,29 & 51,69 \\
+\hline
+$\mathbf{q}_2$ & Centro del ojo derecho & 73,53 & 51,69 \\
+\hline
+$\mathbf{q}_3$ & Punta de la nariz & 56,02 & 71,73 \\
+\hline
+$\mathbf{q}_4$ & Comisura izquierda de la boca & 41,54 & 92,35 \\
+\hline
+$\mathbf{q}_5$ & Comisura derecha de la boca & 70,72 & 92,35 \\
+\hline
+\end{tabular}
+\end{table}
+
+Sean $\mathbf{p}_1,\dots,\mathbf{p}_5$ los cinco puntos que entrega ML Kit. La transformación de
+similitud se escribe como
+\begin{equation}
+T(\mathbf{p}) =
+\begin{pmatrix} a & -b \\ b & a \end{pmatrix} \mathbf{p} +
+\begin{pmatrix} t_x \\ t_y \end{pmatrix}.
+\label{eq:similitud}
+\end{equation}
+En la Ecuación~\ref{eq:similitud}, $a = s\cos\theta$ y $b = s\sin\theta$ combinan la escala $s$ y el ángulo de rotación
+$\theta$, y $(t_x, t_y)$ es la traslación. Los cuatro valores se eligen por mínimos cuadrados, es
+decir, para que la suma de las distancias al cuadrado entre los puntos transformados y los de la
+plantilla sea la menor posible.
+% 2026-12-01 (autor): salió la ecuación del mínimo (eq:minimos-cuadrados), que repetía en símbolos
+% la oración anterior y nadie citaba.
+Este problema tiene una solución directa \cite{umeyama1991least}. Si $\bar{\mathbf{p}}$ y
+$\bar{\mathbf{q}}$ son los promedios de los dos grupos de puntos, y
+$\mathbf{p}'_i = \mathbf{p}_i - \bar{\mathbf{p}}$ y $\mathbf{q}'_i = \mathbf{q}_i - \bar{\mathbf{q}}$
+son los puntos centrados, entonces
+\begin{equation}
+a = \frac{\sum_i \left(p'_{i,x}\, q'_{i,x} + p'_{i,y}\, q'_{i,y}\right)}{\sum_i \lVert \mathbf{p}'_i \rVert^2},
+\qquad
+b = \frac{\sum_i \left(p'_{i,x}\, q'_{i,y} - p'_{i,y}\, q'_{i,x}\right)}{\sum_i \lVert \mathbf{p}'_i \rVert^2},
+\label{eq:solucion-similitud}
+\end{equation}
+y la traslación es la que lleva el promedio $\bar{\mathbf{p}}$ al promedio $\bar{\mathbf{q}}$. Con
+los valores de la Ecuación~\ref{eq:solucion-similitud} y esa traslación, las funciones gráficas de Android producen el recorte alineado de 112 por 112 píxeles (Figura~\ref{fig:impl-alineacion}b).
+
+ML Kit entrega la base de la nariz, mientras que la plantilla usa la punta. Por eso el rostro queda
+un poco más arriba que en el entrenamiento del extractor. En las pruebas de calibración y por grupo
+demográfico los rostros se detectaron con ML Kit, así que sus cifras ya incluyen esa diferencia.
+
+\paragraph{Filtro de calidad.} El filtro de calidad revisa tres medidas sobre el recorte alineado,
+calculadas con la intensidad de cada píxel, que es el promedio de sus valores de rojo, verde y azul,
+de 0 a 255. El brillo es el promedio
+de la intensidad y descarta los recortes oscuros. La variación de intensidad es la varianza de
+la intensidad, que baja cuando la imagen tiene poco contraste, por ejemplo a contraluz. La nitidez
+es la varianza del laplaciano, una medida que baja cuando la imagen está borrosa
+\cite{pertuz2013focus}. En Configuración aparecen como Luz mínima, Contraste mínimo y Nitidez
+mínima, y con el nivel de Exigencia Normal valen 20, 15 y 40.
+% 2026-12-06 (revisor V5, #15, decisión del autor): no hay evidencia gráfica del filtro de calidad
+% (no hay fotos ni mediciones, y el autor no quiso una figura con degradación artificial). El texto
+% dice de dónde salen los mínimos y que su efecto no se midió. Origen: valores por defecto fijados
+% por el autor el 2026-11-10 probando la app (notas-claude/proyecto_knowface_tesis.md).
+Los mínimos se ajustaron probando el aplicativo en el teléfono, y no se midió con un dataset cuántos
+rostros descarta cada uno. Por eso la prueba de calibración no aplicó este filtro, y su efecto sobre
+el reconocimiento queda por medir con personas frente a la cámara.
+
+\paragraph{Extracción.}
+\label{sec:impl-extraccion}
+El extractor es MobileFaceNet \cite{chen2018mobilefacenets}, convertido a TensorFlow Lite
+\cite{litert2024}, el formato para ejecutar modelos de aprendizaje profundo en teléfonos
+inteligentes. Usa números en coma flotante de 16 bits y ocupa 6,5\,MB. Se ejecuta en la unidad de procesamiento
+gráfico cuando el teléfono la ofrece y, si no, en el procesador, con uno, dos o cuatro núcleos según
+el nivel de Rendimiento sea Ahorro de batería, Equilibrado o Alto rendimiento. Su salida es un embedding de 512 números,
+normalizado para que su longitud sea uno (Figura~\ref{fig:impl-alineacion}c).
+
+\paragraph{Fusión.} Un solo cuadro puede quedar borroso o con un gesto, y su embedding quedar lejos
+del de la persona aunque haya pasado los filtros. La fusión combina varios embeddings del mismo
+rostro en uno solo, para que la decisión no dependa de un cuadro. Visión fusiona el embedding de
+cada comprobación con los de las tres anteriores del mismo identificador de seguimiento, y Agregar
+persona fusiona todas las capturas del registro para formar el prototipo de la persona.
+
+La fusión descarta primero los embeddings que quedan muy lejos de los demás, porque suelen venir de
+un cuadro con errores, y después promedia los que quedan. Para fusionar $n$ embeddings
+$\mathbf{e}_1,\dots,\mathbf{e}_n$ se calcula primero su promedio
+normalizado $\mathbf{c}$ y la distancia de cada uno a ese promedio, $d_k = 1 - \mathbf{e}_k \cdot
+\mathbf{c}$. Se descartan los embeddings con
+\begin{equation}
+d_k > \operatorname{mediana}(d) + 3 \cdot \operatorname{MAD}(d).
+\label{eq:fusion}
+\end{equation}
+En la Ecuación~\ref{eq:fusion}, $\operatorname{MAD}(d)$ es la mediana de las diferencias $\lvert d_k -
+\operatorname{mediana}(d) \rvert$. Este criterio usa la mediana y no el promedio, porque un
+embedding muy alejado mueve el promedio pero casi no mueve la mediana \cite{leys2013outliers}. Los
+embeddings que quedan se promedian y el resultado se normaliza. Si quedan menos de dos, o menos del
+60\,\% de los iniciales redondeado al entero más cercano, la fusión no da resultado. En ese caso
+Agregar persona empieza la captura otra vez, y Visión usa el embedding de la comprobación actual,
+lo que ocurre siempre en la primera comprobación de cada rostro.
+% Verificado el 2026-12-01: ReconocedorRostro.kt usa fusionar(buffer) ?: visto, y RegistroViewModel
+% llama a repetirCaptura() si fusionar devuelve null.
+
+\paragraph{Decisión.}
+\label{sec:regla-decision}
+Por último, el aplicativo decide el nombre del rostro con el embedding fusionado, según el
+Algoritmo~\ref{alg:decidir}, con el umbral de 0,67 y el margen de 20\,\% elegidos en la prueba de
+calibración.
 
 \section{Conclusiones}
 \label{sec:cap3-observaciones}

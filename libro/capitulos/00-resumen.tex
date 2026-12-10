@@ -1,4 +1,48 @@
 \chapter*{Resumen}
 \addcontentsline{toc}{chapter}{Resumen}
 
-% Texto del resumen aquí.
+% 2026-12-09: estructura tomada del resumen de Chávez (contexto, objetivo general literal,
+% metodología y módulos, selección de modelos con cifras, pruebas con cifras y cierre). Las cifras
+% salen de las Conclusiones de los Cap. 3, 4 y 5. Sin citas, como los resúmenes de referencia.
+% Recortado a una página el mismo día (autor). Sin el censo, la Ley 1581, los requerimientos, la
+% calibración con FairFace ni la memoria. Sin umbral, margen ni cierre de trabajos futuros, y el
+% proceso de reconocimiento facial descrito de forma general (autor, 2026-12-09). Ajustado con
+% una revisión simulada por IA, la misma tarde (autor). Todo en presente, incluidos el objetivo
+% ("es") y los resultados de las pruebas (autor). No pasarlo a pasado.
+% 2026-12-09 (autor): las aplicaciones de asistencia van en genérico, sin nombrarlas, porque el
+% Resumen no lleva citas (el Cap. 1 las nombra y cita). El objetivo general pasó al primer párrafo.
+Una persona con discapacidad visual puede no reconocer por el rostro a quien tiene enfrente y no
+saber quién es hasta que el otro se identifica. El teléfono inteligente es una de las herramientas
+con que gana autonomía, y ya existen aplicaciones de asistencia que responden por audio. Unas
+describen el entorno, otras conectan con un voluntario por videollamada y otras orientan al
+desplazarse, pero ninguna se dedica a reconocer personas sin conexión a INTERNET con un registro
+guiado por audio. El objetivo general de este trabajo es ``Desarrollar un aplicativo móvil basado
+en reconocimiento facial con retroalimentación de audio, que permita a personas con discapacidad
+visual identificar a individuos en su entorno inmediato, diferenciando entre individuos previamente
+registrados y no registrados''.
+
+Ese objetivo se materializa en DimeQuién, un aplicativo móvil para Android que funciona sin
+conexión a INTERNET, dice por voz el nombre de un conocido ya registrado y avisa cuando alguien es
+desconocido. Para registrar a una persona nueva, el aplicativo pide su autorización y guía la
+captura del rostro con instrucciones por voz. DimeQuién se desarrolla con el marco de trabajo Scrum
+y se divide en los módulos de configuración, de documentación, de reconocimiento facial y de
+registro y gestión de personas.
+
+El proceso de reconocimiento facial usa el detector ML Kit y el extractor MobileFaceNet, elegidos
+comparando alternativas con datasets públicos. ML Kit encuentra los rostros en las imágenes de la
+cámara y MobileFaceNet convierte cada rostro en un embedding, un vector de números que lo resume.
+DimeQuién compara ese embedding con los de las personas registradas y dice el nombre de la más
+parecida. Si ninguna se parece lo bastante, avisa que la persona frente a la cámara es desconocida.
+
+El aplicativo se valida con pruebas de integración, cuantitativas y con usuarios, y las de
+integración muestran que los módulos funcionan juntos y cumplen los requerimientos funcionales. En
+las cuantitativas, con fotografías presentadas en un monitor, DimeQuién dice el nombre correcto en el
+99,0\,\% de las consultas de personas registradas, y cada nombre correcto y cada aviso de desconocido
+llegan en menos de 1\,s. Entre los
+desconocidos, el 0,29\,\% recibe por error el nombre de un registrado. En las pruebas con usuarios,
+diez participantes videntes con los ojos vendados usan el aplicativo sin ver la pantalla y lo
+valoran de forma favorable en la encuesta sobre funcionamiento, usabilidad y rendimiento.
+
+\medskip
+\noindent\textbf{Palabras clave.} Reconocimiento facial, discapacidad visual, aplicaciones de
+asistencia, retroalimentación de audio, identificación en conjunto abierto, Android, Scrum.

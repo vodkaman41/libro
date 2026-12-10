@@ -19,8 +19,14 @@ FUENTES = 'C:/Windows/Fonts/'
 
 
 def fuente(tam, estilo=''):
-    return ImageFont.truetype(FUENTES + {'': 'calibri.ttf', 'b': 'calibrib.ttf',
-                                         'i': 'calibrii.ttf'}[estilo], tam * K)
+    try:
+        return ImageFont.truetype(FUENTES + {'': 'calibri.ttf', 'b': 'calibrib.ttf',
+                                             'i': 'calibrii.ttf'}[estilo], tam * K)
+    except OSError:
+        # ponytail: respaldo solo para previsualizar fuera de Windows. La figura final se arma con
+        # Calibri en el PC con Windows.
+        return ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans' +
+                                  ('-Bold' if estilo == 'b' else '') + '.ttf', round(tam * K * 0.9))
 
 
 def pantalla(nombre, ancho):
@@ -1102,7 +1108,37 @@ def figura_navegacion_vertical():
     guardar(im, 'fig-navegacion.png')
 
 
+def figura_filtro_pose():
+    """Rostros de LFW que el filtro de pose del nivel Normal acepta y descarta (revisor V5, #13).
+    Fotos y ángulos de Laboratorio reconocimiento facial/final/figuras/caso_filtro_pose.pdf
+    (experimentos/casos.py, filtro_pose). Los ángulos los estimó MediaPipe Face Landmarker en el
+    computador, no ML Kit. Límites: giro 30, inclinación 20, ladeado 25 grados y ojos abiertos 0,4."""
+    # Se omiten la 2 (rostro deformado) y la 7 (tres rostros, y el que se ve de frente tiene los ojos
+    # abiertos), porque confunden al lector (2026-12-06).
+    casos = [  # (foto, giro, inclinación, ladeado, motivo del descarte o None)
+        (0, 15, 20, -1, None), (1, 16, 3, 5, None), (3, 7, 8, -3, None),
+        (4, 5, -22, 4, 'por la inclinación'), (5, 34, -3, -6, 'por el giro'),
+        (6, 5, 4, 7, 'por los ojos cerrados')]
+    lado, sep, alto_txt = 240, 40, 100
+    im, d = lienzo(3 * lado + 2 * sep + 20, 2 * (lado + alto_txt) + 20)
+    fb, fl = fuente(20, 'b'), fuente(18)
+    signo = lambda v: str(v).replace('-', '\u2212')
+    for i, (n, giro, incl, lad, motivo) in enumerate(casos):
+        x, y = 10 + (i % 3) * (lado + sep), 10 + (i // 3) * (lado + alto_txt)
+        foto = Image.open(RECURSOS / 'filtro-pose' / f'pose-{n}.png').convert('RGB')
+        im.paste(foto.resize((lado * K, lado * K), Image.LANCZOS), (x * K, y * K))
+        d.rectangle((x * K, y * K, (x + lado) * K, (y + lado) * K), outline=BORDE, width=2 * K)
+        cx, yy = (x + lado / 2) * K, (y + lado + 8) * K
+        titulo = f'{"abcdef"[i]}) ' + ('Aceptado' if motivo is None else f'Descartado {motivo}')
+        yy += texto_centrado(d, cx, yy, titulo, fb, (lado + 16) * K, color=(0, 0, 0))
+        detalle = (f'Giro {signo(giro)}°, inclinación\xa0{signo(incl)}°, '
+                   f'ladeado\xa0{signo(lad)}°')
+        texto_centrado(d, cx, yy + 2 * K, detalle, fl, lado * K, color=(0, 0, 0))
+    guardar(im, 'fig-filtro-pose.png')
+
+
 if __name__ == '__main__':
+    figura_filtro_pose()
     figura_scrum()
     figura_alineacion()
     figura_flujo_vision()

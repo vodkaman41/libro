@@ -384,9 +384,14 @@ que se cuenta es cuántas veces acierta, cuántas se equivoca y cuánto tarda.
 \subsection{Diseño de la prueba}
 \label{sec:diseno-prueba-cuantitativa}
 
-El teléfono se fijó frente a un monitor, y un computador mostró en él fotografías de rostros, una
-tras otra (Figura~\ref{fig:banco}). Así se presentan cientos de rostros en las mismas condiciones y
-la prueba se puede repetir con la misma entrada.
+% 2026-12-06 (revisor V5, #21 a #24): el diseño se reescribió para un lector sin contexto. Dice
+% quiénes son los registrados y por qué cada uno tiene 11 fotografías, de dónde salen las 100
+% consultas y los 350 desconocidos, cómo se mostraron y cómo se contó cada resultado. Datos de
+% pruebas/cuantitativas-v2 (PROTOCOLO.md, seleccion.csv y scripts/analizar.py). El autor decidió
+% mantener diez registrados.
+El teléfono se fijó en un soporte frente a un monitor, con Visión abierta, y un computador mostró en
+el monitor fotografías de rostros, una tras otra (Figura~\ref{fig:banco}). Así se presentan cientos
+de rostros en las mismas condiciones y la prueba se puede repetir con la misma entrada.
 
 \begin{figure}[htbp]
 \centering
@@ -396,13 +401,35 @@ la prueba se puede repetir con la misma entrada.
 \label{fig:banco}
 \end{figure}
 
-Diez personas de LFW se registraron en el aplicativo, y después se mostraron otras fotografías de
-ellas, que son las consultas, mezcladas con fotografías de desconocidos de FairFace
-\cite{karkkainen2021fairface}, un dataset público de rostros etiquetados por grupo demográfico
-(Tabla~\ref{tab:condiciones-banco}). Las fotografías se eligieron en
-condiciones ideales, con un solo rostro, casi de frente y con los ojos abiertos según ML Kit. Así la
-prueba mide el reconocimiento y no cuántas fotografías de los datasets públicos vienen giradas o con
-los ojos cerrados, que el filtro de pose descartaría.
+Las fotografías salen de dos datasets públicos. LFW (Labeled Faces in the Wild)
+\cite{huang2007lfw} reúne fotografías de personas conocidas, varias de cada persona, y de él salen
+los registrados. FairFace \cite{karkkainen2021fairface} reúne fotografías de otras personas,
+etiquetadas por grupo demográfico, y de él salen los desconocidos. Todas se eligieron en condiciones
+ideales, con un solo rostro, casi de frente y con los ojos abiertos según lo que ML Kit detectó en
+el archivo de cada fotografía antes de la prueba. Así la prueba mide
+el reconocimiento y no cuántas fotografías de los datasets vienen giradas o con los ojos cerrados,
+que el aplicativo descartaría. La Tabla~\ref{tab:condiciones-banco} resume cómo se formaron los
+registrados, las consultas y los desconocidos.
+
+\begin{itemize}
+  \item \textbf{Registrados.} Se eligieron al azar diez personas de LFW entre las que tienen al menos
+  11 fotografías en esas condiciones. De cada una se usaron 11 fotografías distintas. La más de
+  frente sirvió para registrarla. Para eso se mostró en el monitor y, en Agregar persona, el
+  aplicativo tomó sus capturas de esa fotografía. A cada persona se le dio un nombre en español,
+  como Julia o Sergio, para que el aplicativo lo dijera en voz alta.
+  \item \textbf{Consultas.} Las otras diez fotografías de cada registrado son sus consultas, es
+  decir, fotografías de la misma persona que el aplicativo no vio al registrarla y con las que debe
+  reconocerla. Por eso son 100 consultas, diez de cada uno de los diez registrados.
+  \item \textbf{Desconocidos.} Son 350 fotografías de adultos de FairFace, 50 de cada uno de sus
+  siete grupos demográficos. Ninguna de esas personas está registrada, así que el aplicativo debe
+  anunciarlas como desconocidas.
+\end{itemize}
+
+Con los diez registrados ya guardados, el computador mostró las 450 fotografías, las 100 consultas y
+los 350 desconocidos, mezcladas en un orden al azar. Cada fotografía estuvo 2\,s en el monitor,
+seguida de 1,5\,s de pantalla gris. La pantalla gris dura más que el segundo, 350\,ms más 650\,ms,
+que el aplicativo espera antes de quitar del recuadro a una persona que dejó de ver. Así cada
+fotografía se anuncia por sí misma y no hereda el aviso de la anterior. Nadie tocó el teléfono durante los 26\,min de la corrida.
 
 \begin{table}[htbp]
 \centering
@@ -417,9 +444,9 @@ Teléfono & Samsung Galaxy A56 (SM-A566E) con Android 16 y 8\,GB de memoria RAM,
 \hline
 Aplicativo & DimeQuién en la compilación de prueba, con la configuración por defecto, umbral de 0,67 y margen de 20\,\% \\
 \hline
-Registrados & Diez personas de LFW. Cada una se registró en Agregar persona con su fotografía más de frente en el monitor y un nombre escrito con el teclado \\
+Registrados & Diez personas de LFW elegidas al azar entre las que tienen al menos 11 fotografías en condiciones ideales. Cada una se registró en Agregar persona con su fotografía más de frente en el monitor y un nombre escrito con el teclado \\
 \hline
-Consultas & Diez fotografías distintas de cada registrado, 100 en total \\
+Consultas & Las otras diez fotografías de cada registrado, distintas de la del registro, 100 en total \\
 \hline
 Desconocidos & 350 fotografías de adultos de FairFace, 50 de cada uno de sus siete grupos demográficos \\
 \hline
@@ -427,24 +454,34 @@ Selección & Todas las fotografías se eligieron al azar con una semilla fija, p
 \hline
 Condición de las fotografías & Un solo rostro, con giro menor que 15 grados, inclinación menor que 10 y ladeado menor que 15, y los dos ojos abiertos, según ML Kit \\
 \hline
-Presentación & Las 450 fotografías en un orden mezclado al azar, cada una durante 2\,s, con 1,5\,s de pantalla gris entre una y otra, en una corrida de unos 26\,min \\
+Presentación & Las 450 fotografías, 100 consultas y 350 desconocidos, en un orden mezclado al azar, cada una durante 2\,s, con 1,5\,s de pantalla gris entre una y otra, en una corrida de unos 26\,min \\
 \hline
 \end{tabular}
 \end{table}
 
-Mientras corría la prueba, la misma compilación de prueba de las pruebas de integración guardó cada
-comprobación de Visión con su hora,
-la persona más cercana, su distancia y el tiempo de cada etapa. Al terminar, cada fotografía se
-comparó con lo que dijo el aplicativo mientras estuvo en el monitor, que es lo que habría escuchado
-el usuario. La memoria se midió aparte con la herramienta ``dumpsys meminfo'' de Android
+Durante la corrida se guardaron tres registros con su hora. El computador guardó cuándo apareció y
+cuándo desapareció cada fotografía. Del teléfono se guardó cada frase que el aplicativo empezó a
+decir en voz alta y, con la misma compilación de prueba de las pruebas de integración, cada
+comprobación de Visión con la persona más cercana, su distancia y el tiempo de cada etapa. Los
+relojes del teléfono y del computador se compararon al empezar y al terminar, para llevar las tres
+horas a la misma escala.
+
+Con esos registros, a cada fotografía se le asignó lo que el aplicativo dijo desde que apareció
+hasta 0,3\,s después de que desapareció, que es lo que habría escuchado el usuario. Una consulta
+cuenta como acierto si el aplicativo dijo el nombre de esa persona y ningún otro. Un desconocido
+cuenta como error si el aplicativo dijo cualquier nombre. Si el aplicativo no dijo nada mientras la
+fotografía estuvo en el monitor, la fotografía queda sin aviso. El tiempo hasta el aviso va desde que
+la fotografía aparece hasta que el aplicativo empieza a decir el nombre o ``Una persona que no
+conozco''. La memoria se midió aparte con la herramienta ``dumpsys meminfo'' de Android
 \cite{androiddumpsys}, una vez cada 2,5\,s, primero en Visión y luego durante un registro en
 Agregar persona. La medida es la memoria propia del aplicativo más su parte de la memoria que
 comparte con otros procesos, que Android llama PSS (Proportional Set Size, tamaño proporcional en memoria).
 
 La precisión se resume con dos tasas. La TPIR (True Positive Identification Rate, tasa de
-identificación verdadera positiva) es la fracción de consultas de registrados que reciben su nombre
-correcto. La FPIR (False Positive Identification Rate, tasa de identificación falsamente positiva)
-es la fracción de desconocidos que reciben el nombre de algún registrado. Los tiempos se informan con
+identificación verdadera positiva) es la fracción de las 100 consultas que reciben su nombre
+correcto, así que cada consulta vale un punto porcentual. La FPIR (False Positive Identification
+Rate, tasa de identificación falsamente positiva) es la fracción de los 350 desconocidos que reciben
+el nombre de algún registrado, y cada desconocido vale 0,29 puntos. Los tiempos se informan con
 su mediana, porque unos pocos tiempos largos mueven el promedio pero no la mediana.
 
 \subsection{Precisión del reconocimiento}
@@ -485,8 +522,11 @@ Sin aviso & 1 & 0,29\,\% \\
 \end{table}
 
 En dos fotografías, una consulta y un desconocido, el aplicativo no dio ningún aviso mientras
-estuvieron en el monitor. Como no dijo ningún nombre, tampoco confundió a esas personas con
-otras.
+estuvieron en el monitor. En la consulta, el filtro de pose descartó el rostro en todas las
+comprobaciones, y en el desconocido, ML Kit no detectó el rostro. Las dos cumplían las condiciones
+ideales en su archivo, pero en la prueba la cámara las captó en el monitor, y ML Kit no entrega
+siempre lo mismo con esa imagen que con el archivo. Como no dijo ningún nombre, tampoco confundió a
+esas personas con otras.
 
 El único error de reconocimiento fue el desconocido que recibió el nombre de una persona registrada,
 Julia, justo el error que el umbral y el margen buscan evitar. La Figura~\ref{fig:banco-distancias} muestra por
@@ -496,6 +536,10 @@ Todas las comprobaciones de registrados quedaron por debajo del umbral de 0,67, 
 un nombre. Las de desconocidos quedaron por encima, salvo dos del rostro anunciado como Julia, que
 quedaron a 0,65 y 0,66, justo por debajo del umbral. Los dos grupos quedan separados, y el error
 ocurrió en el borde entre ellos.
+% 2026-12-09: tiempos de D_9432.jpg calculados con corridas/corrida1/voz.txt y reloj.txt, porque
+% por_foto.csv no da tiempo a un desconocido con nombre (349 ms "no conozco", 1538 ms "Julia").
+El aplicativo anunció ese rostro primero como desconocido, a los 349\,ms, y a los 1,5\,s dijo
+Julia, cuando esas dos comprobaciones seguidas confirmaron el nombre.
 
 \begin{figure}[htbp]
 \centering
@@ -504,8 +548,9 @@ ocurrió en el borde entre ellos.
 \label{fig:banco-distancias}
 \end{figure}
 
-La FPIR del 0,29\,\% queda por debajo del 1\,\% con que se calibraron el umbral y el margen, pero con
-un margen corto. Con 350 desconocidos, cuatro errores ya habrían superado el 1\,\%. Para confirmar
+La FPIR del 0,29\,\% queda por debajo del 1\,\%, el máximo que se aceptó al elegir el umbral y el
+margen del aplicativo, pero con poca holgura. Con 350 desconocidos, el 1\,\% equivale a 3,5
+fotografías, así que cuatro errores ya lo habrían superado. Para confirmar
 que la tasa se mantiene por debajo de ese límite se necesitan más desconocidos.
 
 La Tabla~\ref{tab:comparacion-antecedentes} compara el resultado con las aplicaciones de asistencia
@@ -547,12 +592,13 @@ a la cámara, y cada trabajo usó personas y condiciones distintas.
 \subsection{Tiempo y memoria}
 \label{sec:tiempo-consumo}
 
-DimeQuién anunció todas las fotografías en menos de 1\,s, el límite hasta el que una espera no
+DimeQuién dijo cada nombre correcto y cada aviso de desconocido en menos de 1\,s, el límite hasta el que una espera no
 interrumpe la tarea de quien usa un sistema \cite{nielsen1993usability}. El tiempo se cuenta desde
 que la fotografía aparece en el monitor hasta que el aplicativo empieza a hablar. La
-Figura~\ref{fig:banco-tiempos} muestra qué porcentaje de las fotografías ya se había anunciado a
-cada tiempo. El nombre de un registrado empezó a sonar a los 393\,ms en mediana y nunca pasó de
-534\,ms. El aviso de desconocido llegó antes, a los 308\,ms en mediana.
+Figura~\ref{fig:banco-tiempos} muestra cuántas fotografías se anunciaron en cada intervalo de 25\,ms,
+los registrados en la parte a y los desconocidos en la b, con la mediana de cada grupo y el límite de
+1\,s. El nombre de un registrado empezó a sonar a los 393\,ms en mediana y nunca pasó de
+534\,ms. El aviso de desconocido llegó antes, a los 308\,ms en mediana, y nunca pasó de 629\,ms.
 
 \begin{figure}[htbp]
 \centering
@@ -676,42 +722,11 @@ necesariamente la misma, por lo que no se promedian. Los resultados se informan 
 las respuestas de cada aspecto, para la vista general, y como número de participantes que dio cada
 respuesta en cada pregunta, para el detalle.
 
-\subsection{Resultados}
-\label{sec:resultados-usuarios}
-
-Ningún participante estuvo en desacuerdo ni totalmente en desacuerdo con ninguna pregunta. Las
-respuestas se concentran en el extremo de acuerdo de la escala, así que las diferencias entre
-aspectos y entre preguntas se leen en cuántas respuestas fueron totalmente de acuerdo.
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.8\linewidth]{encuesta-usuarios.pdf}
-\caption[Porcentaje de las respuestas por aspecto]{Porcentaje de las respuestas por aspecto.}
-\label{fig:encuesta-usuarios}
-\end{figure}
-
-La Figura~\ref{fig:encuesta-usuarios} da la vista general. Funcionamiento y rendimiento tienen
-cerca de tres cuartas partes de las respuestas en totalmente de acuerdo, el 74,0\,\% y el
-73,3\,\%. Usabilidad queda en la mitad, el 50,0\,\%, y reúne la mayor parte de las respuestas
-neutrales, el 6,9\,\% frente al 3,0\,\% de funcionamiento. Rendimiento no tiene ninguna.
-
-La Tabla~\ref{tab:encuesta-usuarios} da el detalle de cada pregunta, con el número de participantes
-que dio cada respuesta. En funcionamiento, los diez participantes estuvieron totalmente de acuerdo
-en que el aplicativo anunció a los desconocidos, y nueve en que anunció el nombre de los
-registrados. Las preguntas con menos acuerdo de este aspecto son las de configuración, porque la
-velocidad de la voz y la exigencia del reconocimiento tienen cinco participantes totalmente de
-acuerdo cada una.
-
-En usabilidad, todos los participantes estuvieron de acuerdo o totalmente de acuerdo en que
-entendieron los avisos por voz. Las preguntas más débiles son las de la navegación por gestos, con
-tres de nueve participantes totalmente de acuerdo, el uso sin depender de la pantalla, con cuatro de
-diez, y los comandos por voz, con cinco de diez.
-
-En rendimiento, los diez participantes estuvieron totalmente de acuerdo en que registraron a una
-persona en menos de 2\,min, y seis en que el aplicativo anunció a la persona en 3\,s o menos y
-respondió a los comandos en 2\,s o menos. Esa percepción es coherente con las pruebas
-cuantitativas, donde el nombre empezó a sonar a los 393\,ms en mediana. El tiempo del registro no
-se midió, y esa pregunta recoge solo la percepción de los participantes.
+% 2026-12-06 (revisor V5, #26 y #27): la tabla con las preguntas va aquí, antes de la figura de
+% resultados.
+La Tabla~\ref{tab:encuesta-usuarios} presenta las 19 preguntas, agrupadas por aspecto, junto con el
+número de participantes que dio cada respuesta. Las columnas 1 y 2 de la escala no aparecen, porque
+ningún participante las eligió.
 
 \begin{table}[htbp]
 \centering
@@ -769,6 +784,42 @@ se midió, y esa pregunta recoge solo la percepción de los participantes.
 \end{tabular}
 \end{table}
 
+\subsection{Resultados}
+\label{sec:resultados-usuarios}
+
+Ningún participante estuvo en desacuerdo ni totalmente en desacuerdo con ninguna pregunta. Las
+respuestas se concentran en el extremo de acuerdo de la escala, así que las diferencias entre
+aspectos y entre preguntas se leen en cuántas respuestas fueron totalmente de acuerdo.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\linewidth]{encuesta-usuarios.pdf}
+\caption[Porcentaje de las respuestas por aspecto]{Porcentaje de las respuestas por aspecto.}
+\label{fig:encuesta-usuarios}
+\end{figure}
+
+La Figura~\ref{fig:encuesta-usuarios} da la vista general. Funcionamiento y rendimiento tienen
+cerca de tres cuartas partes de las respuestas en totalmente de acuerdo, el 74,0\,\% y el
+73,3\,\%. Usabilidad queda en la mitad, el 50,0\,\%, y reúne la mayor parte de las respuestas
+neutrales, el 6,9\,\% frente al 3,0\,\% de funcionamiento. Rendimiento no tiene ninguna.
+
+La Tabla~\ref{tab:encuesta-usuarios} da el detalle de cada pregunta. En funcionamiento, los diez participantes estuvieron totalmente de acuerdo
+en que el aplicativo anunció a los desconocidos, y nueve en que anunció el nombre de los
+registrados. Las preguntas con menos acuerdo de este aspecto son las de configuración, porque la
+velocidad de la voz y la exigencia del reconocimiento tienen cinco participantes totalmente de
+acuerdo cada una.
+
+En usabilidad, todos los participantes estuvieron de acuerdo o totalmente de acuerdo en que
+entendieron los avisos por voz. Las preguntas más débiles son las de la navegación por gestos, con
+tres de nueve participantes totalmente de acuerdo, el uso sin depender de la pantalla, con cuatro de
+diez, y los comandos por voz, con cinco de diez.
+
+En rendimiento, los diez participantes estuvieron totalmente de acuerdo en que registraron a una
+persona en menos de 2\,min, y seis en que el aplicativo anunció a la persona en 3\,s o menos y
+respondió a los comandos en 2\,s o menos. Esa percepción es coherente con las pruebas
+cuantitativas, donde el nombre empezó a sonar a los 393\,ms en mediana. El tiempo del registro no
+se midió, y esa pregunta recoge solo la percepción de los participantes.
+
 Las respuestas neutrales no se reparten entre todos. De las siete que hubo, cuatro son de un mismo
 participante, que además dejó sin responder las preguntas de los gestos y de la Guía, y siete
 participantes no dieron ninguna. Las dos preguntas que ese participante no respondió tienen por eso
@@ -787,9 +838,9 @@ ellas, incluidos la guía y la recepción de nombres por voz o por teclado.
 Las pruebas cuantitativas muestran que DimeQuién reconoce bien a las personas registradas y casi
 nunca le da un nombre a quien no lo está. Dijo el nombre correcto en 99 de las 100 consultas, nunca
 confundió a un registrado con otro y le dio un nombre a uno de los 350 desconocidos, un error que
-ocurrió en el borde del umbral. Esa tasa, del 0,29\,\%, queda por debajo del 1\,\% con que se
-calibró el aplicativo, aunque con un margen corto. DimeQuién anunció además todas las fotografías
-en menos de 1\,s, con el nombre de un registrado a los 393\,ms en mediana, y su mayor uso de
+ocurrió en el borde del umbral. Esa tasa, del 0,29\,\%, queda por debajo del 1\,\% que se aceptó
+como máximo al elegir el umbral y el margen, aunque con poca holgura. Además, dijo cada nombre correcto y cada aviso
+de desconocido en menos de 1\,s, con el nombre de un registrado a los 393\,ms en mediana, y su mayor uso de
 memoria fue de 433\,MB.
 
 Las pruebas con usuarios muestran que diez personas vendadas pudieron reconocer, registrar y
@@ -841,5 +892,6 @@ fotografías en condiciones ideales presentadas en un monitor, más favorables q
 movimiento, y un solo teléfono de 8\,GB, sin gama baja. Con 350 desconocidos, unos pocos errores
 más habrían cambiado la conclusión sobre el 1\,\%. Las pruebas con usuarios fueron con diez personas videntes, en interiores con buena luz,
 y sus respuestas se concentraron en el extremo de acuerdo de la escala. Son la percepción de los
-participantes, y el tiempo del registro, en particular, no se midió. Validar el aplicativo con
-personas con discapacidad visual queda como trabajo futuro.
+participantes, y el tiempo del registro, en particular, no se midió. Además, ninguna prueba usó
+TalkBack, el lector de pantalla de Android. Validar el aplicativo con
+personas con discapacidad visual, también con TalkBack, queda como trabajo futuro.
